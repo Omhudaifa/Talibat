@@ -297,6 +297,42 @@ body{font-family:"Amiri","Noto Naskh Arabic",serif}
 .qa small,.qinfo small,.azcat small,.azhome small,.fx cite,cite{font-family:"Amiri",serif}
 .fx p,.card p:not(.quran),.opt,.qa,.qinfo,article p:not(.quran),.muted{font-family:"Amiri","Noto Naskh Arabic",serif}
 .times b{font-size:13px}
+/* ---- تحديث: خطة الحفظ الأسبوعية بالأيام ---- */
+.dayrow{display:flex;flex-direction:column;gap:10px;margin-bottom:10px}
+.dayrow .dh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dayrow .dh b{font-size:16px}
+.dayrow .dh small{opacity:.65}
+.dayrow .dl{margin-inline-start:auto;font-size:12px;color:var(--c);font-weight:600}
+.dayrow.today{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 60%,transparent),0 10px 24px -14px color-mix(in srgb,var(--c) 60%,transparent)}
+.dayrow.fin{background:color-mix(in srgb,var(--c) 16%,transparent)!important;border-color:color-mix(in srgb,var(--c) 40%,transparent)!important}
+.ulne{display:flex;flex-direction:column;gap:6px;padding:8px 10px;border-radius:14px;background:rgba(255,255,255,.55)}
+html.dark .ulne{background:rgba(255,255,255,.05)}
+.ulne .ut b{display:block;font-size:14px}
+.ulne .ut cite{display:block;font-size:12px;opacity:.75;font-style:normal}
+.ulne .boxes{grid-template-columns:repeat(10,1fr);gap:4px}
+.ulne .boxes button{font-size:11px;padding:0;min-height:26px}
+input[type=search]{width:100%;margin-top:6px;padding:10px 14px;border-radius:14px;border:1px solid color-mix(in srgb,var(--c) 30%,transparent);background:rgba(255,255,255,.7);font-family:"Cairo",sans-serif;font-size:15px}
+html.dark input[type=search]{background:rgba(255,255,255,.06);color:#e8edf2}
+/* ---- تحديث: تذكير طريقة الحفظ والمراجعة ---- */
+.guide h4{margin:0 0 6px;color:var(--c);font-family:"Aref Ruqaa","Amiri",serif;font-size:19px}
+.guide ol{margin:0;padding-inline-start:20px;line-height:1.9;font-size:14px}
+.rst{margin-top:4px;font-size:11px;opacity:.85;align-self:flex-start}
+/* ---- تحديث: صور الأذكار والتحدي على الرئيسية، والشريط بثلاثة أزرار ---- */
+.homeimg{display:block;width:100%;padding:0;margin:0 0 12px;border:0;background:none;border-radius:22px;overflow:hidden;box-shadow:0 12px 26px -16px rgba(60,30,20,.45);cursor:pointer}
+.homeimg img{display:block;width:100%;height:auto}
+.homeimg:active{transform:scale(.985)}
+/* ---- تحديث: الصورتان في سطر واحد ---- */
+.homepair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
+.homepair .homeimg{margin:0;border-radius:16px}
+
+/* ---- تحديث: تقريب أيقونات الشريط من الرئيسية ---- */
+#nav{justify-content:center;gap:6px}
+
+/* ---- تحديث: اسم العالم بخط كلمة فائدة، والنوع بخط عادي ---- */
+#view.home .fx .who{font-family:"Aref Ruqaa","Amiri",serif;font-size:15px;font-style:normal;color:var(--c);margin-top:4px}
+#view.home .fx .cat{font-size:12px;color:#6a7780;margin-bottom:2px}
+html.dark #view.home .fx .cat{color:#8d9aa7}
+html.dark #view.home .fx .who{color:color-mix(in srgb,var(--c) 40%,#fff)}
 </style></head><body>
 <div id="app"><div class="top"><button id="gear" class="glass" aria-label="الإعدادات"></button><button id="pen" class="glass" aria-label="الكناشة"></button></div><main id="view"></main><nav id="nav" class="glass"></nav></div>
 <script>const WF=[
@@ -12451,7 +12487,90 @@ const FAWAID=[
 ["معلومة قرآنية","سورة الملك ثلاثون آية شفعت لصاحبها حتى غُفر له.","أبو داود (1400) والترمذي (2891) وحسّنه"],
 ["معلومة دينية","من صلى البردين (الفجر والعصر) دخل الجنة.","متفق عليه: البخاري (574) ومسلم (635)"],
 ["من كلام السلف","قال الإمام أحمد: «العلم لا يعدله شيء لمن صحت نيته».","ذكره ابن عثيمين في كتاب العلم"],
-["من كتب العلم","اعلم رحمك الله أنه يجب علينا تعلم أربع مسائل: العلم، والعمل به، والدعوة إليه، والصبر على الأذى فيه.","الأصول الثلاثة، محمد بن عبد الوهاب"]
+["من كتب العلم","اعلم رحمك الله أنه يجب علينا تعلم أربع مسائل: العلم، والعمل به، والدعوة إليه، والصبر على الأذى فيه.","الأصول الثلاثة، محمد بن عبد الوهاب"],
+["من كلام العلماء", "«تتعلم لوجه الله، لا لقصد الدنيا وحطامها، ولا للرياء والسمعة».", "ابن باز"],
+["من كلام العلماء", "«طلب العلم من أفضل القربات، ومن أسباب الفوز بالجنة والكرامة لمن عمل به».", "ابن باز"],
+["من كلام العلماء", "من أهم أسباب الانتفاع بالعلم أن يكون طلبه لله، لا لغرض دنيوي.", "ابن باز"],
+["من كلام العلماء", "العلم النافع هو الذي يقود صاحبه إلى معرفة ما أوجب الله عليه وما حرّم، والعمل بذلك على بصيرة.", "ابن باز"],
+["من كلام العلماء", "«فإن ثمرة العلم هو العمل به».", "ابن عثيمين"],
+["من كلام العلماء", "على طالب العلم أن يظهر أثر علمه في وقاره وحسن سمته وجمال خلقه.", "ابن عثيمين"],
+["من كلام العلماء", "«أن يبدأ الإنسان بصغار العلم قبل كباره».", "ابن عثيمين"],
+["من كلام العلماء", "«أن يثابر على العلم، يعني يداوم عليه ويصبر ولا يمل».", "ابن عثيمين"],
+["من كلام العلماء", "«أن يعتني الإنسان بالأصول والقواعد».", "ابن عثيمين"],
+["من كلام العلماء", "لا يستغني طالب العلم عن التلقي على أهل العلم؛ لأن الشيخ يرشده إلى ما يناسب مستواه ويصحح فهمه.", "ابن عثيمين"],
+["من كلام العلماء", "«أهم شيء في طلب العلم أن يتعلم الإنسان تفسير كلام الله عز وجل».", "ابن عثيمين"],
+["من كلام العلماء", "من أعظم ما يعين على طلب العلم أن ينوي الطالب حفظ الشريعة والانتفاع بها ونشرها بين الناس.", "ابن عثيمين"],
+["من كلام العلماء", "من أسباب النشاط في طلب العلم أن ييسر الله للطالب زملاء يعينونه على التعلم والمذاكرة.", "ابن عثيمين"],
+["من كلام العلماء", "البدء بالمختصرات والتدرج في الكتب أنفع للطالب من الانتقال إلى المطولات قبل إتقان الأساسيات.", "ابن عثيمين"],
+["من كلام العلماء", "«طلب العلم من ذكر الله لا شك بل هو من أفضل الذكر».", "ابن عثيمين"],
+["من كلام العلماء", "على طالب العلم أن يصبر على المراجعة والمذاكرة، وألا يستسلم للملل.", "ابن عثيمين"],
+["من كلام العلماء", "لا يدعو طالب العلم إلى مسألة حتى يكون متمكنًا منها وعارفًا بدليلها.", "عبد المحسن العباد"],
+["من كلام العلماء", "ينبغي لطالب العلم أن يستفيد من كلام العلماء، ويحفظ لهم قدرهم، ويترحم عليهم.", "عبد المحسن العباد"],
+["من كلام العلماء", "من المسائل التي يقررها ابن تيمية اقتران العلم بالعمل، وأن المقصود من العلم حصول التذكر والخشية والتقوى.", "ابن تيمية"],
+["من كلام العلماء", "من الموضوعات التي اعتنى بها الشيخ التدرج في طلب العلم، ومراعاة مراتب التعلم وعدم تجاوز المراحل.", "عبد السلام الشويعر"],
+["من كلام العلماء", "«العلم إن أعطيته كلك أدركت بعضه، وإن أعطيته بعضك لم تدرك منه شيئًا».", "ابن عثيمين"],
+["من كلام العلماء", "من وسائل تحصيل العلم المراجعة والمناقشة مع الزملاء، على أن يكون المقصود الوصول إلى الحق.", "ابن عثيمين"],
+["من كلام العلماء", "«اجتهد في تعاهد ما حفظت من العلم».", "ابن عثيمين"],
+["من كلام العلماء", "من بدأ في علم نافع ثم تركه لمجرد الملل، فاته خير كان يمكنه إدراكه بالصبر والاستمرار.", "ابن عثيمين"],
+["من كلام العلماء", "«العلم إمام العمل وقائد له، والعمل تابع له ومؤتم به».", "ابن القيم"],
+["من كلام العلماء", "«فترك العمل بالعلم من أقوى الأسباب في ذهابه ونسيانه».", "ابن القيم"],
+["من كلام العلماء", "«حاجة الإنسان إلى العلم بعدد الأنفاس».", "ابن القيم"],
+["من كلام العلماء", "«فالإخلاص هو سبيل الخلاص».", "ابن القيم"],
+["من كلام العلماء", "«ولما كان القلب هو محل العلم، والسمع رسوله الذي يأتيه به، والعين طليعته؛ كان ملكًا على سائر الأعضاء».", "ابن القيم"],
+["من كلام العلماء", "«ولا ريب أن الجهل أصل كل فساد».", "ابن القيم"],
+["من كلام العلماء", "«النجوم زينة للسماء، وكذلك العلماء زينة للأرض».", "ابن القيم"],
+["من كلام العلماء", "«العلم لا يعدله شيء إذا صلحت النية». (القائل الأصلي: الإمام أحمد)", "عبد الرزاق البدر"],
+["من كلام العلماء", "«أن تنوي به رفع الجهل عن نفسك وعن غيرك». (القائل الأصلي: الإمام أحمد)", "عبد الرزاق البدر"],
+["من كلام العلماء", "«اللهم انفعني بما علمتني، وعلمني ما ينفعني، وارزقني علمًا تنفعني به».", "عبد الرزاق البدر"],
+["من كلام العلماء", "العلم الذي لا ينتفع به صاحبه ولا يعمل بمقتضاه قد يكون حجة عليه لا له.", "عبد الرزاق البدر"],
+["من كلام العلماء", "من مفاتيح الخير الإخلاص لله، والدعاء، والحرص على طلب العلم، ومجالسة الصالحين.", "عبد الرزاق البدر"],
+["من كلام العلماء", "سُئل الإمام أحمد عن تصحيح النية في طلب العلم، فقال: «أن ينوي أن يتواضع فيه، وأن ينفي عن نفسه الجهل».", "عبد السلام الشويعر"],
+["من كلام العلماء", "«فالواجب على المسلم أن يتهم نفسه».", "عبد السلام الشويعر"],
+["من كلام العلماء", "ينبغي لطالب العلم أن يراجع نيته باستمرار، وألا يغتر بدعوى الإخلاص؛ بل يحاسب نفسه ويجاهدها.", "عبد السلام الشويعر"],
+["من كلام العلماء", "«لا ريب أن العلم هو مفتاح كل خير».", "ابن باز"],
+["من كلام العلماء", "«فإن العمل نتيجة العلم لمن وفقه الله».", "ابن باز"],
+["من كلام العلماء", "«فالداعي إلى الله يجب أن يكون على علم وبصيرة بما يدعو إليه».", "ابن باز"],
+["من كلام العلماء", "«إن الرفق لا يكون في شيء إلا زانه، ولا ينزع من شيء إلا شانه».", "ابن باز"],
+["من كلام العلماء", "«فلا بد من نية صالحة وإخلاص لله في ذلك، ولا بد من جد ونشاط وصبر».", "ابن باز"],
+["من كلام العلماء", "يوصي الشيخ بالبدء بالعقيدة الصحيحة، والعناية بالقرآن الكريم، وحفظ المتون الأساسية في العقيدة والحديث.", "ابن باز"],
+["من كلام العلماء", "طالب العلم يجمع بين التعلم والعمل والدعوة والإصلاح والنصيحة بحسب قدرته.", "ابن باز"],
+["من كلام العلماء", "«فالأقوال والأعمال التي بغير علم لا قيمة لها، ولا نفع فيها».", "ابن باز"],
+["من كلام العلماء", "العلم الشرعي من أفضل العبادات وأجلها، ولذلك ينبغي أن يستحضر طالب العلم أنه يتعبد لله بطلبه.", "ابن عثيمين"],
+["من كلام العلماء", "من النيات الصالحة في طلب العلم أن ينوي الطالب حفظ شريعة الله وحمايتها.", "ابن عثيمين"],
+["من كلام العلماء", "من مقاصد طلب العلم أن يعرف المسلم كيف يعبد ربه على الوجه الذي يرضيه.", "ابن عثيمين"],
+["من كلام العلماء", "لا ينبغي لطالب العلم أن يترك التعلم خوفًا من الرياء، بل يجاهد نفسه في تصحيح نيته ويستمر في طلب العلم.", "ابن عثيمين"],
+["من كلام العلماء", "الإخلاص سبب لتحصيل العلم وبركته، وسبب لحصول ما ينقص الإنسان من الخير.", "ابن عثيمين"],
+["من كلام العلماء", "من أضر ما يضيع وقت طالب العلم الاشتغال بتتبع أقوال الناس والقيل والقال، بدل المذاكرة والمراجعة.", "ابن عثيمين"],
+["من كلام العلماء", "طالب العلم ينبغي أن يكون أسوة حسنة في عباداته وأخلاقه ومعاملاته.", "ابن عثيمين"],
+["من كلام العلماء", "من وسائل نشر العلم أن يرى الناس أثره في أعمال صاحبه، فيقتدون به.", "ابن عثيمين"],
+["من كلام العلماء", "«العلم إما لك وإما عليك».", "ابن عثيمين"],
+["من كلام العلماء", "على طالب العلم أن يكون أول من يعمل بما تعلمه؛ فإن كان أمرًا فعله، وإن كان نهيًا اجتنبه.", "ابن عثيمين"],
+["من كلام العلماء", "ينبغي لطالب العلم أن يدعو إلى الله بما تعلمه، وأن يبين للناس ما علمه من الشريعة.", "ابن عثيمين"],
+["من كلام العلماء", "من أسباب الانتفاع بالعلم أن يقبل الطالب على التعلم بقلب متواضع، وأن لا يجعل العلم وسيلة للتعالي على الناس.", "ابن عثيمين"],
+["من كلام العلماء", "«قبل كل شيء الإخلاص في طلب العلم، يبتغي بها وجه الله».", "الألباني"],
+["من كلام العلماء", "«أن يقصد بطلبه العلم العمل به حتى لا ينقلب العلم حجة عليه».", "الألباني"],
+["من كلام العلماء", "يحذر الشيخ من أن يكون المقصود من طلب العلم التصدّر في المجالس وطلب منزلة بين الناس.", "الألباني"],
+["من كلام العلماء", "ينبغي للطالب أن يستمر في طلب العلم والعمل به، وألا يجعل العلم مجرد هواية أو وسيلة للظهور.", "الألباني"],
+["من كلام العلماء", "يشترط في العلم النافع أن يكون مستمدًا من كتاب الله وسنة رسوله ﷺ.", "الألباني"],
+["من كلام العلماء", "من أصول فهم القرآن الكريم تفسيره بالسنة النبوية؛ لأنها مبينة له.", "الألباني"],
+["من كلام العلماء", "لا يجوز لطالب العلم أن ينشر حديثًا وينسبه إلى النبي ﷺ حتى يتثبت من صحة نسبته إليه.", "الألباني"],
+["من كلام العلماء", "طلب العلم الشرعي عبادة، والعبادات يشترط لها الإخلاص لله تعالى.", "صالح الفوزان"],
+["من كلام العلماء", "«القصد من العلم هو العمل».", "صالح الفوزان"],
+["من كلام العلماء", "ينبغي لطالب العلم أن يتلقى العلم عن العلماء المعتبرين، وأن يختار مصادر صحيحة موثوقة.", "صالح الفوزان"],
+["من كلام العلماء", "من آداب طلب العلم أن يتأدب الطالب مع معلمه، وألا يتكبر عليه أو يسيء الأدب معه.", "صالح الفوزان"],
+["من كلام العلماء", "من طرق طلب العلم القراءة على المشايخ في المساجد ومجالس الذكر، والاستفادة من توجيهاتهم في اختيار الكتب ومراحل التعلم.", "صالح الفوزان"],
+["من كلام العلماء", "«إن خير ما تُعمر به الحياة وتُشغل فيه الأوقات، الاشتغال بكتاب الله وسنة رسوله تعلمًا وتعليمًا».", "عبد المحسن العباد"],
+["من كلام العلماء", "الاشتغال بالقرآن والسنة ينبغي أن يقترن بالعمل الصالح؛ فليس المقصود مجرد تحصيل المعلومات.", "عبد المحسن العباد"],
+["من كلام العلماء", "«الإخلاص لله في الأقوال والأعمال، فإنه أساس كل خير وينبوع كل فضيلة».", "عبد الرزاق البدر"],
+["من كلام العلماء", "«الدعاء مفتاح لكل خير».", "عبد الرزاق البدر"],
+["من كلام العلماء", "«فإن العلم داع إلى الفضائل والمكارم، حاجز عن الرذائل والعظائم».", "عبد الرزاق البدر"],
+["من كلام العلماء", "من أسباب الاستقامة مجالسة الأخيار والصالحين، والابتعاد عن مجالس الأشرار.", "عبد الرزاق البدر"],
+["من كلام العلماء", "من المعاني التي يقررها ابن تيمية في كتبه أن العلم الشرعي لا ينفصل عن العمل، وأن العبد يحتاج إلى العلم ليعبد الله على بصيرة.", "ابن تيمية"],
+["من كلام العلماء", "العلم بالله وأسمائه وصفاته يورث صاحبه تعظيمًا لله وخشيةً له، وكلما ازداد العبد معرفة بربه ازداد إيمانًا به.", "عبد الرحمن السعدي"],
+["من كلام العلماء", "«أن يثابر على العلم، أي: يداوم عليه ويصبر ولا يمل».", "العثيمين"],
+["من كلام العلماء", "«ومن أهم المهمات الإخلاص في طلبه، وذلك بأن يكون طلبه لله لا لغرض آخر».", "ابن باز"],
+["من كلام العلماء", "«كما أوصى كل طالب علم، وكل مسلم، بخشية الله سبحانه، ومراقبته في جميع الأمور».", "ابن باز"],
+["من كلام العلماء", "«طالب العلم يجب عليه أن يتلقَّى المسائل بدلائلها».", "ابن عثيمين"]
 ];
 // الأذكار [النص أو مفتاح الآية, العدد, المصدر, وقت: b=كلاهما s=صباح m=مساء]
 const ADHKAR=[
@@ -12477,6 +12596,8 @@ const ULAMA=[
 ["أئمة السلف",[["الإمام مالك بن أنس","ت 179هـ","إمام دار الهجرة، صاحب الموطأ."],["الإمام الشافعي","ت 204هـ","صاحب الرسالة والأم."],["الإمام أحمد بن حنبل","ت 241هـ","إمام أهل السنة، صاحب المسند."],["الإمام البخاري","ت 256هـ","صاحب الصحيح."],["الإمام مسلم","ت 261هـ","صاحب الصحيح."]]],
 ["أعلام محققون",[["شيخ الإسلام ابن تيمية","ت 728هـ","من مؤلفاته العقيدة الواسطية."],["الحافظ الذهبي","ت 748هـ","صاحب سير أعلام النبلاء."],["الإمام ابن القيم","ت 751هـ","من مؤلفاته زاد المعاد."],["الحافظ ابن كثير","ت 774هـ","صاحب تفسير القرآن العظيم."],["الإمام محمد بن عبد الوهاب","ت 1206هـ","صاحب كتاب التوحيد."]]],
 ["علماء العصر",[["الشيخ عبد الرحمن السعدي","ت 1376هـ","صاحب تيسير الكريم الرحمن."],["الشيخ محمد الأمين الشنقيطي","ت 1393هـ","صاحب أضواء البيان."],["الشيخ عبد العزيز بن باز","ت 1420هـ","مفتي عام المملكة العربية السعودية سابقًا."],["الشيخ محمد ناصر الدين الألباني","ت 1420هـ","محدّث، صاحب السلسلة الصحيحة."],["الشيخ محمد بن صالح العثيمين","ت 1421هـ","صاحب الشرح الممتع."],["الشيخ صالح الفوزان","معاصر","صاحب الملخص الفقهي."],["الشيخ عبد المحسن العباد","معاصر","محدّث، درّس في المسجد النبوي."]]],
+["علماء الحديث والفقه",[["الإمام ابن قدامة المقدسي","ت 620هـ","صاحب «المغني» و«العمدة» في الفقه."],["الحافظ ابن رجب الحنبلي","ت 795هـ","صاحب «جامع العلوم والحكم» في شرح الأربعين النووية."]]],
+["علماء العقيدة",[["الإمام الطحاوي","ت 321هـ","صاحب «العقيدة الطحاوية» التي تلقتها الأمة بالقبول."]]],
 ];
 const KUTUB=[
 ["العقيدة",["الأصول الثلاثة — محمد بن عبد الوهاب","كتاب التوحيد — محمد بن عبد الوهاب","العقيدة الواسطية — ابن تيمية"]],
@@ -12491,6 +12612,12 @@ const MAQALAT=[
 ];
 const MAWAQI=[["موقع الشيخ ابن باز","https://binbaz.org.sa"],["موقع الشيخ ابن عثيمين","https://binothaimeen.net"],["موقع الشيخ الألباني","https://www.al-albany.com"],["موقع الشيخ الفوزان","https://www.alfawzan.af.org.sa"],["موقع الشيخ عبد المحسن العباد","https://al-abbaad.com"]];
 const TAJWID=[
+["تعريف التجويد ومكانته",[["التعريف","إعطاء كل حرف حقه ومستحقه من صفة ومخرج، ورد كل حرف إلى نطقه الصحيح دون تكلف."],["الحكم","تعلم التجويد فرض كفاية، وإتقان تلاوة القرآن بتجويده واجب على من يقرؤه، قال تعالى: ﴿وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا﴾."],["الغاية","تعلم كلام الله على وجهه، وتجنب اللحن الجلي الذي يغير المعنى، واللحن الخفي الذي ينقص الحسن."]]],
+["مخارج الحروف (خمسة مواضع)",[["الجوف","حروف المد الثلاثة: الألف والواو الساكنة المضموم ما قبلها، والياء الساكنة المكسور ما قبلها."],["الحلق","الهمزة والهاء والعين والحاء والغين والخاء."],["اللسان","القاف والكاف والجيم والشين والياء والضاد واللام والنون والراء والطاء والدال والتاء والصاد والزاي والسين والظاء والذال والثاء."],["الشفتان","الفاء والواو غير المدية والباء والميم."],["الخيشوم","الغنة، وهي صفة تخرج من الخيشوم، وتكون في النون والميم الساكنتين."]]],
+["صفات الحروف",[["الجهر والهمس","الهمس: حروف «فحثه شخص سكت». وما عداها مجهور، والجهر جريان الصوت معه، والهمس ضعف الاعتماد عليه."],["الشدة والرخاوة والتوسط","الشديد: «أجدت قطبك». والتوسط: «لن عمر». وما عداهما رخو."],["الاستعلاء والاستفال","المستعلي: «خص ضغط قظ». وما عداها مستفل."],["الإطباق والانفتاح","المطبق: «ص ض ط ظ». وما عداها منفتح."],["الإذلاق والإصمات","المذلق: «فر من لب». وما عداها مصمت."],["القلقلة","حروفها «قطب جد». وهي اضطراب الصوت عند سكون الحرف، ويكون أقوى عند الوقف."]]],
+["أحكام الراءات واللامات",[["ترقيق الراء","ترقق الراء إذا كانت مكسورة، أو ساكنة بعد كسرة، ويستثنى ما ورد فيه خلاف."],["تفخيم الراء","تفخم الراء إذا كانت مفتوحة أو مضمومة، أو ساكنة بعد فتح أو ضم."],["تفخيم لام الجلالة","تفخم لام لفظ الجلالة إذا سبقها فتح أو ضم، وترقق إذا سبقها كسر."],["اللام الشمسية والقمرية","القمرية تظهر مثل «الْبَقَرَة»، والشمسية تدغم مثل «الشَّمْس»."]]],
+["المدود",[["المد الطبيعي","حرفان، وهو الأصل، ويكون بعد حرف المد إذا لم يأتِ بعده همز أو سكون."],["المد المتصل","حرف المد وبعده همزة في كلمة واحدة، ويجب مده بأكثر من الطبيعي حسب الرواية."],["المد المنفصل","حرف المد في آخر كلمة والهمزة في أول التي تليها، ويجوز قصره وتوسطه وطوله."],["المد اللازم","حرف المد يليه سكون أصلي في كلمة واحدة، ويُمد أطول المدود."],["المد العارض للسكون","حرف المد يليه سكون عارض عند الوقف، ويجوز فيه القصر والتوسط والطول."],["المد اللين","الواو أو الياء الساكنتان المفتوح ما قبلهما عند الوقف، ويجوز فيه ما يجوز في المد العارض."]]],
+["الوقف والابتداء",[["الوقف التام","ينتهي المعنى عنده ولا يتعلق بما بعده، مثل آخر كثير من الآيات."],["الوقف الكافي","يتم المعنى عنده ويتعلق بما بعده تعلقًا لفظيًا خفيفًا."],["الوقف الحسن","يتم الكلام عنده لكن ما بعده متعلق به، ويجوز الوقف عليه ووصله."],["الوقف القبيح","ما ينقطع فيه المعنى انقطاعًا يخل بالفهم، ويجب تجنبه."]]],
 ["أصول ورش (طريق الأزرق)",[
 ["البسملة بين السورتين","ثلاثة أوجه: البسملة، أو السكت، أو الوصل. ولا بسملة أول براءة."],
 ["المد المتصل والمنفصل","يُمدّان ست حركات. مثل: ﴿جَآءَ﴾، ﴿بِمَآ أُنزِلَ﴾."],
@@ -12553,6 +12680,7 @@ const BANK={
 ["المد اللازم مقداره:","6 حركات","حركتان","4 حركات","جائز","لا خلاف في إشباعه."],
 ["حروف الإدغام بغير غنة:","اللام والراء","الياء والنون","الميم والواو","الباء والفاء","الستة في «يرملون»، أربعة بغنة واثنان بدونها."]]
 };
+const IMG={"q": "data:image/webp;base64,UklGRm4wAABXRUJQVlA4IGIwAAAQmACdASrMAZMAPlUmkEWjoiGUCqVkOAVEspnU5vGktxVzTFXcDLyHNzHrLn7/7Hin/Z49y1kMdr55PPym9zTFaNLR5D8Tf33Gr8X/B9T3609gbzMejLzF+dZ6hv796KvU0b0J/cMGi/vH42eHX9+/Jnz18t3q/2q/wPOl628y/5d94PyH+E/dj+4fNr+q72flZ/YeoL+K/y3/D/2v9t+DF3T/hegL7H/T/9L/dP8r/8P8n8Gn3H+/9C/th/rvcB/ov9Z/1H5r/v/763hJebewH/Ov7R/uf9B+O302f1f/w/2/5s+1/9H/zn/q/zvwFfzL+v/8v/Ifk94KP3h///uu/u9//y6kQaFtZDwE8NtJ+EYhozr0Fvl6tpl47GtR7O6/f82zr6glOO+SVDX/ET3FsZlddBAgAlEXZu/OdFIIlcwfm3SLnU0bC+7v6iS7GbrrnnsE/wU+5CejLtMa3V/NmPHyahaZ9BHF2u3BqT5CLR8GRUBp/w3/7lXVpyc2Gkt36npjPZcmFYwhT4ofr6XtseRSANQ2t/+jIqyNTvW/sFStrT78ohOMa1+JyM+pHkp8MmpPjH19J0jFdPiDbgpRTPac4E9mzL62MvdP+m04KUMVJ/lz+7ngMoNQyJ0fUtq0+D58D0IOeWbmXJP8TwvX3Zk35GF9qvjzV02coJTcKmhBU7CMtyzKE0MFkIRVYB6SD2YpqBi7LGyqB+1Q1Fvys0tLao0P0WbpIDMDS1rxkVzx7jhm7H0+vXCX6eGfsTbiNycJJtDlhnEq6MH7/RodmlQwpB5dl/YQBQCZiHgGixSlLZWR0+sHc9DBkbqCCl86pUgsrWWKS3UtWvAxppY4nexrcqTUoO52CLHDL2v9EwsKVV8AyYVElojaySJQg43RYfpDWT5P1+Fan9QZiT6HNs+5vxDLx0cpmn0GdUCIaL09+Ymay458hbCb4REgFIF4IvDKUTurBLPdD+2Rkon+t2qlBaTcunmBBUpjI7FIOrXHvLWrg+liQo/GcUuuuzbcsIa/pqdO8ghOrTtkun/vodElz59V+h7B9okiciSBZoqBaucziPjNioQOTZjk0NJJnPPGT95a2gKSxVt8I6bt5bZvTbtNdFDPV2uopdKYU1Cdel0HmLxu2GR1XZpz5/4cYWxrqpVBeOOFR2Z8LdpmL81+Lu2oa6TI6/4PQQYPSbEIzqTRGTFTLohfzsEUq2mZZk6EUNaoAwlAUrQVP1x/5fdfhKm057nzUe7RLZkBTfh+ykbUyuDWTfgdxfjxvV1R/wSW2O30SU4INwNYHS8SQMB9xO3sjomWTM0AeBDhKt4bMJXDr9y9f1MZ2Qg5cyT2NM9trSkB21rtIKe1aYhjoQcvgmEtF9UNvtSJgILTDUjAi1Jn50xtXsuMXc9CdpJGcEUIFxl15cvUGmNsCM3MlmU1ex343/t8e8V6UGZR0NC2IgRT5Bx64LtstnESy57ESHCVKlfOiFtxns7Rys+R/QtYtAesFMSFw1g7QxFDgjTkKQDRpmhC197B0VEy9bmJ44mOfWBpfGCwVslSI+0hQFzGKoJW6vRjL2VHs7JJW/+bb5etLxd2uOfol1uhiElvXVJwl1xMIJdTC5inSTZWblTRUUuq/3i4AP7RsvPqAy6d9B43p6zQMp4Qkpe3Xf4mfH4knt97Js1os6iwWz8qHG7c9jSfyOiS+SlO3DfyyuZrTV/wnt8XXNqkojj+h1CBdT90BJcXV7jBEdQxvgmhBCdXBNxA6uC8geDWZFmfdkMYX9otg73mDJYlhsX65bEAHjFt/p4rtFmduUZAd1zlQqxy3f6bxjUgVah9gT62HO1QjnumN30e94xOYrmRy7sqcjmqMGi7nOSNZL5z/zSIuXnh8io9G77jviPnoiRdHQT6TmBuWIX60eUMtx9dbkaK1vKnSkJbN3hJj9RQ6Jjt/i5hatA4dl1sGlQuVAotLOpm31HjR0EKX137K+O+eKOjy8NlSo3cnP5E+klLj36RVI9RudbzlxWPotHKSSl4kWYxMf/GtBaIlmdjVtdN1Nw8eMZgp1fyqWwgdGF6yZKu0HrEHRmsHsxE0i9iMO0+u37ZSqtULsb9sjxlFqfzvK+q+DPeBXp32vsTydPAQd8rrMgciOYXvHQRRc1bJ/fMb51LM+KebtRh+675xlsw6yO6cFBNgfLFtU8iF0rO2R6QxAji5MlUuRP4WZNlVMva3zgUsu/Air+hixDnoGXGSnSPSJsMn5SIoeWhu3kaQ5eDOOPsZGRi0+UvCLQwNUhJgIatd6U4Z4U/NXXqfymAs13e+zBKCDtgNtpavI/lqogMYmLkqJzgiglansykodN98Fyn4MvRQjH2D5oZfEnrZsHMKw4Idc/1knoHhxLDmmH+T2ikC4fbOVGeaYFkPrms5VzEtWEfOzjINMw7bl/zipDDySWuzxsM2xMn6CrP7Q2C+zbo0CsxMtcHvqtviHQWBMmax0C1eBsgBCLXfWov2fVw1Lgv/4SMFeSsI758cEgpc5hyMD/Yu/FCvQDaIKqWTwduAd6MDXdEYWH/22a+dRvPeuFt+sr7Zo7VNYjUzk/lHCc+WwFI1NfqevJ/eG4K955oYOB3KcT8Z8X0WsP+H9VLxXnPTO2mxvexTXCZ2ZpH1RRKNawfcx6CBH1fWwOfmpmkk3UxC8+KwcYoUH8NTLsNoulvSzUDdvrBfAKzonfIiQZlorLV2Z3dsONX+wZXShqRU91oG5djIkuBWJXoltNqxqPPw9Og5/1PMnt8Lfoc3W/6PVLuvK4sH5faZQpTAWhyLVuu7JBM1D9bkz6qRzhS1p4UcRHNED/bk7h0dDWlkf8bg8fZvv3YG32xNZIgeHhD6/QQ4nFPdBu0O+TdmnbKUqOeClNNC+JwzKp6Pg51pSIE5pOxsFLHSfMV66gKSsUfi7Dxe8LroS2T9tyn9SRVrpXUmCcY0ZVQopqsMzv63qvr4pAoDDhpayFBAilENH1xQFapuCiTt4wXNcK3ckTe+fVSVafw48LBvLakauw6mVo2NfJxp1iz7i/JKWQz2dHjVRPuLbQtuNlUuA1Un/p66KOApuG7lt+hFofTQAobuE+D3pYukx4pbMAQT2z7V13B0hB1UbSv2LzZnfF4IiYSfxKPC2MmgFwpGBeZoBnXXJGOw8VxmzDeJD9pRZalhBUmlOi4/uNa0JGMs7LyEFv8T95QEzNBocn28Ud3nYz/Q7WZiZYkbAOUCyEdwneRSWYbXB0lzZWZF1FP1sXEf16WeoJ/g3tV6+crL6KJroCfNq6NakAYts9NBZN3+oYH33wD2ahGEgBbUM6h4z2yECd4Y9yEVDujhfCWJjCI/u1fgld8NHYanz+LDu48IXo/IoQ+2htajz14z/QP9woGGbQxQEKKVxR/hN0QZA2nK1LjBN6s/gRaWhKvy/7hkSsut+8NUMJNFtSPR1nBJ2l5ah2ZYg22bW3V87ucb1W98P36X8h5joRUzSrF4TOfceCwdVDshuHDP9swU5MEudRZt4+aMg8rp8y42U+Z3iodSimoJPbdBZ2DjiMoMcf7uv2wVcgAT4byvijkxhM8EVf8j4qQ4ZvvCK/8VjZW8TpyrDzXqNnrELpEzjS/lKSviIuJ3Zhui7J+tvtVeCw8Tz6vg0baihT7pMoLp64PVi5Oqp45y9cf5cxHelu8OilLQM+NomV12Lbkz9AFXQq08g+YBTrxQus8GgUbJn1ydVUU7mYk5vB9YzDHZ4rI9b7wzH4a9sfc+/MYrlVWtgZEcTsaX6obqAfP/idV7DPX7HP1mCMp+6pqSVlk2wsRw+LAOfU41ZEazQuWYbcnuUhCmDnxPgNvnCXF4wVxIH8j//jz8MU6ZqNPboF/msq6MHf+eTDWv+OW+KVHUUQcN/XxQTfMtmVQKeQgngYbB/9cz23dR9GPL8KtiDq24R/4Y4MghD1uIZo/HB1Nw/oxdMN46ME82JdI6unNdlKR98kkbXxCED7/rYmt/+O1nP9Ozz1hTnT0V2wkEmOaTRXRL6Iy4sJE9WSV23SZlj81YpfOrQw4gQOS0Peh839NhV++HJfs1PLAABfubYpZgH4FrzypELJJfGLPkc/4PfCBkARXsugtNASk0QVFNVtyHay7suyKfBJ3zccKQvZhpU7LqXk3DYyqpjYIMpGi0l/lv8tI64ojqqkB6HoREdgk8SMMcfVLi4cOpuVDq6qnBQD1hGPk7mfws+lxRgcLobpsMfmLV9G0Y2f5EMoO3vRvm+WqrDrmM9WjTW+MQ3o20Gh/FwU41Q16CI9fjOoT3GsfU3jqCwHol0paqP+EMKBUIHHXpTgXTlPTN92ghbfH0Q54+TWma+tIP3sumxzRMzqLwGdgku5sYAzmX2BDOF2JjYlUH65tKfr/VT9DeRRgDYDqknO1v2gAhSsirg4lkDRuBixYWCsFg1PZ/EMsPyeMDrvUBgJl1Z69Bde4jrkc0G9KOADXe21zHa/XVNihBKAUtzTxAU6AWf9ilGPpLB+gC4QXuzn6XiznzMtqTRUown6dF8VMm7f6crJTJGvBnWVn6J03gqlqjN+lYf7Q8OHRrIZyqBMaWv8wYAaqwyfmUKYSp9N92PL3mv//Wg+6D/n+Db6GTaY5DREBl7EPEQ6FyEFvqGd6y1lIy6vHBE2KI81M3+goS9mp1Ni+3vd4S43msGzxP2lfwAdl5P6RbADIIprK4of2yUmMitdGY3AfsZ9lFDTxzBwN3ovbhT51LKaMxuqfANPhGCWxohGfKnRt/pnvJ+gkc4qnhS1aOCff0OuCNOmN2G+vjiwhKWW9SY17iOIXITOd6UAQEGycnU6psM0jnqKv7UTVMx1z4jxAPgHtpTXA0VqnVDSz/MjgXX1BlNQJoIm5Uh3NH3xii8pAr6d4FPzUFpeALq+adICaS4KX7iFitJz/3mWg3S9i0LfHINIP9m6KIC/6FbV4XL7c4CoM7Jj0jRjfa/9P0zZwR9Qh8fScrVRSuU7hfsA1ub0rXOlwi4yFJZC4bXv2fAfTrZrfHMgzFahZ3ArHHfxRSvjQXoKcEoEAFmjmOwgVV1IULbXBo6TIlGXBn/kAnlhK/2R/pIAbxvpcC3KgbKgNAdi4/vzErucOS0uy0Q/EjJ1OR/8RpM/OvdcWh9CFHyIMnRwgGkHzmkk12DXwHhRu1Az5OMV5njyd8yxHWeAL64cOY+U/eShpYeuGt9ec11+X2UjhS58c+wzRDHS0e113XIOBg743C3n4/dXvII7t45sUTG6Mvlq1qHRawRYujggD2UVMgciTllQ1NqiHDtZ0QQH++AN5qHaJUnBEkyJVxF3egq/b6SVCSO1f504HWDYauXeJpqVwiStaK5kT2AKcePWNvxjUJu1gi2YHo0legtlcHp6kRU+5va3sb6Zta8Zjq7u+qKYwgFMjmKy3nPFS13HbZ/BgrfYQ/6J6xXQr5ckI65VdFObhFaZPx7/TFUhwT+VT/vKxyrqLdLN47+HYikJahmM6Q3pYFNjkaymNdR8SMWgvD3VerV7crsT/b+dUUchk37+U8V+jeTDeKzY3aoLZiDP4job25CdCDum9V/87OhbOcliGeZwI5gfj2AuAzL1AB+sfs3/cAhuoqgsfi6J5++grbxPfDGuEgfltj3821rEjbp5lxyQBs4tjPY3yLvDw10tr95LSDvXJ3WoHE7LeXPzLLJ72VJQumW3a6GWBv1Gnfeptt7S+kB5es/FYLK/WN8BVN7hU4MffyzaQradrEh4KeDoIrga3Go1JPsZeRLhaAX7tqaU1V/QHSc3YqviWCI5APZDoC4hIfmsHEUNdO035/yvePG+d09h/BuiWL6WoaMGbf6LbcBb7JHDlTv+md/eKPkcv6FseZev5NLzKpzaUbc51Sfv2I5Gm+GetaYN0ifZQanmFmZW6mS8fhKj6e2Xx5G+2o3Cts9ymYzZMvaAdVNwNSWMTWORL/0swqEnusFl5mzr5zRLFXwObmUgyf/+HENCWOaST+ErYUG89++w2llHxVtXvyjLMEpc5DMdZksOxM0EBVYwbG4gHenBreJkGBAMrjcL3OuH8yFUSx6MYz+FqP2dC/yFBOEFWP4pULAnZ1wc5Ma1ge3A5Nnr6bYAITcFw5pS6PybIVqLjkED5BrKCQdJYlcogb8LfqJc4RRejqBfWOlO1TT6ADC4Ix1AzdUy883Z12wDvoO+vVmi2hREp/XVSBuEWpwlIk6EYO7J8x9Gz06Pd66DGXGInpMZb2mBUGHhtJQ0FBMZ/UidtQUdoEYqrqL08iXRnwcHe9RUsFAP67J6ABvzMZal/ym+hBZP2ajEZ8o7+Bk8U3T57Rf/WkI0Q0CeRdhHNQLfheP1t5FWBD8R33lIZds26qlUik95ns0Gqu2pDRJcOigV6F4IOewlSPIHARKQNnoX2gOnFLKEKMim8JvyjqFi7y0M68oQU3htcoHvuyseh0ljbiLqYrGgq/LF5Rtzsk4x77If+YZXdrOn28hrl6s+c3eBe+IsiU35KEE6chdf1J0AIvrvR/aQ0wEhuT+pLJqfcy8reT0kUKq1FmwDWXruRYRB9gQmkZqS6N9o3KGzd6JlCyivhiLzOWF/cKGrZVJsydPXLPDKoTWodOrQL9ABnpS7vkM9HqPmR68Fk4um2A0ZUj7X6ba3CLRUzE9wVXKVii/TO+e0ZseYAT+lPg6HPQH494FKlbE6KxluJyQwxv+I3MyCIZoUEHg8Hz88W+/0aDJf7FeRnCqTtHIN7SM/WdjSv/hiCS39a/mLVDf58KazQShOZHv82qJoRkFLEKqCqYkI8/gtlmxmjuCsW4A2p5IqdgkZWh5FOEqwz53awzGzOR4atr3j+EXxwDciZOueSHm7fFIKlVKpg8vLEGj2s3J1IEIq2UyIv77mCU+3+YJIe0AOYHTNwGVOwIt0nyd0fMYFfeAP3q7+4h6H+j4MaE+JLH7fhsiBDVbHVyq/13mA0KNz2XoCF0sIM6s6pDbjQMOi1sP4r98LN0nwcOBrXP+VKwu3iAXMw2BlC7IqoFRihnq2gSEC/G9Wz3gik6IyS2K31+RfTPubY82B4cFfsiqwkTQW77TVTZy2ZsVRe1RQ5zlvcOiX02q1dQzn4jyM9/ejqltUdRsvkVZDQvl4jJHD0gkIu5WTEUJPYssK4w2fDqV3eila1w/+TOfuVdJc0SjzZcdrx+FD4WdsPtmOlxH+SGdFdcitXFrMan/PTAeE378jsJHOKOECgS8fl6abbKlQEqsiVMdvxrRS2+f99rMhGgDc7Z3lVYEx49MwBMTwWF9MqRhzcwLXUX5PakrIIDF/EKh6RswTXcgMjqvB2NUOJJ3L0v+7tkCgomx4Ny/W5KHF91cNUFLzOGWbwvdFbq3kRCJK2nVT1RBwfiTTY/2pu+ZQ5I716d/wqCvALcRyuP2o3kBulGHLVwmWQtmqv2v0aMUKHj+UMsBJBh+Xg9qqF9LSffG/S1UEKDnaGHH5LHDmUfR/ISEUUq8lePad8wHHYfyzogzDn2gnFsnHQ94puD/80rWug3oc3qCUUp0dOS7OoswWWObi5b6XdSrpdWgsoeCDONtmM+Z/d1utioSCN0mJ5+IwrddIVfvcXgy/8W+vaFWP/g1hzENh8IjVrZmTb2ft+ldzJO47eLPSXtzCaUx5Z6Odt/hsOq3Vev/FxKyXSHmF5ACVYBRiw7m5y0gI0ApVpCnSdMPL8h5ptkmXk1eUS13vswur3PEiHKXFMPZgrULOl+8b5QL72mZIvMN81IhOQqqZX83KQ3blZfoY7SjiOv44AtlVwkjjrBDxPaAPGy/qP4lfjTnF9Td48+hDGZGVS/cDhp+qCWcA04aEILnGHor6s/Pw9MZWKzUc4GHLCWlj187Qk13QeGU1dFBGIWThWh5M7PB5rtdQ5gz6ohmG11/VwOeFbJggrABsVEmbhdDVoxV38hqg2iN73cHrIzsWwJJh2UsPP6/YkEimFA/Z5UfR5AhFtZPQ1hwEaf7KOY2G63OnnVX84YbFGmDY2Rm6qEG1Yf/Cp4mp1KHAXhYxfjN0GcmHt+45hannUBoljrTANKJWXf0nxaCwQ3gWA3YH03CBsvLFY4JeLoB3yaEzf7snGZYRs/tJQ5OoII0pXCS20c/Outal0b9OTR6SyOwF5u6y1VrXJunC+zth1Y6JBh3bXTH1Us7x9eIAHkmnRbJEWGcQCK7XwmeAG/0eAATpzBYPu/4Q9bAq0cToHV72auXW1qF77m6eypiJWRmWPVv0tzKdjp2wMbEH56h6TakoIxIBhYbdjaY1IKWRd+7B+B/ai2HNoKGuFOEAzjTmyRefjuCf1/s3lhZv/NpAH5jhXOzmb68AiGsOOMo4Ge2RIssLRpP5qCb3/n8qaMuc3AUNUb4RtwQQS18zI44hJ3VUDcraeiFObfTuJ9cSAQlBnwWjPsV3OTWfW+jBTnjqzFvEMcm1LYEbVNrZzpGSpKFRUjrqVZx9EmysKtVWsMeYTcmji26xP1ZqmTZcMzkwzFaSVCB1VLoVF/PwWz4kWDSv/lZiqEbgxcuDZgPWGLPOyCgKCuY56XeCCUA9hIg5WirvgWpztogsc32dF4Z2vYksXMCKNneOM2Xj5EOLFCTuzHypodiXp06+25TduqNWaU5C4JbdFdHiPFqpg22jpaqjc5LKYKmVS7zgp13C20VNyput+9xrzg9ZDxjBVew+uZIPDh7D4NCzd60trrRm+GGkfAB5I9tnYi+u+vzM1VpebcZW5KQPgTDFhrReYEEqiM/1cluRgqtvsF1arB/0TzNRk7hRrqoV7lsXo/5PayHZ9Pu0i7zaqV1MOwOMACwAxHEbxwdpTAoDPA/ATX/zXlsESSjDukGnFCjuY1OKzGg7igg3DIikHQGdrvBpSHDub2NDUds2Ev1CI546WgIMy343LhE+wFNMMYGUT/cf8iZU+LfCGx8eIvzMqGM0Edtzb/Wx1RA1ssK8UoqV1s9mNJKVXHfnepV0GL/pH2VlD1nu335jW3AeAZFIrYBxPrZn9ucLl4nZ6YKddgcrsMmIyG6dFDgMkYVNHzqjdL0hXEVoHExEGnAhpsfUsS7lO+zjvr7Dov2baJUmkbM6qK2Ud3AQqQySSeVdvsmQ7yC3M9hTtFmhHzocz5F2ZLUuZbenr2+oyURQQvD07QSjn6kyMScbltU7xNhswzuRwi+sOVX8c0m3KC7YgZLWTkxZiCnzQYtUFyDft4cDRLOxGSyTZ96sALQ1p31vWI9Dc2M9ADztVzGZmOCJeDyPjtgv2daEIaIzZK+fMREK8aIQr5BvqDyIQsj9ZQipOQ0ytW/ATJG55p1mBVVGTEZ4X/icoDwGOYhbma7Q0P5RFLBAVbHj3ceOBmBae7tePpopNKr4yz6sFykDPuCBxwTYI0tLEV0NDDMk2sMQYO7H8ueKUt3cpVJXlPWYQdfQeU2eqRnw3GHPtLarZq2r/dzUNAH01a0T0LVyv3gEY8kQNcW7vtdNMCEQ68oUkMDHBgm/xZIQV5aUzk1776/dkpUFSE5MRYsulcO12JJeqT/SDcmuaH9Q7S4+lfF5hJ7yfEkuusaM46dv6ETjh41EA3dqxL8yb7N2fqARpzbW937QvOMDxOwOqX0UlRGE/BBh83UkgBaFEz16cDPvGg87OJ9qvCxMUIo5Mo/JI2nKznDuAsNC97OoDoK1hDxlfLsCUiPD+9NmscLeEb8ta54bcw9FQ6ys6N6WpHG4w6EyeyMVld4vFl3OBwT2rdYketi5+yHodO2w7NATFUf1kFL1cHKJGS8DXonziLrvRLSTtz9qS+8DvVV0JitTevoiAjJ1veeN2cJUU3OlI6zXeliwrzPar4zvnxPivBgqEpe7Az4aarA+StPEbKa2pbMZab/0VDI9K+3DVeUqTn/V7Se0fma3ih6XR5fvSa8mFGOhKRggFUahaMYC/kN1HYIzbK/3FZmEoKwMJWjkOFklNCZGywdHZYuyhB/R3A954B+INGlk8f2vvZdbBr8w/QWmxhPv+i2bZcR0iJpIxdiGZnEK6Sx4tDgcGR+F8VosRZeUon12rQGunHY/doJ/fwJuMpgtPqR4wCMqo2L+vrwoZRn4AYmjOG3BTmLgLU0TgzETq+E+eH6YFjNSAjS+9PbLIhnI5uuqreCnHUR6+yt73anh015ahIehC8FiA0h53pCYG9gmbUsrsoIMu9oXTOR0j1IewCMEe6zaxRFqyjavDqf62yX6/Hpi/4HuwJfSAW4fZDqGAu9M6EnX8CKzQgXsA9wkXsxT2DvRbTVoyJP9cgzMekCpwajBbF2ETTacG8qZlVoE0X4CB2NiCMHKe4FkP3ibeCbR0o/P13PyQu+vOytGsvmC4ShXUsPAoGVj6GgSCdlOZIoLOcwewG+OfECi1VuWcuoncBK6tfRSHW279ibl8lKDzk1woXwndlCQrjvHk+1I+1T4wLaPcVY9WCsYTJh9j4Jct8SOBsEwQey1NgZf2/Uph4xquv8Bs7RczjXK6fiESa4h1qcK8eOKdYrZGKu99boL73OtxGYqHJ6YnXY0hY+seiAZXA//PCSPGJl1CvDXCy5cSevyS9d6Tcmy6lBFT3bKckf8ao9JGUMpG7vklCU9snHsDi7cbUHNIjy6ric6bQQuGjF3Ktuh1VjdIhHP5tqh2IKXabfes4iMp4ioO+waVfABzpKtTfiDG5Vx4Tl5uxoIZydEKE0hbZRgV5sBEOfU4DHXP5x2huiSExDBZ2WuGFCKqccjMbPLRS+7cglS6aYSbCEnjS/C8cZ4glMsiwLueZxuuo5G14q+FGocH88nho3MLvIAzmlU4o2EUGGuPIb0PXaj3GoXlbQWSrhjNCxJAUld0lN3BPi8V3lGKwoxF9eWEaJjHiFVQEAiytAUyeITxIIypcGj5yAjYNxIB8ig1WutFg11lvSJLFg0ZDBUaTcVWKGw8nbIV+GI7vp+HRFbPaOLLAimZE8hlDmLf0XodMdESPIGJV2o76jedDHfBLFqR0tmEPyh0JPh0p87CvyYj7CAzrcFoRIE3k9jV8tlzJGWGmW71YveMb0WiDrvEpanoWXeJFfIxS/Jnb9eK3a9ply/goVov5xK2b76YnrpAp0VgxHPiMloZntHK2vFEoURkSe0Heb/d7TC4GO0cNB1mQBqAEkFY8VThryerOo+ra6N09B41cQAA9645qzpXEKL/UzX+vOWyuCdPpkJe+t9X7Dm3yCRB2m04Vnfa8yU07/lMzlrk5C9nkD4auMWGblvHf9i4zow6ZA9+vMfxSh0NmL2z7P/yxvV3767UHRCct1sESIcqTfw0JhaNpwvYvS/c81MTFfel99A3bscbBZ9sWlYIzosp1uL6ag0MjDunr4zv1E7kEtZ8enXqjvxKrYMcBAHIDtmy67HqjT+Dwc9THuedTuZB4FbRUMgNyWOszDxMLN6D2H+pVrSoJmoWFtgF0eY+RrtNIs42peUVgPZHuLUILfaGzoWwTo+k5aV7lVFsx2n0HeW1YIZyHy5/1mXRwaFFswZvRG39R18RPdcGVkeV7AbgDQZG2X42LQb6Fe2YL+7dP+bvXkjmYjTxpgzzgOrkVX0uF/5VpQrI73DMJ8v1zsx+DMQ2JQs4TyMCNmy7YCJtQyOaRKuOifCGFQATRvujpkbxDeTgPiHkMsH4YcZbmUqCkE6AMuBCjFtWRGIxIm7HwyDeptDlSBAoJFWysETQqS6OeTgryRtDC/LAt6iD23mbGg738JLltJ0Qxh7GB/dhMbE7e6JHTao0nDS64dhTsIdaIVL8DWgJ7FR7madWFV9rIqseKMEcAGezUAYevxqgkaVGS6TMVVdywIrvQIsGLIRw/603hI5mtbGg6w8YmHmMG5/ImvIUmS/Ha2UQ5GoZLBIEOGW+vn+XflO+rk+NRk+o2HyMjpcSF4RZbK+2ccpISvIa1Lkrt6HuNH0E36FrrqIcNNVPHxV01Ckv63tOY8ghnrlP0SupEcZUIkLo/55EkeS9Kk7z+FX+2yv34iN44FS6AxJv4SkFXB/qLvq5RTaf1pLM7IcTOnNvg6EcipDoaOzxxa4n11q7sJq6GKazUtZN8vehnCX+09Jf+WwEfRP4zcp/gpcyXhRIarL6awxKK63Ja3e/4TYfNL+oMiMG4NuNQiwho7xWpQDKz3vgFhLn8UMoUYBCfe1pIaZCp+nLOgAkDulV0fAEkyiX/OpXqcrH3RTqAUFEMZsz+uQHUxkcDRxnKXjhJKj44hafgNh4mnydAnppNmbj2Hsi3ClzmCgZOKEJJu2IwKxflpP4DJ09SVe3xIjDM6YG5/AuofYxcw++FX4NBdWDwGpXR9eGgnsA/ZnSyCTqM0EqGrSoujK6MGAVugyX8BU0XJm0+CPZovLF5Y1LFotsk+u5OGswHQc+Go7f8sBLHYiZ9Q/2fpu0FA/Kd1JmzZMhDWeFrHohbcMpvxFVcrmRSxhtscVZ6DpwJqGWP1sJ/WP886VIbskYvLMSBOyWx450WNTGGHwrpAVbIG7OgKj1PHX3hrUI9p18EQKcF5KkIzMmb5LA316LKPN0zZz1y54xkJe8PZlHtwYYrPvs0B224EkVpC+V4lEt9p8tChZXx4IulgZ6LEnDDdbSlgYOAwrlabm0JCpV+nIxSA2VGgWoLy0MjkJ+jVRMQJokzxAXbqLiNBqW2UVRNYRISAk0OU/xwHDz/o6LKVI1R9Ql4TsIWP2WWjt0Jlo4SNGaYx1f1r5bR+tlkueLVcIZaWqfI/AbTaTa6vBpWsFpRTSrR9FKUufW9Fh+AWnt4moQoa7RcYb15VfzjlltNUzG5ZYDUQvocIAIrsCz2qLAK9jdUyqi2lqhiJaOJuXIZoOkgYvrRvhHLZQCy3TykdOkpbySwiN+cl3KD7g2V3/ELFKSZ1BJNT0e88zhvTGfpxXSOk//hF2TmL+qmvUlAwnIXyDI5N/+B0DZiZPzzk2QJNsXnNQ4h0b4N+xoY5mSdiEOrKVvU1j3xCNCyyNMi7/j9ynY4hRnrLeZbyLiuxzfpYN622L3yptLaefrHmG3I6hqHuwwvzqk6AU9VziKYI7QbOmwrsQoe8SrZIyeIopMTnqq1mHioR3dCPcAtLr+RznRihs+koyhLDMP2ONNdcUjSMbPf8OHfxWZTvH/m4NMXaR3RYMimPxPOL37y4KLRbRZEqt2qCoDoXbG+b8xms8IMNAj+KrMWMe1+iRZJ0EsnXc+YrrklFLazlkblBIbxRcfRjGMYwjvm+HLwJLvWT8AnU57QCB56Gnn9nfA36z5fQESkjVAfIsP5/6W7q/0/j09QsN8pe8MoodFsvEXanSSI4KlunoHsmcLr5gQDcee3f6/ivMFuJ9Z3ZM/Lxdhte046NYdN/vC2jfTk4h5ZYqCxYVSBasyvhFJZ1pQEw5lVwWNGJaWMKs/3byuwrto6B4U0nk+c5n9VuCFIVLC6txzDelBIXjfrUJfs9jm4fKCaUXZmw2EOuBdTtSRXMwMi4kgs9hoceR16P3eD4mrEPyiffsH3IloBwUF6vRkH8P5D5YNcF5UWC4X2ovISrO5jUoLoBj3iWUZYibPxMfF/XQrwJy5LY5Zgua7iRSqWNCs6fuPvAsoyJYIGshnmy7s2DyyaOfH8ssRKp+66pb/I6sQI0vL7b/5WpnPfUqlirOp6TK2UJLfQNGCzPpEzzd0GYnxCumw0x5LeJWDlYD3eRYRaBDK9gHwQWqiKlMwiCMRVHFtNdgWAq/A83+6VjqX01oK859oOeVB6ZDjZG2DZPD6/Awz0/nBUtTQQ9ylkd3nOQuXKDXkdhzgfXF0fkDIVtL1y95hTTngf8P5LOH76OXlo3xf7O7utyv4oOhvz6lmq0LvZQgG9GYL1XFta8LtMAZ8Qdt1hdfCByxrUTsAIAzayb4FMTzoyfVjfFBgh1zeo7Dy5+dkmmsakv6v3ndWZCOsFLcOzXtIMVkZvF2t/moZkSnvq5FqyiEhhaWfIDIxCw6pILIegh8N9EWfG/TMjzIAVMO2atPHV/5fuEYWIQGlRFC2WZAj644sEoGptKojQDSMXHUD+8p0B9MNap+cfC5YOE7EZu/+NywDNqK8UwT7YdESBQnb4pBqIe4luomUtBDCsOSYkwwwb9cdStIoTk6B1XLZORA7AvAroDSzSibZchOEDSdl/PHm04KOve5TCtnSJbxrzypvlsNmvqTuRMJEXL3GS7ksIq0mxWYvhEnOeiuZaCTnjxfYacEr1OHknp1J1c90H0IysMpFQ7LJHm7fBbFtemQsZdCJwyWWGWEHDH4gq6ZO9mD941Wcp/kyjUuSA2mtqMfbDN+bJmn/Xp3fen+DJ1D3Qz5pchUGIMcxiAUqZRH/fz0Or2n4ZmZ65ZOWSubBS+hO+mTSKlAwF6y5xUxBzWgRagFIse2YXChl9xERYyBr354B1H30DvrvuzsdF+bvjEf+ucCMHuZu4ebLAg6UxRyqSLdLJDJ1aslLMoZSdGifkwkud87bZMEDYpNJlm+CFGqI5nhPm2wNZPzJf2JuT9UDTpegauQJQprmW9RVFeuBIK3GI1iA76/VIseS+bNYPtG1CDQTOtJ0YeWEDKAT76vI2E14G7Yv2D17A26sFPIGJ6PmhtpN/K7WINzl0IECC9oncGY1Su3iBifU4KpojaI0FrUUVWQQKYk6vEqOJGtv+gzWbY+eWGcp5AjW0JdddOARbLCVBa4QNJtYaGwLbiZRIJpE6oLG5OrybwdJp2c+X1jagsRT+JzabygCmlrE3lX8dM8YIddGXMMNy5GP2cHatYrAe8+QqomgAU07ZsZgKIFv1E0HYYdv8cS3mrlLkipew+b0+6Cu7TolMeCZHmwFIhm2SNQ545e92bk2eQqkeBUHj2RY9Di3xR4Pi/2KqwojjcNO4m/b8nf1fAx6u/z/bUMgn53JSwVUd6bXrE7AKK7gneswmrSh5cf/k44++gSrilkRuCK+zCZc1XxTlWs0tTqV039s6+CYKJLDS8gLz4ytgMo96fgDKwx5bTcu0/hFBHI0cmUgnISMSwmw2h2DDQenzqwGRghtJQXwz3N+bda1yD8aRrCcOfKbRIrRAO9rxvi8LOlf8dfejETz4JdVh/9Gte3hZUKZkp8k9MonpRSLLdkhewptE7ROOYFR4VMn+FB7OcI6+f6LXq2YQAbx/a2KrUa8CQFBkqDn6RGWNO5gC7X9GKFV0Q/L2Dxq7PySZhstXaO61IESrT9poCK2rrBVhpUKpKr+NJ40CcJB/KMt6CjSJDE24+P/raqesUirLiZwLQWxWqA3i+AhPvJH9UmHpmOiKfdg3sW+fLQjywedzihJWnnmGqPxT5uC5PMndb+vBkRUgpSKudrUOONDKs08T4X2ZqbP/WJ/GbGdy8c6cAUdECHJL1PJS/DeD6HI1iQlFxzr2b5qZW/Ni5AJncYI77ouyGRWERnZldxoiHWHFL84SAABZYtEhEuvuaLt8u+gq7i8aapnN+F146YnWfvqLi0fxT/DNInXO1P3EoODe5zyd7lB1VLjinsUY4s2m2nq6OFwiYj9JVHpe5pvyfpe42n9+rcGh4nRXugXci0UTwzc/Rq6Q8frYOoTAAsIBoNya+6mit7TgaGu5TViwcRmu+91clxvvWki1OxK2sdUjjhYOnQ/YYAp1x9ncMEUByaGa5iopAEbP31hAO1qJI0SJEADDHa1yep1hbLXoa6m3TNmBUNujADxjPCn4fgdWLbTPDkcmnb6c+NjDOxz0BJTa4xHqezoK5223H/ibQAAEBASrrQEOHmYzHXZNfAkMLujzb988ifv/V7ntqSBoxew1cDbOduAHykUiAIoAAA9hMpZYWpAv4IIeDmN5pv9wefw8xbJ5YELtHXAwAzueOVosz2bQDXyTHvqcKeohVYoaVvkKGdIWnn4bIyjO2OSCOBQ87Lfg1WF50NiDLfegZJNr7W6wI9JYHM7xQ9Nrjd4qV/toJoox6mOUXqhLuudt/9Xf6tYioHzkTuAOcrTRd0H4EL8Ka8rQCdoWsle26OYXQkOSIl6NMFdFyAKZROWxtI3FJ2Vb8R1upV/Td4XC95jIRZyZNcOJDPqFrZOSxK2EuvyFLGE2QoxZNLj7sLV4XBJyR2WLZvMFMwVueUvrWsTjWK/+orOoLnZwOoNd3M9cvbMPE7mlcaVmJ3WQebnLnpBkXI7i0RPLS2Fo2tEUtGBA0MO7hsrGCgCE3epW/pD5SVT+8O5ZV/zsP4KSPZQSY7c4Oe1w3sDersxSu6YI+/VK0b049FjquBNEyeDurDxDydTWecD+sTWKYeTWWQRJufGqYFNT8VAQACUCVFmQsLcJ93VGxooFKutAhTdUBuYa+Gyt4xbEEPYMn96HFrCuH0NsbBqqxmMJ0eczCrBrnO2n6rXluzJmu46QuZgIhK0dCCsYVO18nke3QxlKEUCwMQQUIyKI8T7z8hoQzyAmuMCNmhsh+tDCEWkLLLGScIMij91o6jxEK2qPn6U89UL0KMJoLMErkoFZTiLsgn0wAERYYAAAA==", "a": "data:image/webp;base64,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"};
 const $=s=>document.querySelector(s), el=(h)=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstChild};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let mem={};
@@ -12566,7 +12694,7 @@ const fem=()=>true;
 const zad=()=>fem()?'زاد الطالبة':'زاد الطالب';
 
 /* ---------- أيقونات (بلا ذوات أرواح) ---------- */
-const P={hands:'M7 14c0-3 2-5 5-5s5 2 5 5M6 14l1.5 6h9L18 14M9 9.5V6a1.4 1.4 0 012.8 0v3.5M11.8 9.5V4.8a1.4 1.4 0 012.8 0v4.7M14.6 9.5V6.5a1.4 1.4 0 012.8 0V14',home:'M3 11l9-7 9 7M6 10v10h12V10M10 20v-5h4v5',gear:'M12 9a3 3 0 100 6 3 3 0 000-6zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2',book:'M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14',tree:'M12 21V9M12 13L7 9M12 11l5-4M12 17l-6-3M12 16l6-3M7 7a2 2 0 100 .1M17 5a2 2 0 100 .1M12 6a2 2 0 100 .1',pen:'M4 20l1-4L16 5l3 3L8 19zM14 7l3 3',q:'M9 9a3 3 0 115 2c-1.5 1-2 1.5-2 3M12 18v.1M12 2a10 10 0 100 20 10 10 0 000-20z',wave:'M3 12h2M7 8v8M11 4v16M15 7v10M19 10v4',sun:'M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500L19 19M5 19l1.500-1.500M17.500 6.500L19 5',moon:'M20 14A8 8 0 1110 4a7 7 0 0010 10z',star:'M12 3l2.500 6 6.500 .500-5 4 1.500 6.500L12 16.500 6.500 20 8 13.500l-5-4 6.500-.500z',lamp:'M12 2v3M8 8h8l1 8-2 3H9l-2-3zM10 5h4l2 3H8zM12 11v4',list:'M8 6h12M8 12h12M8 18h12M4 6v.1M4 12v.1M4 18v.1',open:'M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14',mark:'M7 3h10v18l-5-4-5 4z',beads:'M12 3a9 9 0 100 18 9 9 0 000-18zM8 9h.01M12 7h.01M16 9h.01M8 15h.01M12 17h.01M16 15h.01'};
+const P={hands:'M7 14c0-3 2-5 5-5s5 2 5 5M6 14l1.5 6h9L18 14M9 9.5V6a1.4 1.4 0 012.8 0v3.5M11.8 9.5V4.8a1.4 1.4 0 012.8 0v4.7M14.6 9.5V6.5a1.4 1.4 0 012.8 0V14',home:'M3 11l9-7 9 7M6 10v10h12V10M10 20v-5h4v5',gear:'M12 9a3 3 0 100 6 3 3 0 000-6zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2',book:'M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14',tree:'M12 21V9M12 13L7 9M12 11l5-4M12 17l-6-3M12 16l6-3M7 7a2 2 0 100 .1M17 5a2 2 0 100 .1M12 6a2 2 0 100 .1',pen:'M4 20l1-4L16 5l3 3L8 19zM14 7l3 3',q:'M9 9a3 3 0 115 2c-1.5 1-2 1.5-2 3M12 18v.1M12 2a10 10 0 100 20 10 10 0 000-20z',wave:'M3 12h2M7 8v8M11 4v16M15 7v10M19 10v4',sun:'M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500L19 19M5 19l1.500-1.500M17.500 6.500L19 5',moon:'M20 14A8 8 0 1110 4a7 7 0 0010 10z',star:'M12 3l2.500 6 6.500 .500-5 4 1.500 6.500L12 16.500 6.500 20 8 13.500l-5-4 6.500-.500z',lamp:'M12 2v3M8 8h8l1 8-2 3H9l-2-3zM10 5h4l2 3H8zM12 11v4',list:'M8 6h12M8 12h12M8 18h12M4 6v.1M4 12v.1M4 18v.1',open:'M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14',mushaf:'M4 4h7a3 3 0 013 3v13a2 2 0 00-2-2H4zM20 4h-7a3 3 0 00-3 3v13a2 2 0 012-2h8zM7 8h2M7 11h2M15 8h2M15 11h2',beads:'M12 3a9 9 0 100 18 9 9 0 000-18zM8 9h.01M12 7h.01M16 9h.01M8 15h.01M12 17h.01M16 15h.01'};
 const ic=(n,s=22)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${P[n]}"/></svg>`;
 const flower=(cls)=>`<svg class="fl ${cls}" viewBox="-20 -20 40 40" aria-hidden="true">${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-9" rx="6" ry="9" transform="rotate(${a})" fill="#f6a8c6" opacity=".75"/>`).join('')}<circle r="4" fill="#ffd66b"/></svg>`;
 const geo=(cls)=>`<svg class="fl ${cls}" viewBox="-20 -20 40 40" aria-hidden="true" fill="none" stroke="var(--c)" stroke-width="1.2" opacity=".45"><rect x="-11" y="-11" width="22" height="22"/><rect x="-11" y="-11" width="22" height="22" transform="rotate(45)"/><circle r="5"/></svg>`;
@@ -12586,8 +12714,12 @@ const thTitle=(i,s)=>TH[i][0]<s?'من أول السورة':TH[i][5]+'…';
 /* ---------- عام ---------- */
 let page='home';
 function applyTheme(){document.documentElement.classList.toggle('dark',!!S.dark);const t=THEMES[S.theme],r=document.documentElement.style;r.setProperty('--c',t[0]);r.setProperty('--g1',t[1]);r.setProperty('--g2',t[2]);document.body.classList.toggle('fem',!!fem())}
-const NAV=()=>[['zad',zad(),'open'],['hifz','الحفظ','mark'],['home','الرئيسية','home'],['quiz','أسئلة ثقافية','q']];
-function go(p){page=p;render();$('#view').scrollTop=0}
+const NAV=()=>[['zad',zad(),'open'],['home','الرئيسية','home'],['hifz','الحفظ','mushaf']];
+const GATED=['zad','hifz','quiz','azkar'];
+function authGate(fn){modal('سجّلي الدخول للمتابعة',(b,close)=>{b.appendChild(el('<p class="muted">هذه الخدمة تحتاج إلى حساب Google لحفظ تقدمك ومزامنته بين أجهزتك. الدخول بضغطة واحدة دون كلمة سر.</p>'));
+ const k=el('<button class="btn">تسجيل الدخول بحساب Google</button>');k.onclick=()=>{window.__afterAuth=()=>{close();fn()};window.__signIn()};b.appendChild(k);
+ const c=el('<button class="chip">لاحقًا</button>');c.onclick=close;b.appendChild(c)})}
+function go(p){if(GATED.includes(p)&&!window.__syncUser){authGate(()=>go(p));return}page=p;render();$('#view').scrollTop=0}
 function render(){applyTheme();
  $('#nav').innerHTML=NAV().map(n=>`<button class="${n[0]===page?'on':''} " data-p="${n[0]}">${ic(n[2],n[0]==='home'?26:21)}<span>${n[1]}</span></button>`).join('');
  document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.p));
@@ -12623,6 +12755,8 @@ async function times(){const c=S.user.city,now=new Date(),key=dmy(now)+c.lat+','
 function hijri(){const d=new Date(Date.now()+S.hijri*864e5);try{return new Intl.DateTimeFormat('ar-DZ-u-ca-islamic-umalqura-nu-latn',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(d)}catch(e){return d.toLocaleDateString('ar')}}
 
 /* ---------- الرئيسية ---------- */
+const WHO={'ابن باز':'الشيخ عبد العزيز بن باز رحمه الله','ابن عثيمين':'الشيخ محمد بن صالح العثيمين رحمه الله','ابن القيم':'الإمام ابن القيم رحمه الله','ابن تيمية':'شيخ الإسلام ابن تيمية رحمه الله','الألباني':'الشيخ محمد ناصر الدين الألباني رحمه الله','صالح الفوزان':'الشيخ صالح بن فوزان الفوزان حفظه الله','عبد المحسن العباد':'الشيخ عبد المحسن بن حمد العباد حفظه الله','عبد الرزاق البدر':'الشيخ عبد الرزاق بن عبد المحسن البدر حفظه الله','عبد السلام الشويعر':'الشيخ عبد السلام بن برجس الشويعر حفظه الله','عبد الرحمن السعدي':'الإمام عبد الرحمن بن ناصر السعدي رحمه الله','الإمام أحمد':'الإمام أحمد بن حنبل رحمه الله'};
+function randFx(){let n;do{n=Math.floor(Math.random()*FAWAID.length)}while(FAWAID.length>1&&n===S.fx);return n}
 function home(v){const f=FAWAID[S.fx];const u=S.user;
  v.appendChild(el(`<section class="glass head">${deco()}<small>طالبة العلم</small><div class="name">${esc(u.name)} ${esc(u.kunya||'')}</div></section>`));
  const t=el(`<section class="glass pr"><div class="date">${hijri()} · <span>${esc(u.city.n)}</span></div><div class="times"></div><div class="src">جارٍ تحميل المواقيت…</div></section>`);v.appendChild(t);
@@ -12631,11 +12765,11 @@ function home(v){const f=FAWAID[S.fx];const u=S.user;
   t.querySelector('.times').innerHTML=`<div class="prow">${[0,2,3,4,5].map(i=>cell(i)).join('')}</div><div class="srow">${cell(1)}<div class="third"><span>الثلث الأخير</span><b>${hm(r.third)}</b></div></div>`;t.querySelector('.src').textContent=r.src});
  
  v.appendChild(reminder());
- const fx=el(`<section class="glass fx"><div class="tag">فائدة · ${f[0]}</div><p>${f[1]}</p><cite>${f[2]}</cite><button class="nxt" aria-label="فائدة أخرى">فائدة أخرى ↻</button></section>`);
- fx.querySelector('.nxt').onclick=()=>{S.fx=(S.fx+1)%FAWAID.length;save();render()};v.appendChild(fx);
- const sunmoon='<svg viewBox="0 0 48 24" width="44" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="13" cy="12" r="4"/><path d="M13 3v2M13 19v2M4 12h2M20 12h2M6.3 5.3l1.4 1.4M18.3 17.3l1.4 1.4M6.3 18.7l1.4-1.4M18.3 6.7l1.4-1.4"/><path d="M38 4a8 8 0 100 16 6.5 6.5 0 010-16z"/></svg>';
- const azb=el(`<button class="glass azhome"><span class="azic">${sunmoon}</span><span><b>الأذكار</b><small>أذكار الصباح والمساء والنوم</small></span></button>`);
- azb.onclick=()=>{az=null;go('azkar')};v.appendChild(azb);
+ const fx=el(`<section class="glass fx"><div class="tag">فائدة</div><div class="cat">${f[0]}</div><p>${f[1]}</p><cite class="who">${WHO[f[2]]||f[2]}</cite><button class="nxt" aria-label="فائدة أخرى">فائدة أخرى ↻</button></section>`);
+ fx.querySelector('.nxt').onclick=()=>{S.fx=randFx();save();render()};v.appendChild(fx);
+const pr=el('<div class="homepair"></div>');
+ const qb=el(`<button class="homeimg" aria-label="تحدي المعرفة"><img alt="تحدي المعرفة" src="${IMG.q}"></button>`);qb.onclick=()=>go('quiz');pr.appendChild(qb);
+ const ab=el(`<button class="homeimg" aria-label="أذكاري"><img alt="أذكاري" src="${IMG.a}"></button>`);ab.onclick=()=>{az=null;go('azkar')};pr.appendChild(ab);v.appendChild(pr);
 }
 let az=null;
 function azkar(v){title(v,'الأذكار');
@@ -12671,34 +12805,43 @@ function tree(v){const B=[[200,330,50,300],[200,320,350,290],[200,270,30,215],[2
  const l=el('<section class="glass pad"><h4>السور المحفوظة</h4><div class="wrap"></div></section>');const w=l.querySelector('.wrap');
  if(!done.size)w.textContent='لم تضف سورًا بعد.';[...done].sort((a,b)=>a-b).forEach(s=>w.appendChild(el(`<span class="chip">${SU[s-1]}</span>`)));
  const add=el('<button class="btn">تعديل محفوظي</button>');add.onclick=()=>modal('حدّد السور التي تحفظها',body=>{const w=el('<div class="wrap"></div>');SU.forEach((n,i)=>{const s=i+1,b=el(`<button class="chip ${done.has(s)?'on':''}">${n}</button>`);b.onclick=()=>{done.has(s)?done.delete(s):done.add(s);b.classList.toggle('on');S.saved=[...done];save();render()};w.appendChild(b)});body.appendChild(w)});l.appendChild(add);v.appendChild(l)}
-function review(v){
- if(!rs){const nb=el('<button class="glass big">مراجعة جديدة</button>');nb.onclick=()=>{pick=!pick;render()};v.appendChild(nb);
-  Object.keys(S.review).forEach(s=>{const p=prog(+s),b=el(`<button class="glass big sub">مراجعة سورة ${SU[s-1]}<small>${rSurah(+s)}٪ مكتملة</small></button>`);b.onclick=()=>{rs=+s;render()};v.appendChild(b)});
-  const h=el(`<button class="glass big sub">مراجعاتي السابقة<small>${S.log.some(x=>x.t!=='hifz')?'آخرها: '+when(S.log.filter(x=>x.t!=='hifz').pop().d):'لا يوجد بعد'}</small></button>`);h.onclick=history_;v.appendChild(h);
-  if(pick){const c=el('<section class="glass pad"><h4>سورك المحفوظة</h4><div class="wrap"></div></section>'),w=c.querySelector('.wrap');
-   const add=s=>{const b=el(`<button class="chip">${SU[s-1]}</button>`);b.onclick=()=>{S.review[s]={};save();rs=s;pick=false;render()};w.appendChild(b)};
-   [...S.saved].sort((a,b)=>a-b).forEach(add);if(!S.saved.length)w.textContent='لا توجد سور محفوظة بعد، اختر من القائمة:';
-   const sel=el(`<select><option value="">أو اختر أي سورة أخرى…</option>${SU.map((n,i)=>`<option value="${i+1}">${i+1}. ${n}</option>`).join('')}</select>`);sel.onchange=()=>{if(sel.value){S.review[sel.value]=S.review[sel.value]||{};save();rs=+sel.value;pick=false;render()}};c.appendChild(sel);v.appendChild(c)}
-  return}
- const s=rs,st=S.review[s],ids=thumnsOf(s);
- back(v,'رجوع',()=>{rs=0;render()});v.appendChild(el(`<h3 class="glass title">مراجعة سورة ${SU[s-1]}</h3>`));v.appendChild(el(`<section class="glass pad"><b>نسبة التقدم: ${rSurah(s)}٪</b>${bar(rSurah(s))}</section>`));
- let sel=st._sel!=null&&ids.includes(st._sel)?st._sel:ids.find(i=>!isDone(st,i))??ids[0];
- const c=el(`<section class="glass pad"><label>اختر الثمن</label><select>${ids.map(i=>`<option value="${i}" ${i===sel?'selected':''}>${isDone(st,i)?'✓ ':''}${thName(i)} — ${rPct(st,i)}٪ — ${thTitle(i,s)}</option>`).join('')}</select><div class="row"><button class="btn" id="ok">تم</button></div><div id="bx"></div></section>`);
- const dd=c.querySelector('select');dd.onchange=()=>{sel=+dd.value;st._sel=sel;save();render()};
- const boxes=()=>{const n=st[sel]||0,bx=c.querySelector('#bx'),times=S.log.filter(x=>x.t==='thumn'&&x.i===sel),last=times[times.length-1];
-  bx.innerHTML=`${last?`<p class="muted">عدد مرات إتمام هذا الثمن: ${times.length}، آخرها ${when(last.d)}</p>`:''}<p class="muted">اضغط مربعًا كلما أتممت مراجعة الثمن (${n}/10)</p><div class="boxes">${Array.from({length:10},(_,k)=>`<button class="${k<n?'on':''}" data-k="${k}">${k<n?'✓':k+1}</button>`).join('')}</div>`;
-  bx.querySelectorAll('.boxes button').forEach(b=>b.onclick=()=>{const k=+b.dataset.k,v=k+1===n?k:k+1;
-   if(v===10&&n<10){S.log.push({t:'thumn',s,i:sel,d:Date.now()});st['d'+sel]=1}
-   st[sel]=v;st._sel=sel;st._open=sel;save();boxes()});
-  if(n>=10){const all=ids.every(i=>isDone(st,i)),p=el(`<div class="card okbox"><b>تمت مراجعة الثمن، بارك الله فيك</b><div class="row"><button class="chip" id="again">إعادة مراجعة هذا الثمن</button><button class="btn" id="next">${all?'إنهاء مراجعة السورة':'الانتقال لثمن جديد'}</button></div></div>`);
-   p.querySelector('#again').onclick=()=>{st[sel]=0;save();boxes()};
-   p.querySelector('#next').onclick=()=>{if(all)return finish(s);const j=ids.indexOf(sel),nx=[...ids.slice(j+1),...ids.slice(0,j)].find(i=>!isDone(st,i));st._sel=st._open=nx;save();render()};
-   bx.appendChild(p)}};
- if(st._open===sel)boxes();
- c.querySelector('#ok').onclick=()=>{st._open=sel;st._sel=sel;save();boxes()};
- v.appendChild(c);
- const f=el('<button class="glass big done">أكملت مراجعة السورة</button>');f.onclick=()=>finish(s);v.appendChild(f);
- const d=el('<button class="chip">إلغاء هذه المراجعة</button>');d.onclick=()=>{if(!d.dataset.sure){d.dataset.sure=1;d.textContent='اضغط مرة أخرى لتأكيد الإلغاء';return}delete S.review[s];rs=0;save();render()};v.appendChild(d)}
+/* ---------- المراجعة الأسبوعية: نفس منطق الحفظ مع مقدار مختلف ---------- */
+const RV_AMT=[[2,'ربع حزب'],[4,'نصف حزب'],[8,'حزب'],[16,'حزبين']];
+let rp=0,rvOpen=false,rvq=-1,rvsq='';
+const bal=(total,parts)=>{const b=Math.floor(total/parts),e=total%parts;return Array.from({length:parts},(_,j)=>b+(j<e?1:0))};
+function rvWeek(){const c=S.rv,list=thumnsOf(c.s).filter(thDone);
+ if(!list.length){c.week=[];c.start=YMD(new Date());c.rc=null;save();return}
+ const k=c.next%list.length;let wk=list.slice(k,k+c.w);if(wk.length<c.w&&k>0)wk=wk.concat(list.slice(0,Math.min(k,c.w-wk.length)));
+ c.week=wk;c.start=YMD(new Date());c.rc=null;c.next=(c.next+c.w)%list.length;save()}
+function revRows(c){const u=c.week,n=u.length;if(!n)return[];const rows=[];
+ if(n===4&&c.w===4){const[a,b,d,e]=u;return[{kind:'review',units:[a]},{kind:'review',units:[b]},{kind:'review',units:[a,b]},{kind:'review',units:[d]},{kind:'review',units:[e]},{kind:'review',units:[d,e]},{kind:'all',units:u}]}
+ if(n<=6){const sz=bal(6,n);u.forEach((i,j)=>{for(let r=0;r<sz[j];r++)rows.push({kind:'review',units:[i]})})}
+ else{let st=0;bal(n,6).forEach(sz=>{rows.push({kind:'review',units:u.slice(st,st+sz)});st+=sz})}
+ rows.push({kind:'all',units:u});return rows}
+function rvView(v,again){const c=S.rv,s=c.s,idx=dayDiff(c.start);
+ back(v,'رجوع',()=>{rvOpen=false;render()});
+ v.appendChild(guideEl());
+ v.appendChild(el(`<section class="glass pad"><h4>مراجعة سورة ${SU[s-1]} · ${surahPct(s)}٪</h4>${bar(surahPct(s))}<p class="muted">مقدار المراجعة: ${RV_AMT.find(x=>x[0]===c.w)?.[1]||''}</p></section>`));
+ if(!c.week.length){v.appendChild(el('<div class="card okbox"><b>لا توجد أثمان محفوظة في هذه السورة بعد</b></div>'));return}
+ if(idx<0||idx>6){v.appendChild(el('<div class="card okbox"><b>انتهى أسبوع المراجعة</b></div>'));const nb=el('<button class="btn">بدء أسبوع جديد</button>');nb.onclick=()=>{rvWeek();again()};v.appendChild(nb);return}
+ revRows(c).forEach((row,k)=>v.appendChild(rowEl(c,k,row,again)));
+ const ch=el('<button class="chip">تغيير الخطة</button>');ch.onclick=()=>{rvOpen=false;render()};v.appendChild(ch)}
+function rvNew(v){
+ if(S.rv){const b=el(`<button class="glass pad sub"><b>مراجعتك الحالية: سورة ${SU[S.rv.s-1]}</b><small>${surahPct(S.rv.s)}٪ · عرض الخطة</small></button>`);b.onclick=()=>{rvOpen=true;render();$('#view').scrollTop=0};v.appendChild(b)}
+ const pick=s=>{rp=s;render();$('#view').scrollTop=0};
+ const sr=el(`<section class="glass pad"><label>ابحثي عن سورة</label><input type="search" placeholder="اكتبي اسم السورة" value="${rvsq}"></section>`);
+ const inp=sr.querySelector('input');inp.oninput=()=>{rvsq=inp.value;const q=rvsq.trim();const box=sr.querySelector('.res')||el('<div class="res wrap"></div>');box.innerHTML='';
+  if(q)SU.forEach((n,i)=>{if(n.includes(q)){const b=el(`<button class="chip">${n}</button>`);b.onclick=()=>pick(i+1);box.appendChild(b)}});sr.appendChild(box)};
+ if(rvsq)inp.dispatchEvent(new Event('input'));
+ v.appendChild(sr);
+ if(!rvsq.trim())QUARTERS.forEach((qn,q)=>{const list=el('<div class="wrap"></div>');
+  SU.forEach((n,i)=>{const s=i+1;if(thumnsOf(s).some(x=>x>=q*120&&x<(q+1)*120)){const b=el(`<button class="chip">${n}</button>`);b.onclick=()=>pick(s);list.appendChild(b)}});
+  const det=el(`<details class="glass" ${rvq===q?'open':''}><summary>${qn}</summary></details>`);det.appendChild(list);det.addEventListener('toggle',()=>{rvq=det.open?q:-1});v.appendChild(det)});
+ if(rp){const sec=el(`<section class="glass pad"><h4>مقدار المراجعة الأسبوعي لسورة ${SU[rp-1]}</h4><div class="wrap"></div></section>`);
+  RV_AMT.forEach(([w,lab])=>{const b=el(`<button class="chip">${lab}</button>`);b.onclick=()=>{S.rv={s:rp,w,start:'',rc:null,week:[],next:0};rvWeek();rvOpen=true;rp=0;render();$('#view').scrollTop=0};sec.querySelector('.wrap').appendChild(b)});v.appendChild(guideEl());v.appendChild(sec)}
+ const hb=el('<button class="glass big sub">مراجعاتي السابقة<small>سجل ما أتممتِه</small></button>');hb.onclick=history_;v.appendChild(hb)}
+function review(v){const again=()=>{const y=$('#view').scrollTop;render();$('#view').scrollTop=y};
+ if(rvOpen&&S.rv)rvView(v,again);else rvNew(v)}
 function prog(s){const ids=thumnsOf(s),st=S.review[s]||{};return[ids.filter(i=>isDone(st,i)).length,ids.length]}
 const rPct=(st,i)=>isDone(st,i)?100:Math.min(100,(st[i]||0)*10);
 const rSurah=s=>{const ids=thumnsOf(s),st=S.review[s]||{};return Math.round(ids.reduce((a,i)=>a+rPct(st,i),0)/ids.length)};
@@ -12723,51 +12866,80 @@ function halves(i){return HALF[i].map(([a,b,c,d])=>[{s:a,a:b},{s:c,a:d}])}
 function range(h){const f=h[0],l=h[h.length-1];return f.s===l.s?(f.a===l.a?`سورة ${SU[f.s-1]}، من الآية ${f.a}`:`سورة ${SU[f.s-1]}، الآيات ${f.a}–${l.a}`):`من ${SU[f.s-1]} ${f.a} إلى ${SU[l.s-1]} ${l.a}`}
 const halfName=(i,h)=>`${thName(i)} — ${h?'النصف الثاني':'النصف الأول'}`;
 /* خطة الأسبوع: ستة أيام حفظ على الأكثر والباقي مراجعة */
-function newWeek(){const c=S.cur;c.week=thumnsOf(c.s).filter(i=>!thDone(i)).slice(0,c.w);c.day=null;save()}
-function dayGroups(){const u=S.cur.week.flatMap(i=>[[i,0],[i,1]]);if(u.length<=6)return u.map(x=>[x]);
- const sizes=u.length===8?[2,1,1,2,1,1]:[2,2,1,1,1,1].slice(0,6);let k=0;return sizes.map(n=>u.slice(k,k+=n)).filter(g=>g.length)}
-const unitDone=([i,h])=>memOf(i)[h]>=10;
-function todayPlan(){const c=S.cur;if(!c)return null;
- if(!c.week.length)return{type:'end'};
- const g=dayGroups();
- if(c.day&&c.day.date===today()){const d=g[c.day.n];if(d)return{type:'learn',n:c.day.n,units:d,days:g.length}}
- const n=g.findIndex(d=>!d.every(unitDone));
- if(n<0)return{type:'review',ids:c.week};
- c.day={date:today(),n};save();return{type:'learn',n,units:g[n],days:g.length}}
-const DAYS=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع'];
-function repBox(i,h,refresh){const n=memOf(i)[h],d=el(`<div class="card"><b>${halfName(i,h)}</b><cite>${range(halves(i)[h])}</cite><p class="muted">اضغطي مربعًا بعد كل تكرار (${n}/10)</p><div class="boxes">${Array.from({length:10},(_,k)=>`<button class="${k<n?'on':''}" data-k="${k}">${k<n?'✓':k+1}</button>`).join('')}</div></div>`);
- if(!fem())d.querySelector('.muted').textContent=`اضغط مربعًا بعد كل تكرار (${n}/10)`;
- d.querySelectorAll('.boxes button').forEach(b=>b.onclick=()=>{const k=+b.dataset.k,was=thDone(i),r=[...memOf(i)];r[h]=k+1===r[h]?k:k+1;S.mem[i]=r;
-  if(!was&&thDone(i))memorised(i);save();refresh()});
+const guideEl=()=>el('<section class="glass pad guide"><h4>تذكير قبل البدء</h4><ol><li>استمعي إلى المقدار جيدًا من شيخ متقن، مع المتابعة من المصحف.</li><li>احفظي المقدار أو راجعيه جيدًا غيبًا، دون النظر إلى المصحف.</li><li>عند إتقانه غيبًا تبدأ عدّ التكرارات.</li><li>إن توقفتِ بسبب النسيان ونظرتِ إلى المصحف، فلا تحسبي التكرار الذي توقفتِ عنده، وأعيديه من البداية.</li><li>لإلغاء عدّة أو إضافتها، اضغطي المربع: الضغط على مربع مُعلَّم يُلغي العدّ من هنا، والضغط على مربع فارغ يضيف العدّة.</li></ol></section>');
+const YMD=d=>`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
+const addD=(s,k)=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d+k)};
+const dayDiff=s=>{const b=new Date();b.setHours(0,0,0,0);return Math.round((b-addD(s,0))/86400000)};
+const DN=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const AMOUNTS=[[1,'ثمن حزب'],[2,'ربع حزب'],[3,'3 أثمان'],[4,'نصف حزب']];
+const QUARTERS=['الربع الأول من القرآن','الربع الثاني من القرآن','الربع الثالث من القرآن','الربع الرابع من القرآن'];
+let hp=0,hq=-1,hsq='';
+/* الخطة: 7 أيام تبدأ من يوم الاعتماد: حفظ، مراجعة، حفظ، مراجعة، حفظ، مراجعة، مراجعة شاملة */
+function newWeek(){const c=S.cur;c.week=thumnsOf(c.s).filter(i=>!thDone(i)).slice(0,c.w);c.start=YMD(new Date());c.rc=null;save()}
+/* الجدول الأسبوعي حسب المقدار: الوحدة هنا ثمن كامل وتكراره عشر مرات */
+function planRows(c){const t=c.week.filter(x=>x!=null),a=t[0],b=t[1],d=t[2],e=t[3];if(!t.length)return[];
+ const L=u=>({kind:'learn',units:u.filter(x=>x!=null)}),R=u=>({kind:'review',units:u.filter(x=>x!=null)}),A={kind:'all',units:t};
+ const sched={1:[L([a]),R([a]),R([a]),R([a]),R([a]),R([a]),A],
+  2:[L([a]),R([a]),R([a]),L([b]),R([b]),R([b]),A],
+  3:[L([a]),R([a]),L([b]),R([b]),L([d]),R([d]),A],
+  4:[L([a]),L([b]),R([a,b]),L([d]),L([e]),R([d,e]),A]};
+ return sched[c.w]||sched[1]}
+const unitDone=i=>memOf(i)[0]>=10;
+const rowCounts=(c,k,row)=>row.kind==='learn'?row.units.map(i=>memOf(i)[0]):rcOf(c,k,row.kind==='all'?1:row.units.length);
+const rowDone=(c,k,row)=>!row.units.length?true:rowCounts(c,k,row).every(x=>x>=10);
+function todayPlan(){const c=S.cur;if(!c)return null;const idx=dayDiff(c.start);if(idx<0||idx>6)return{type:'end'};
+ const row=planRows(c)[idx];if(!row)return{type:'end'};
+ if(row.kind==='learn')return{type:'learn',n:idx,units:row.units.map(i=>[i,0]),days:7};
+ return{type:'review',ids:row.units.map(x=>x)}}
+const rcOf=(c,k,len)=>{c.rc=c.rc||[];c.rc[k]=c.rc[k]||[];while(c.rc[k].length<len)c.rc[k].push(0);return c.rc[k]};
+function boxes(n,onClick){const bx=el(`<div class="boxes">${Array.from({length:10},(_,k)=>`<button class="${k<n?'on':''}" data-k="${k}">${k<n?'✓':k+1}</button>`).join('')}</div>`);
+ bx.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;onClick(k<n?k:k+1)});return bx}
+function unitLine(label,cite,n,onSet){const d=el(`<div class="ulne"><div class="ut"><b>${label}</b><cite>${cite}</cite></div></div>`);
+ d.appendChild(boxes(n,v=>onSet(v)));return d}
+function rowEl(c,k,row,again){const date=addD(c.start,k),isToday=YMD(date)===YMD(new Date()),done=rowDone(c,k,row);
+ const lab=row.kind==='learn'?'حفظ':row.kind==='review'?'مراجعة':'مراجعة شاملة';
+ const d=el(`<section class="glass pad dayrow ${done?'fin':''} ${isToday?'today':''}"><div class="dh"><b>${isToday?'◉ ':''}${DN[date.getDay()]}</b><small>${date.getDate()}/${date.getMonth()+1}</small><span class="dl">${lab}</span></div></section>`);
+ if(!row.units.length){d.appendChild(el('<p class="muted">لا شيء في هذا اليوم</p>'));return d}
+ if(row.kind==='all'){const cnt=rowCounts(c,k,row)[0];
+  d.appendChild(unitLine(`مراجعة شاملة لـ ${row.units.length} ${row.units.length>1?'أثمان':'ثمن'} من الأسبوع`,row.units.map(i=>thName(i)).join(' · '),cnt,nv=>{rcOf(c,k,1)[0]=nv;save();again()}))}
+ else row.units.forEach((i,j)=>{const cnt=rowCounts(c,k,row)[j];
+  d.appendChild(unitLine(thName(i),thTitle(i,c.s),cnt,nv=>{
+   if(row.kind==='learn'){const was=thDone(i);S.mem[i]=[nv,nv];if(!was&&thDone(i))memorised(i)}
+   else rcOf(c,k,row.units.length)[j]=nv;save();again()}))});
  return d}
-function memorised(i){const[s1,,s2]=TH[i];S.log.push({t:'hifz',s:S.cur&&S.cur.s>=s1&&S.cur.s<=s2?S.cur.s:s1,i,d:Date.now()});
- for(let s=s1;s<=s2;s++)if(thumnsOf(s).every(thDone)&&!S.saved.includes(s)){S.saved.push(s);modal('مبارك',b=>b.appendChild(el(`<div class="cheer">${deco()}<p>أتممت حفظ سورة ${SU[s-1]}<br>ثبّت الله محفوظك</p></div>`)))}}
-function memo(v){const again=()=>{const y=$('#view').scrollTop;render();$('#view').scrollTop=y};
- if(ms2){const s=ms2,ids=thumnsOf(s);back(v,'رجوع',()=>{ms2=0;open2=null;render()});
-  v.appendChild(el(`<section class="glass pad"><h4>سورة ${SU[s-1]} · ${surahPct(s)}٪</h4>${bar(surahPct(s))}</section>`));
-  const cur=open2&&ids.includes(open2)?open2:ids[0];open2=cur;
-  const sel=el(`<section class="glass pad"><label>اختاري الثمن</label><select>${ids.map(i=>`<option value="${i}" ${i===cur?'selected':''}>${thName(i)} — ${thPct(i)}٪</option>`).join('')}</select></section>`);
-  sel.querySelector('select').onchange=e=>{open2=+e.target.value;render()};v.appendChild(sel);
-  const box=el(`<section class="glass pad"><h4>${thName(cur)} · ${thPct(cur)}٪</h4>${bar(thPct(cur))}<p class="muted">${thTitle(cur,s)}</p></section>`);
-  box.appendChild(repBox(cur,0,again));box.appendChild(repBox(cur,1,again));v.appendChild(box);return}
- const p=todayPlan();
- if(p){const c=S.cur,box=el(`<section class="glass pad"><h4>ورد اليوم · سورة ${SU[c.s-1]}</h4></section>`);
-  if(p.type==='learn'){box.appendChild(el(`<p class="muted">اليوم ${DAYS[p.n]} من الأسبوع</p>`));p.units.forEach(([i,h])=>box.appendChild(repBox(i,h,again)));
-   if(p.units.every(unitDone)){box.appendChild(el('<div class="card okbox"><b>تم ورد اليوم، بارك الله فيك</b></div>'));const b=el('<button class="chip">ابدئي الورد التالي الآن</button>');if(!fem())b.textContent='ابدأ الورد التالي الآن';b.onclick=()=>{c.day=null;save();again()};box.appendChild(b)}}
-  else if(p.type==='review'){box.appendChild(el('<p>يوم المراجعة: راجعي ما حُفظ هذا الأسبوع.</p>'));if(!fem())box.lastChild.textContent='يوم المراجعة: راجع ما حفظته هذا الأسبوع.';
-   p.ids.forEach(i=>{box.appendChild(el(`<span class="chip">${thName(i)}</span>`))});
-   const nw=el('<button class="btn">بدء أسبوع جديد</button>');nw.onclick=()=>{newWeek();again()};box.appendChild(nw)}
-  else box.appendChild(el('<p>أتممت أثمان هذه السورة. اختر سورة جديدة.</p>'));
-  v.appendChild(box)}
- const ch=el(`<section class="glass pad"><h4>${S.cur?'تغيير الخطة':'حفظ جديد'}</h4><label>السورة<select id="hs">${SU.map((n,i)=>`<option value="${i+1}" ${S.cur&&S.cur.s===i+1?'selected':''}>${i+1}. ${n}</option>`).join('')}</select></label><label>المقدار في الأسبوع<select id="hw">${[['1','ثمن'],['2','ثمنان'],['3','3 أثمان'],['4','4 أثمان']].map(x=>`<option value="${x[0]}" ${(S.cur?S.cur.w:1)==x[0]?'selected':''}>${x[1]}</option>`).join('')}</select></label><button class="btn">اعتماد الخطة</button></section>`);
- ch.querySelector('.btn').onclick=()=>{S.cur={s:+ch.querySelector('#hs').value,w:+ch.querySelector('#hw').value,week:[],day:null};newWeek();render();$('#view').scrollTop=0};v.appendChild(ch);
+function planView(v,again){const c=S.cur,s=c.s,idx=dayDiff(c.start);
+ back(v,'رجوع',()=>{ms2=0;render()});
+ v.appendChild(guideEl());
+ v.appendChild(el(`<section class="glass pad"><h4>سورة ${SU[s-1]} · ${surahPct(s)}٪</h4>${bar(surahPct(s))}<p class="muted">خطة الأسبوع: ${AMOUNTS.find(x=>x[0]===c.w)?.[1]||''}</p></section>`));
+ if(!c.week.length){v.appendChild(el('<div class="card okbox"><b>أتممتِ أثمان هذه السورة، بارك الله فيك</b></div>'));return}
+ if(idx<0||idx>6){v.appendChild(el('<div class="card okbox"><b>انتهى أسبوع الخطة</b></div>'));const nb=el('<button class="btn">بدء أسبوع جديد</button>');nb.onclick=()=>{newWeek();again()};v.appendChild(nb);return}
+ planRows(c).forEach((row,k)=>v.appendChild(rowEl(c,k,row,again)));
+ const ch=el('<button class="chip">تغيير الخطة</button>');ch.onclick=()=>{ms2=0;render()};v.appendChild(ch)}
+function newView(v){
+ if(S.cur){const b=el(`<button class="glass pad sub"><b>خطتك الحالية: سورة ${SU[S.cur.s-1]}</b><small>${surahPct(S.cur.s)}٪ محفوظة · عرض الخطة</small></button>`);b.onclick=()=>{ms2=S.cur.s;render();$('#view').scrollTop=0};v.appendChild(b)}
+ const pick=s=>{hp=s;render();$('#view').scrollTop=0};
+ const sr=el(`<section class="glass pad"><label>ابحثي عن سورة</label><input type="search" placeholder="اكتبي اسم السورة" value="${hsq}"></section>`);
+ const inp=sr.querySelector('input');inp.oninput=()=>{hsq=inp.value;const q=hsq.trim();const box=sr.querySelector('.res')||el('<div class="res wrap"></div>');box.innerHTML='';
+  if(q){SU.forEach((n,i)=>{if(n.includes(q)){const b=el(`<button class="chip">${n}</button>`);b.onclick=()=>pick(i+1);box.appendChild(b)}});}
+  sr.appendChild(box)};
+ if(hsq)inp.dispatchEvent(new Event('input'));
+ v.appendChild(sr);
+ if(!hsq.trim()){QUARTERS.forEach((qn,q)=>{const list=el('<div class="wrap"></div>');
+  SU.forEach((n,i)=>{const s=i+1;if(thumnsOf(s).some(x=>x>=q*120&&x<(q+1)*120)){const b=el(`<button class="chip">${n}</button>`);b.onclick=()=>pick(s);list.appendChild(b)}});
+  const det=el(`<details class="glass" ${hq===q?'open':''}><summary>${qn}</summary></details>`);det.appendChild(list);det.addEventListener('toggle',()=>{hq=det.open?q:-1});v.appendChild(det)})}
+ if(hp){const sec=el(`<section class="glass pad"><h4>المقدار الأسبوعي لسورة ${SU[hp-1]}</h4><div class="wrap"></div></section>`);v.appendChild(guideEl());
+  AMOUNTS.forEach(([w,lab])=>{const b=el(`<button class="chip">${lab}</button>`);b.onclick=()=>{S.cur={s:hp,w,start:YMD(new Date()),rc:null,week:[]};newWeek();ms2=hp;hp=0;render();$('#view').scrollTop=0};sec.querySelector('.wrap').appendChild(b)});v.appendChild(sec)}
  const mine=SU.map((_,i)=>i+1).filter(s=>(S.cur&&S.cur.s===s)||S.log.some(x=>x.t==='hifz'&&x.s===s)||thumnsOf(s).some(i=>thPct(i)>0&&TH[i][0]===s));
  v.appendChild(el('<h3 class="glass title">حفظي السابق</h3>'));
  if(!mine.length)v.appendChild(el('<p class="muted">يظهر هنا كل ما تبدأ حفظه.</p>'));
  mine.forEach(s=>{const b=el(`<button class="glass pad"><b>سورة ${SU[s-1]} · ${surahPct(s)}٪</b>${bar(surahPct(s))}</button>`);b.onclick=()=>{ms2=s;render();$('#view').scrollTop=0};v.appendChild(b)})}
+function memorised(i){const[s1,,s2]=TH[i];S.log.push({t:'hifz',s:S.cur&&S.cur.s>=s1&&S.cur.s<=s2?S.cur.s:s1,i,d:Date.now()});
+ for(let s=s1;s<=s2;s++)if(thumnsOf(s).every(thDone)&&!S.saved.includes(s)){S.saved.push(s);modal('مبارك',b=>b.appendChild(el(`<div class="cheer">${deco()}<p>أتممت حفظ سورة ${SU[s-1]}<br>ثبّت الله محفوظك</p></div>`)))}}
+function memo(v){const again=()=>{const y=$('#view').scrollTop;render();$('#view').scrollTop=y};
+ if(ms2&&S.cur&&S.cur.s===ms2)planView(v,again);else newView(v)}
 /* ---------- تذكير اليوم ---------- */
 function reminder(){const lines=[],p=todayPlan();
- if(p&&p.type==='learn'){const done=p.units.every(unitDone);lines.push(['memo',done?'✓ تم ورد الحفظ اليوم':`حفظ: ${p.units.map(([i,h])=>(h?'النصف الثاني':'النصف الأول')+' من الثمن '+POS[i%8]+' (حزب '+(Math.floor(i/8)+1)+')').join(' و')}`])}
+ if(p&&p.type==='learn'){const done=p.units.every(([i])=>unitDone(i));lines.push(['memo',done?'✓ تم ورد الحفظ اليوم':`حفظ: ${p.units.map(([i])=>thName(i)).join(' و')}`])}
  else if(p&&p.type==='review')lines.push(['memo','حفظ: يوم مراجعة أثمان الأسبوع']);
  const going=Object.keys(S.review)[0];
  if(going)lines.push(['review',`مراجعة: أكمل سورة ${SU[going-1]}`]);
@@ -12801,7 +12973,7 @@ function start(track){let qs;if(track==='علوم المصحف')qs=mushafQ();els
   const all=track==='منوّع'?Object.values(BANK).flat():BANK[track];let fresh=all.filter(q=>!seen.includes(q[0]));if(fresh.length<Math.min(10,all.length)){seen=seen.filter(x=>!all.some(q=>q[0]===x));fresh=all}
   qs=shuf(fresh).slice(0,10);try{localStorage.setItem(KEY+'-q',JSON.stringify([...seen,...qs.map(q=>q[0])]))}catch(e){}}
  G={track,i:0,ans:[],qs:qs.map(q=>({q:q[0],c:q[1],o:shuf(q.slice(1,5)),x:q[5]}))};render()}
-function quiz(v){title(v,'الأسئلة والمسابقات');
+function quiz(v){title(v,'تحدي المعرفة');
  if(!G){v.appendChild(el('<p class="muted">اختر المسار، كل جولة 10 أسئلة.</p>'));[...Object.keys(BANK),'علوم المصحف','منوّع'].forEach(t=>{const b=el(`<button class="glass big sub">${t}</button>`);b.onclick=()=>start(t);v.appendChild(b)});return}
  if(G.i>=G.qs.length){const sc=G.qs.filter((q,i)=>G.ans[i]===q.c).length;v.appendChild(el(`<div class="glass score">${sc} / ${G.qs.length}</div>`));
   const r=el('<div class="row"></div>'),a=el('<button class="btn">إعادة الجولة</button>'),b=el('<button class="chip">تغيير المسار</button>');a.onclick=()=>{G={track:G.track,i:0,ans:[],qs:G.qs.map(q=>({...q,o:shuf(q.o)}))};render()};b.onclick=()=>{G=null;render()};r.append(a,b);v.appendChild(r);
@@ -12814,7 +12986,7 @@ function quiz(v){title(v,'الأسئلة والمسابقات');
 /* ---------- المعلومات والإعدادات ---------- */
 function profileForm(host,onDone,label,firstRun){const u=S.user||{};const f=el(`<div class="form">
  <label>الاسم<input name="name" required value="${esc(u.name||'')}"></label>
- <label>الكنية<input name="kunya" placeholder="أبو… / أم…" value="${esc(u.kunya||'')}"></label>
+ <label>الكنية<input name="kunya" placeholder="مثال: أم حذيفة" value="${esc(u.kunya||'')}"></label>
  <label>العمر<input name="age" type="number" min="5" max="120" required value="${u.age||''}"></label>
  <label>المدينة (الولاية)<select name="city">${WILAYAS.map(w=>`<option ${(u.city?u.city.n:'الجزائر')===w.n?'selected':''}>${w.n}</option>`).join('')}${u.city&&!WILAYAS.some(w=>w.n===u.city.n)?`<option selected>${u.city.n}</option>`:''}</select></label>
  <button class="btn" type="button">${label}</button></div>`);
@@ -12863,7 +13035,7 @@ function toggleNote(){let n=$('#note');if(n){n.remove();return}
  h.onpointerdown=e=>{if(e.target.tagName==='BUTTON')return;const dx=e.clientX-n.offsetLeft,dy=e.clientY-n.offsetTop;h.setPointerCapture(e.pointerId);h.onpointermove=m=>place(m.clientX-dx,m.clientY-dy);h.onpointerup=()=>{h.onpointermove=null;S.note=[n.offsetLeft,n.offsetTop];save()}}}
 
 /* ---------- البداية ---------- */
-function boot(){if((S.themeV||0)<3){S.dark=false;S.themeV=3;save()}document.documentElement.dir='rtl';document.documentElement.lang='ar';S.fx=(S.fx+1)%FAWAID.length;save();applyTheme();
+function boot(){if((S.themeV||0)<3){S.dark=false;S.themeV=3;save()}document.documentElement.dir='rtl';document.documentElement.lang='ar';S.fx=randFx();save();applyTheme();
  $('#gear').innerHTML=ic('gear');$('#gear').onclick=()=>go('settings');$('#pen').innerHTML=ic('pen');$('#pen').onclick=toggleNote;
  if(!S.user){const w=el('<div class="welcome"><div class="glass sheet"><h1>طالبة العلم</h1><p class="muted">أدخل معلوماتك للبدء، دون بريد إلكتروني.</p></div></div>');profileForm(w.firstChild,()=>{w.remove();render()},'ابدأ');document.body.appendChild(w)}else render()}
 boot();
@@ -12880,8 +13052,9 @@ window.__push=()=>{if(!uid||applying)return;clearTimeout(timer);timer=setTimeout
 window.__signIn=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(()=>say('تعذر تسجيل الدخول. افتحي الموقع من رابطه الكامل وجرّبي مرة أخرى.'));
 window.__signOut=()=>signOut(auth).then(()=>{window.__syncUser=null;render()});
 onAuthStateChanged(auth,async u=>{
+ window.__authReady=true;
  if(!u){uid=null;window.__syncUser=null;render();return}
- uid=u.uid;window.__syncUser=u.displayName||u.email||'حسابك';
+ uid=u.uid;window.__syncUser=u.displayName||u.email||'حسابك';if(window.__afterAuth){const f=window.__afterAuth;window.__afterAuth=null;setTimeout(f,0)}
  try{
   const snap=await getDoc(doc(db,'users',uid));
   if(snap.exists()&&(snap.data().ts||0)>(S.ts||0)){
