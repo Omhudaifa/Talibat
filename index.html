@@ -13115,11 +13115,12 @@ let page='home';
 function applyTheme(){document.documentElement.classList.toggle('dark',!!S.dark);const t=THEMES[S.theme],r=document.documentElement.style;r.setProperty('--c',t[0]);r.setProperty('--g1',t[1]);r.setProperty('--g2',t[2]);document.body.classList.toggle('fem',!!fem())}
 const NAV=()=>[['zad',zad(),'pen'],['home','الرئيسية','home'],['hifz','خطة الحفظ','open'],['settings','الإعدادات','gear']];
 const GATED=['zad','hifz','quiz','azkar','harvest','settings','art'];
-function gate(fn){if(!window.__syncUser){authGate(fn);return}fn()}
+const NATIVE_APP=()=>!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
+function gate(fn){if(!window.__syncUser&&!NATIVE_APP()){authGate(fn);return}fn()}
 function authGate(fn){modal('سجّلي الدخول للمتابعة',(b,close)=>{const bx=el('<div class="gbox"></div>');b.appendChild(bx);bx.appendChild(el('<p class="muted">هذه الخدمة تحتاج إلى حساب Google لحفظ تقدمك ومزامنته بين أجهزتك. الدخول بضغطة واحدة دون كلمة سر.</p>'));
  const k=el('<button class="btn gbtn">تسجيل الدخول بحساب Google</button>');k.onclick=()=>{if(!window.__signIn){document.getElementById('gmsg').textContent='خدمة الدخول لم تُحمَّل. تحققي من الاتصال بالإنترنت وأعيدي تحميل الصفحة.';return}window.__afterAuth=()=>{close();fn()};window.__signIn()};bx.appendChild(k);bx.appendChild(el('<p class="muted" id="gmsg"></p>'));
  const c=el('<button class="chip">لاحقًا</button>');c.onclick=close;b.appendChild(c)})}
-function go(p){if(GATED.includes(p)&&!window.__syncUser){authGate(()=>go(p));return}document.querySelectorAll('#note,.modal').forEach(n=>n.remove());page=p;render();$('#view').scrollTop=0}
+function go(p){if(GATED.includes(p)&&!window.__syncUser&&!NATIVE_APP()){authGate(()=>go(p));return}document.querySelectorAll('#note,.modal').forEach(n=>n.remove());page=p;render();$('#view').scrollTop=0}
 function render(){applyTheme();
  $('#nav').innerHTML=NAV().map(n=>`<button class="${n[0]===page?'on':''} " data-p="${n[0]}">${ic(n[2],n[0]==='home'?26:21)}<span>${n[1]}</span></button>`).join('');
  document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.p));
@@ -13669,7 +13670,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator
 </script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getAuth,onAuthStateChanged,signInWithPopup,signInWithRedirect,getRedirectResult,GoogleAuthProvider,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getAuth,onAuthStateChanged,signInWithPopup,signInWithRedirect,getRedirectResult,GoogleAuthProvider,signOut,signInWithCredential} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {getFirestore,doc,getDoc,setDoc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const app=initializeApp({apiKey:"AIzaSyD2L27viclfTnxc2Qy5vrPHdfOUEKP1CYs",authDomain:"talibat-al-ilm-8a2cb.firebaseapp.com",projectId:"talibat-al-ilm-8a2cb",storageBucket:"talibat-al-ilm-8a2cb.firebasestorage.app",messagingSenderId:"333880932513",appId:"1:333880932513:web:638cbed88cd7d11b81d8e0",measurementId:"G-9H2RDCMS6F"});
 const auth=getAuth(app),db=getFirestore(app);
@@ -13678,7 +13679,9 @@ const say=t=>{window.__syncMsg=t;['sym','gmsg'].forEach(i=>{const p=document.get
 window.__push=()=>{if(!uid||applying)return;clearTimeout(timer);timer=setTimeout(()=>{setDoc(doc(db,'users',uid),{data:JSON.stringify(S),ts:S.ts||0}).catch(()=>say('تعذر الحفظ في السحابة، تحققي من الاتصال.'))},1200)};
 const gp=()=>{const g=new GoogleAuthProvider();g.setCustomParameters({prompt:'select_account'});return g};
 getRedirectResult(auth).catch(()=>say('تعذر إكمال تسجيل الدخول، أعيدي المحاولة.'));
-window.__signIn=()=>signInWithPopup(auth,gp()).catch(e=>{if(e&&(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment'))return signInWithRedirect(auth,gp());if(e&&e.code==='auth/popup-closed-by-user')return say('أغلقتِ نافذة الدخول قبل اكتمالها.');say('تعذر تسجيل الدخول، تحققي من الاتصال وأعيدي المحاولة.')});
+const nativeFA=()=>{try{return window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.FirebaseAuthentication||null}catch(e){return null}};
+const nativeSignIn=async(fa)=>{try{const r=await fa.signInWithGoogle();const idToken=r&&r.credential&&r.credential.idToken;if(!idToken)return say('تعذر تسجيل الدخول، أعيدي المحاولة.');await signInWithCredential(auth,GoogleAuthProvider.credential(idToken))}catch(e){say('تعذر تسجيل الدخول، تحققي من الاتصال وأعيدي المحاولة.')}};
+window.__signIn=()=>{if(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())return say('تسجيل الدخول غير متاح في هذه النسخة حاليًا.');const fa=nativeFA();if(fa)return nativeSignIn(fa);return signInWithPopup(auth,gp()).catch(e=>{if(e&&(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment'))return signInWithRedirect(auth,gp());if(e&&e.code==='auth/popup-closed-by-user')return say('أغلقتِ نافذة الدخول قبل اكتمالها.');say('تعذر تسجيل الدخول، تحققي من الاتصال وأعيدي المحاولة.')})};
 window.__signOut=()=>signOut(auth).then(()=>{window.__syncUser=null;render()});
 onAuthStateChanged(auth,async u=>{
  window.__authReady=true;
