@@ -620,6 +620,55 @@ html.dark .pcount{color:color-mix(in srgb,var(--c) 40%,#fff)}
 #nav button{padding:9px 8px}
 #nav button.on{padding:9px 10px}
 #nav button span{font-size:12px;letter-spacing:0}
+
+/* ---------- واجهة الحفظ: قائمة السور وصفحة السورة ---------- */
+.reslist{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.srow{display:flex;justify-content:space-between;align-items:center;width:100%;padding:14px 16px;border-radius:16px;border:1px solid color-mix(in srgb,var(--c) 24%,transparent);background:color-mix(in srgb,var(--c) 5%,transparent);color:inherit;font:inherit;cursor:pointer;text-align:start}
+.srow small{font-size:12px;opacity:.75}
+.srow.done{background:color-mix(in srgb,var(--c) 22%,transparent);border-color:var(--c)}
+.srow.done small{opacity:1;font-weight:600}
+.cont{width:100%;margin:8px 0;text-align:start;display:flex;flex-direction:column;gap:4px;cursor:pointer}
+.prevrow{display:flex;gap:10px;margin:12px 0}
+.prevbtn{flex:1;margin:0;text-align:center;cursor:pointer}
+.prevbtn.on{border-color:var(--c)}
+.thcount{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap}
+.bigplan{width:100%;margin:14px 0;padding:16px;font-size:17px}
+.sbar{display:flex;align-items:center;gap:8px;width:100%;padding:0 12px;border-radius:14px;border:1px solid color-mix(in srgb,var(--c) 28%,transparent);background:transparent}
+.sbar input{flex:1;min-width:0;border:0;outline:none;background:transparent;padding:10px 0;font:inherit;color:inherit}
+.sbar svg{flex:none;opacity:.7;color:var(--c)}
+
+/* ---------- الإعدادات: بنود قائمة ---------- */
+.setlist{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.setrow{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:56px;padding:14px 18px;border-radius:16px;border:1px solid color-mix(in srgb,var(--c) 24%,transparent);background:color-mix(in srgb,var(--c) 5%,transparent);color:inherit;font:inherit;cursor:pointer;text-align:start}
+.setrow.open{background:color-mix(in srgb,var(--c) 14%,transparent);border-color:var(--c)}
+.setrow .sname{flex:1;min-width:0}
+.setrow .chev{font-size:24px;line-height:1;opacity:.7;transition:transform .2s}
+.setrow.open .chev{transform:rotate(-90deg)}
+.gcol{font-weight:700;background:linear-gradient(90deg,#4285f4 0 25%,#ea4335 25% 50%,#fbbc05 50% 75%,#34a853 75%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.swt{position:relative;flex:none;width:48px;height:28px;border-radius:999px;background:color-mix(in srgb,var(--c) 22%,transparent);transition:background .2s}
+.swt i{position:absolute;top:4px;inset-inline-start:4px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.setrow.on .swt{background:var(--c)}
+.setrow.on .swt i{transform:translateX(-20px)}
+.setpanel{margin-top:6px;border-radius:16px}
+.setpanel .btn{margin-top:8px}
+
+/* ---------- معاينة الخطة ---------- */
+.popt{display:grid;gap:8px;margin-bottom:10px;min-width:0}
+.pprev{display:grid;gap:14px;min-width:0}
+.pwk h5{margin:6px 0 2px;font-size:.95rem}
+.pday{display:grid;grid-template-columns:auto auto;justify-content:start;gap:2px 10px;align-items:baseline;padding:6px 0;border-bottom:1px dashed rgba(127,127,127,.35)}
+.pday small{grid-column:1/-1;opacity:.8;line-height:1.7}
+
+/* ---------- أيقونتا الخطة وخطة كاملة ---------- */
+.pvtabs{display:flex;gap:10px;justify-content:center;margin:6px 0 10px}
+.pvt{border:0;border-radius:14px;padding:8px 16px;background:var(--g1);color:inherit;display:grid;place-items:center;cursor:pointer}
+.pvt.on{background:var(--c);color:#fff}
+.pfull{display:grid;gap:10px}
+.pfull .pday.fin{background:color-mix(in srgb,var(--c) 18%,transparent);border-radius:10px;padding:8px 10px;border-bottom-color:transparent}
+.pfull .pday.today b{color:var(--c)}
+.chip.danger{color:#b3261e}
+.rosette svg{width:min(100%,340px);height:auto;display:block;margin:0 auto}
+.setnote{font-size:.85rem;line-height:1.8;margin:4px 6px 10px}
 </style></head><body>
 <div id="app"><div class="top"><button id="pen" class="glass" aria-label="الكناشة"></button></div><main id="view"></main><nav id="nav" class="glass"></nav></div>
 <script>const WF=[
@@ -13095,7 +13144,7 @@ const num=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const clean=t=>t.replace(/۞/g,'').replace(/[\s ]*[٠-٩]+\s*$/,'').trim();
 const BASM=Q.basmala;
 const TH_ORIG=Q.athman; // [سورة,آية,سورة النهاية,آية النهاية,اسم الثمن,بداية الثمن]
-const AVAIL_SURAHS=[1,2,3,4,5,6,7,8];
+const AVAIL_SURAHS=Array.from({length:114},(_,i)=>i+1);
 const SURAH_LAST_OF=s=>VC[s-1];
 const START_OVERRIDE={'2:1':'الم ذلك الكتاب لا ريب فيه هدى للمتقين','3:1':'الم','7:1':'المص','8:1':'يسألونك عن الأنفال قل الأنفال لله والرسول','5:1':'يَا أَيُّهَا الَّذِينَ آمَنُوا أَوْفُوا بِالْعُقُودِ','6:1':'الْحَمْدُ لِلَّهِ الَّذِي خَلَقَ السَّمَاوَاتِ وَالْأَرْضَ وَجَعَلَ الظُّلُمَاتِ وَالنُّورَ','4:1':'يَا أَيُّهَا النَّاسُ اتَّقُوا رَبَّكُمُ الَّذِي خَلَقَكُم مِّن نَّفْسٍ وَاحِدَةٍ وَخَلَقَ مِنْهَا زَوْجَهَا وَبَثَّ مِنْهُمَا رِجَالًا كَثِيرًا وَنِسَاءً ۚ وَاتَّقُوا اللَّهَ الَّذِي تَسَاءَلُونَ بِهِ وَالْأَرْحَامَ ۚ إِنَّ اللَّهَ كَانَ عَلَيْكُمْ رَقِيبًا'};
 function buildUnits(){const out=[];AVAIL_SURAHS.forEach(S0=>{TH_ORIG.forEach((t,oi)=>{if(!(t[0]<=S0&&t[2]>=S0))return;
@@ -13116,11 +13165,13 @@ function applyTheme(){document.documentElement.classList.toggle('dark',!!S.dark)
 const NAV=()=>[['zad',zad(),'pen'],['home','الرئيسية','home'],['hifz','خطة الحفظ','open'],['settings','الإعدادات','gear']];
 const GATED=['zad','hifz','quiz','azkar','harvest','settings','art'];
 const NATIVE_APP=()=>!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
-function gate(fn){if(!window.__syncUser&&!NATIVE_APP()){authGate(fn);return}fn()}
+// TODO: لإعادة تفعيل بوابة تسجيل الدخول على العناصر المحمية، غيّري القيمة إلى true
+const LOGIN_GATE=false;
+function gate(fn){if(LOGIN_GATE&&!window.__syncUser&&!NATIVE_APP()){authGate(fn);return}fn()}
 function authGate(fn){modal('سجّلي الدخول للمتابعة',(b,close)=>{const bx=el('<div class="gbox"></div>');b.appendChild(bx);bx.appendChild(el('<p class="muted">هذه الخدمة تحتاج إلى حساب Google لحفظ تقدمك ومزامنته بين أجهزتك. الدخول بضغطة واحدة دون كلمة سر.</p>'));
  const k=el('<button class="btn gbtn">تسجيل الدخول بحساب Google</button>');k.onclick=()=>{if(!window.__signIn){document.getElementById('gmsg').textContent='خدمة الدخول لم تُحمَّل. تحققي من الاتصال بالإنترنت وأعيدي تحميل الصفحة.';return}window.__afterAuth=()=>{close();fn()};window.__signIn()};bx.appendChild(k);bx.appendChild(el('<p class="muted" id="gmsg"></p>'));
  const c=el('<button class="chip">لاحقًا</button>');c.onclick=close;b.appendChild(c)})}
-function go(p){if(GATED.includes(p)&&!window.__syncUser&&!NATIVE_APP()){authGate(()=>go(p));return}document.querySelectorAll('#note,.modal').forEach(n=>n.remove());page=p;render();$('#view').scrollTop=0}
+function go(p){if(LOGIN_GATE&&GATED.includes(p)&&!window.__syncUser&&!NATIVE_APP()){authGate(()=>go(p));return}document.querySelectorAll('#note,.modal').forEach(n=>n.remove());page=p;render();$('#view').scrollTop=0}
 function render(){applyTheme();
  $('#nav').innerHTML=NAV().map(n=>`<button class="${n[0]===page?'on':''} " data-p="${n[0]}">${ic(n[2],n[0]==='home'?26:21)}<span>${n[1]}</span></button>`).join('');
  document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.p));
@@ -13242,8 +13293,8 @@ function adhkar(w){modal(w==='s'?'أذكار الصباح':'أذكار المس�
 
 /* ---------- الحفظ ---------- */
 let hv='memo',rs=0,pick=false;
-function hifz(v){title(v,'خطة الحفظ');
- const tabs=el('<div class="tabs hbox"></div>');[['memo','الحفظ'],['review','المراجعة'],['mutun','المتون'],['tree','شجرة الحفظ']].forEach(x=>{const b=el(`<button class="chip ${hv===x[0]?'on':''}">${x[1]}</button>`);b.onclick=()=>{hv=x[0];rs=0;ms2=0;pick=false;render()};tabs.appendChild(b)});v.appendChild(tabs);
+function hifz(v){const inPlan=hv==='memo'&&(hp||(ms2&&S.cur&&S.cur.s===ms2));if(!inPlan)title(v,'خطة الحفظ');
+ const tabs=el('<div class="tabs hbox"></div>');[['memo','الحفظ'],['review','المراجعة'],['mutun','المتون'],['tree','شجرة الحفظ']].forEach(x=>{const b=el(`<button class="chip ${hv===x[0]?'on':''}">${x[1]}</button>`);b.onclick=()=>{hv=x[0];rs=0;ms2=0;pick=false;render()};tabs.appendChild(b)});if(!inPlan)v.appendChild(tabs);
  (({memo,review,mutun,tree})[hv]||memo)(v)}
 function rnd(seed){return()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function bump(sec){S.hist=S.hist||{};const d=YMD(new Date());S.hist[sec]=S.hist[sec]||{};S.hist[sec][d]=(S.hist[sec][d]||0)+1;save()}
@@ -13290,7 +13341,19 @@ function tree(v){const done=new Set(S.saved);const R=rnd(11);const br=[],tips=[]
  <ellipse cx="200" cy="440" rx="175" ry="20" fill="#7a5a3a" opacity=".25"/><path d="M40 436Q200 422 360 436" stroke="#7a5a3a" stroke-width="3" fill="none" opacity=".5"/>
  ${roots}<path d="M184 410Q191 330 195 240L205 240Q209 330 216 410Z" fill="#6b4a3a"/><path d="M193 390Q196 330 198 260M205 380Q204 330 202 270" stroke="#4e3327" stroke-width="1" fill="none" opacity=".6"/>
  <g class="crown">${branches}${blossoms}${lanterns}${extra}</g></svg>`;
- const box=el(`<section class="glass treebox"><img class="treeimg" alt="شجرة الحفظ" src="${TREE_IMG}"><div class="info">أضأتِ ${done.size} من 114 سورة</div></section>`);
+ /* وردة الأجزاء الثلاثين: كل بتلة جزء تمتلئ بقدر ما حُفظ منه */
+ const JZ=Array.from({length:30},(_,k)=>TH.map((_,i)=>i).filter(i=>Math.floor(TH[i][6]/16)+1===k+1));
+ const jpct=k=>{const u=JZ[k];return u.length?u.filter(i=>thDone(i)).length/u.length:0};
+ const doneJ=JZ.filter((_,k)=>jpct(k)>=1).length;
+ const totT=TH.length?Math.round(TH.map((_,i)=>i).filter(i=>thDone(i)).length/TH.length*100):0;
+ const shape='M0 0C-20 -18 -20 -58 0 -80C20 -58 20 -18 0 0Z';
+ let defs='',petals='';
+ for(let k=0;k<30;k++){const p=jpct(k),hg=p*80,id='jzc'+k;
+  defs+=`<clipPath id="${id}"><path d="${shape}"/></clipPath>`;
+  petals+=`<g class="jzp" data-k="${k+1}" transform="translate(200 200) rotate(${k*12}) translate(0 -40)"><path d="${shape}" fill="${p>0?'var(--c)':'currentColor'}" fill-opacity="${p>0?'.25':'.08'}" stroke="currentColor" stroke-opacity=".35"/><g clip-path="url(#${id})"><rect x="-30" y="${-hg}" width="60" height="${hg}" fill="${p>=1?'#e9b44c':'var(--c)'}" fill-opacity=".9"/></g><path d="${shape}" fill="none" stroke="currentColor" stroke-opacity=".45"/><text y="-64" text-anchor="middle" font-size="9" fill="currentColor" stroke="var(--bg,#fff)" stroke-width="2.5" paint-order="stroke">${arNum(k+1)}</text></g>`}
+ const rosette=`<svg viewBox="0 0 400 400" role="img" aria-label="أجزاء القرآن المحفوظة"><defs>${defs}</defs><circle cx="200" cy="200" r="132" fill="none" stroke="currentColor" stroke-opacity=".2" stroke-dasharray="2 6"/>${petals}<circle cx="200" cy="200" r="34" fill="var(--bg,#fff)" stroke="var(--c)" stroke-width="2"/><text x="200" y="208" text-anchor="middle" font-size="18" fill="currentColor">${arNum(totT)}٪</text></svg>`;
+ const box=el(`<section class="glass treebox"><div class="rosette">${rosette}</div><div class="info">أتممتِ ${arNum(doneJ)} من 30 جزءًا · ${arNum(totT)}٪ من القرآن</div></section>`);
+ box.querySelectorAll('.jzp').forEach(g=>g.onclick=()=>{const k=+g.dataset.k-1;box.querySelector('.info').textContent=`الجزء ${arNum(k+1)}: ${arNum(Math.round(jpct(k)*100))}٪ محفوظ`});
  for(let i=0;i<14;i++){const p=el('<span class="petal"></span>');const dur=(9+R()*8).toFixed(1),del=(-R()*14).toFixed(1);p.style.cssText=`left:${(R()*100).toFixed(1)}%;animation-duration:${dur}s;animation-delay:${del}s`;box.appendChild(p)}
  box.querySelectorAll('.mk').forEach(m=>m.onclick=()=>{const s=+m.dataset.s;box.querySelector('.info').textContent=`سورة ${SU[s-1]} — محفوظة`});
  v.appendChild(box);
@@ -13310,7 +13373,8 @@ function revRows(c){const u=c.week,n=u.length;if(!n)return[];const rows=[];
  if(n<=6){const sz=bal(6,n);u.forEach((i,j)=>{for(let r=0;r<sz[j];r++)rows.push({kind:'review',units:[i]})})}
  else{let st=0;bal(n,6).forEach(sz=>{rows.push({kind:'review',units:u.slice(st,st+sz)});st+=sz})}
  rows.push({kind:'all',units:u});return rows}
-function rvView(v,again){const c=S.rv,s=c.s,idx=dayDiff(c.start);
+function planView(v,again){planViewBody(v,again);const dl=el('<button class="chip danger">حذف الخطة</button>');dl.onclick=()=>delPlan('memo');v.appendChild(dl)}
+function rvViewBody(v,again){const c=S.rv,s=c.s,idx=dayDiff(c.start);
  back(v,'رجوع',()=>{rvOpen=false;render()});
  
  v.appendChild(el(`<section class="glass pad"><h4>مراجعة سورة ${SU[s-1]} · ${pctOf(s,true)}٪</h4>${bar(pctOf(s,true))}<p class="muted">مقدار المراجعة: ${RV_AMT.find(x=>x[0]===c.w)?.[1]||''}</p></section>`));
@@ -13319,6 +13383,7 @@ function rvView(v,again){const c=S.rv,s=c.s,idx=dayDiff(c.start);
  if(revRows(c).every((row,k)=>rowDone(c,k,row))){v.appendChild(el('<div class="card okbox"><b>أتممتِ مراجعة هذا الأسبوع</b></div>'));const nb=el('<button class="btn">الانتقال للأسبوع الجديد</button>');nb.onclick=()=>{rvWeek();again()};v.appendChild(nb)}
  rollover(c,revRows(c),idx);dayView(v,c,revRows(c),idx,again);
  const ch=el('<button class="chip">تغيير الخطة</button>');ch.onclick=()=>{rvOpen=false;render()};v.appendChild(ch)}
+function rvView(v,again){rvViewBody(v,again);const dl=el('<button class="chip danger">حذف الخطة</button>');dl.onclick=()=>delPlan('review');v.appendChild(dl)}
 function rvNew(v){
  if(S.rv){const b=el(`<button class="glass pad sub"><b>مراجعتك الحالية: سورة ${SU[S.rv.s-1]}</b><small>${pctOf(S.rv.s,true)}٪ · عرض الخطة</small></button>`);b.onclick=()=>{rvOpen=true;render();$('#view').scrollTop=0};v.appendChild(b)}
  const pick=s=>{rp=s;render();$('#view').scrollTop=0};
@@ -13328,7 +13393,7 @@ function rvNew(v){
  if(rvsq)inp.dispatchEvent(new Event('input'));
  v.appendChild(sr);
  if(!rvsq.trim()){const list=el('<div class="wrap"></div>');AVAIL_SURAHS.forEach(s=>{const b=el(`<button class="chip">${SU[s-1]}</button>`);b.onclick=()=>pick(s);list.appendChild(b)});v.appendChild(list)}
- if(rp){v.appendChild(surahCard(rp));v.appendChild(ctaEl('أَحَبُّ الْعَمَلِ إِلَى اللَّهِ أَدْوَمُهُ وَإِنْ قَلَّ','رواه مسلم',()=>{const x=document.querySelector('#view .revpanel');x&&x.scrollIntoView({behavior:'smooth',block:'start'})}));const sec=el(`<section class="glass pad revpanel"><h4>مقدار المراجعة الأسبوعي لسورة ${SU[rp-1]}</h4><div class="wrap"></div></section>`);
+ if(rp&&S.rv&&S.rv.s===rp){v.appendChild(surahCard(rp));v.appendChild(cbar('review',rp))}else if(rp){v.appendChild(surahCard(rp));v.appendChild(ctaEl('أَحَبُّ الْعَمَلِ إِلَى اللَّهِ أَدْوَمُهُ وَإِنْ قَلَّ','رواه مسلم',()=>{const x=document.querySelector('#view .revpanel');x&&x.scrollIntoView({behavior:'smooth',block:'start'})}));const sec=el(`<section class="glass pad revpanel"><h4>مقدار المراجعة الأسبوعي لسورة ${SU[rp-1]}</h4><div class="wrap"></div></section>`);
   RV_AMT.forEach(([w,lab])=>{const b=el(`<button class="chip">${lab} · ${Math.ceil(thumnsOf(rp).length/w)} أسبوع</button>`);b.onclick=()=>{archRv();freshStart(rp,true);S.rv={s:rp,w,start:'',rc:null,week:[],next:0};rvWeek();rvOpen=true;rp=0;render();$('#view').scrollTop=0};sec.querySelector('.wrap').appendChild(b)});v.appendChild(sec)}
  const hb=el('<button class="glass big sub">مراجعاتي السابقة<small>سجل ما أتممتِه</small></button>');hb.onclick=history_;v.appendChild(hb)}
 function review(v){const again=()=>{const y=$('#view').scrollTop;render();$('#view').scrollTop=y};
@@ -13369,13 +13434,25 @@ let hp=0,hq=-1,hsq='';
 /* الخطة: 7 أيام تبدأ من يوم الاعتماد: حفظ، مراجعة، حفظ، مراجعة، حفظ، مراجعة، مراجعة شاملة */
 function newWeek(){const c=S.cur;c.week=thumnsOf(c.s).filter(i=>!thDone(i)).slice(0,c.w);c.start=YMD(new Date());c.rc=null;save()}
 /* الجدول الأسبوعي حسب المقدار: الوحدة هنا ثمن كامل وتكراره عشر مرات */
-function planRows(c){const t=c.week.filter(x=>x!=null),a=t[0],b=t[1],d=t[2],e=t[3];if(!t.length)return[];
+function buildSched(t){const a=t[0],b=t[1],d=t[2],e=t[3];if(!t.length)return[];
  const L=u=>({kind:'learn',units:u.filter(x=>x!=null)}),R=u=>({kind:'review',units:u.filter(x=>x!=null)}),A={kind:'all',units:t};
  const sched={1:[L([a]),R([a]),R([a]),R([a]),R([a]),R([a]),A],
   2:[L([a]),R([a]),R([a]),L([b]),R([b]),R([b]),A],
   3:[L([a]),R([a]),L([b]),R([b]),L([d]),R([d]),A],
   4:[L([a]),L([b]),R([a,b]),L([d]),L([e]),R([d,e]),A]};
- return sched[c.w]||sched[1]}
+ return sched[t.length]||[]}
+function planRows(c){return buildSched(c.week.filter(x=>x!=null))}
+/* رقم الأسبوع داخل الخطة كاملةً، والأسبوع الأخير يأخذ الباقي فقط */
+function weekNo(c){const all=thumnsOf(c.s),und=all.filter(i=>!thDone(i)).length,inWk=(c.week||[]).filter(i=>i!=null&&thDone(i)).length;return Math.floor((all.length-(und+inWk))/c.w)+1}
+function arNum(n){return String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])}
+/* معاينة الخطة كاملة: أيام مرقمة متصلة من 1 حتى آخر يوم */
+function planPreview(s,w){const all=thumnsOf(s);let day=0,html='';
+ for(let i=0,wk=1;i<all.length;i+=w,wk++){const t=all.slice(i,i+w);
+  html+=`<div class="pwk"><h5>الأسبوع ${arNum(wk)}: ${(AMOUNTS.find(x=>x[0]===t.length)||[])[1]||''}</h5>`;
+  buildSched(t).forEach(row=>{day++;const lab=row.kind==='learn'?'حفظ':row.kind==='review'?'مراجعة':'مراجعة شاملة';
+   html+=`<div class="pday"><b>اليوم ${arNum(day)}</b><span class="dl">${lab}</span><small>${row.units.map(u=>thName(u)).join(' · ')}</small></div>`});
+  html+='</div>'}
+ return html}
 const unitDone=i=>memOf(i)[0]>=10;
 const rowCounts=(c,k,row)=>row.kind==='learn'?row.units.map(i=>memOf(i)[0]):rcOf(c,k,row.kind==='all'?1:row.units.length);
 const rowDone=(c,k,row)=>!row.units.length?true:rowCounts(c,k,row).every(x=>x>=10);
@@ -13392,7 +13469,7 @@ function unitLine(label,cite,n,onSet){const d=el(`<div class="ulne"><div class="
 const ORDN=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع'];
 function rowEl(c,k,row,again){curSec=row.kind==='learn'?'حفظ':'مراجعة';const date=addD(c.start,k),isToday=YMD(date)===YMD(new Date()),done=rowDone(c,k,row);
  const lab=row.kind==='learn'?'حفظ':row.kind==='review'?'مراجعة':'مراجعة شاملة';
- const d=el(`<section class="glass pad dayrow ${done?'fin':''} ${isToday?'today':''}"><div class="dh"><b>${isToday?'◉ ':''}اليوم ${ORDN[k]||''}</b><span class="dl">${lab}</span></div></section>`);
+ const d=el(`<section class="glass pad dayrow ${done?'fin':''} ${isToday?'today':''}"><div class="dh"><b>${isToday?'◉ ':''}اليوم ${c===S.cur?arNum((weekNo(c)-1)*7+k+1):(ORDN[k]||'')}</b><span class="dl">${lab}</span></div></section>`);
  if(!row.units.length){d.appendChild(el('<p class="muted">لا شيء في هذا اليوم</p>'));return d}
  if(row.kind==='all'){const cnt=rowCounts(c,k,row)[0];
   d.appendChild(unitLine(`مراجعة شاملة لـ ${row.units.length} ${row.units.length>1?'أثمان':'ثمن'} من الأسبوع`,row.units.map(i=>thName(i)).join(' · '),cnt,nv=>{rcOf(c,k,1)[0]=nv;save();again()}))}
@@ -13422,19 +13499,133 @@ function dayView(v,c,rows,idx,again){const tag=c===S.rv?'r':'h';const k=dOffK(c,
  const redo=el('<button class="chip">إعادة المهمة اليومية</button>');redo.onclick=()=>{resetRow(c,k,row);again()};w.appendChild(redo);
  if(k+1<rows.length){const nx=el('<button class="chip">الانتقال للمهمة الموالية</button>');nx.onclick=()=>{dOff={t:tag,s:c.s,ymd:YMD(new Date()),k:k+1};c.nd=k+1;save();again()};w.appendChild(nx)}
  v.appendChild(f)}
-function planView(v,again){const c=S.cur,s=c.s,idx=dayDiff(c.start);
+/* مراجعة السورة بعد حفظها: حسب عدد أثمانها، والأيام مرقمة متصلة بعد أيام الحفظ */
+const SURAH_RECITE='سرد السورة كاملة في جلسة واحدة';
+function surahReviewDays(s){const U=thumnsOf(s),T=U.length,days=[];if(!T)return days;
+ const lbl=u=>u.length===8?`الحزب ${arNum(Math.floor(TH[u[0]][6]/8)+1)}`:`${thName(u[0])} إلى ${thName(u[u.length-1])}`;
+ const blk=(units,need,label)=>({units,need,label});
+ if(T<8)days.push({recite:true,blocks:[blk(U,3,SURAH_RECITE)]});
+ else if(T===8){days.push({blocks:[blk(U.slice(0,4),3,lbl(U.slice(0,4)))]});days.push({blocks:[blk(U.slice(4),3,lbl(U.slice(4)))]});days.push({recite:true,blocks:[blk(U,3,SURAH_RECITE)]})}
+ else if(T<16){days.push({blocks:[blk(U.slice(0,8),3,lbl(U.slice(0,8)))]});days.push({blocks:[blk(U.slice(8),3,lbl(U.slice(8)))]});days.push({recite:true,blocks:[blk(U,2,SURAH_RECITE)]})}
+ else{for(let i=0;i<T;i+=8){const u=U.slice(i,i+8);days.push({blocks:[blk(u,3,lbl(u))]})}days.push({recite:true,blocks:[blk(U,1,SURAH_RECITE)]})}
+ let f=0;days.forEach(d=>d.blocks.forEach(b=>{b.fi=f++}));return days}
+function needBoxes(n,need,onSet){const bx=el(`<div class="boxes">${Array.from({length:need},(_,k)=>`<button class="${k<n?'on':''}" data-k="${k}">${k<n?'✓':k+1}</button>`).join('')}</div>`);
+ bx.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;onSet(k+1===n?k:k+1)});return bx}
+function renderPost(v,c,again){const days=surahReviewDays(c.s);c.pc=c.pc||[];
+ const dayDone=d=>d.blocks.every(b=>(c.pc[b.fi]||0)>=b.need);
+ const cur=days.findIndex(d=>!dayDone(d));
+ const base=Math.ceil(thumnsOf(c.s).length/c.w)*7;
+ v.appendChild(el('<section class="glass pad"><h4>مراجعة السورة بعد حفظها</h4><p class="muted">تُراجَع أحزاب السورة ثم تُسرد كاملة، وتُكمل يومًا بيوم.</p></section>'));
+ if(cur<0){v.appendChild(el('<div class="card okbox"><b>أتممتِ مراجعة السورة، بارك الله فيك</b></div>'));return}
+ days.forEach((d,di)=>{const isCur=di===cur,done=dayDone(d);
+  const box=el(`<section class="glass pad dayrow ${done?'fin':''} ${isCur?'today':''}"><div class="dh"><b>اليوم ${arNum(base+di+1)}</b><span class="dl">${d.recite?'سرد':'مراجعة'}</span></div></section>`);
+  d.blocks.forEach(b=>{const ul=el(`<div class="ulne"><div class="ut"><b>${b.label}</b><cite>تُكرَّر ${arNum(b.need)} ${b.need===1?'مرة':b.need===2?'مرتين':'مرات'}</cite></div></div>`);
+   if(isCur)ul.appendChild(needBoxes(c.pc[b.fi]||0,b.need,nv=>{c.pc[b.fi]=nv;save();again()}));
+   else if(done)ul.appendChild(el('<small class="muted">✓ تم</small>'));
+   box.appendChild(ul)});
+  v.appendChild(box)})}
+function cbar(kind,s){const w=el('<div class="wrap cbar"></div>');const g=el('<button class="btn">'+(kind==='memo'?'مواصلة حفظ السورة':'مواصلة مراجعة السورة')+'</button>');g.onclick=()=>{if(kind==='memo'){ms2=s;hp=0;hOpt=null;hv='memo'}else{rp=0;hv='review';rvOpen=true}render();$('#view').scrollTop=0};const d=el('<button class="chip danger">حذف الخطة</button>');d.onclick=()=>delPlan(kind);w.appendChild(g);w.appendChild(d);return w}
+let pvFull=false;
+/* اختيار: مواصلة أو حذف للخطة (حفظ أو مراجعة) */
+function planChoice(kind,s){modal(kind==='memo'?'خطة الحفظ':'خطة المراجعة',(b,close)=>{
+ b.appendChild(el(`<p class="muted">سورة ${SU[s-1]}</p>`));
+ const g=el(`<button class="btn">${kind==='memo'?'مواصلة حفظ السورة':'مواصلة مراجعة السورة'}</button>`);
+ g.onclick=()=>{close();if(kind==='memo'){hv='memo';ms2=s}else{hv='review';rvOpen=true}go('hifz')};
+ const d=el('<button class="chip">حذف الخطة</button>');d.onclick=()=>{close();delPlan(kind)};
+ b.appendChild(g);b.appendChild(d)})}
+function delPlan(kind){modal('حذف الخطة',(b,close)=>{
+ b.appendChild(el('<p class="muted">سيُحذف جدول الخطة. ما حفظتِه أو راجعتِه من أثمان يبقى كما هو.</p>'));
+ const y=el('<button class="btn">نعم، احذفي الخطة</button>');
+ y.onclick=()=>{if(kind==='memo'){S.cur=null;ms2=0;pvFull=false}else{S.rv=null;rvOpen=false}save();close();render()};
+ const n=el('<button class="chip">إلغاء</button>');n.onclick=close;
+ b.appendChild(y);b.appendChild(n)})}
+function pvTabs(){const t=el(`<div class="pvtabs"><button class="pvt ${pvFull?'':'on'}" aria-label="خطة اليوم" title="خطة اليوم">${ic('sun',20)}</button><button class="pvt ${pvFull?'on':''}" aria-label="الخطة كاملة" title="الخطة كاملة">${ic('list',20)}</button></div>`);
+ const [a,b2]=t.querySelectorAll('button');a.onclick=()=>{pvFull=false;render()};b2.onclick=()=>{pvFull=true;render()};return t}
+/* الخطة كاملة: كل الأيام مرقمة، والأيام المنجزة تتلون */
+function planFullView(v,c){const all=thumnsOf(c.s),cw=weekNo(c),ti=dayDiff(c.start);let day=0,html='';
+ for(let i=0,wk=1;i<all.length;i+=c.w,wk++){const t=all.slice(i,i+c.w),past=wk<cw,cur=wk===cw;
+  html+=`<div class="pwk"><h5>الأسبوع ${arNum(wk)}: ${(AMOUNTS.find(x=>x[0]===t.length)||[])[1]||''}</h5>`;
+  buildSched(t).forEach((row,k)=>{day++;const done=past||(cur&&rowDone(c,k,row)),today=cur&&k===ti;
+   const lab=row.kind==='learn'?'حفظ':row.kind==='review'?'مراجعة':'مراجعة شاملة';
+   html+=`<div class="pday ${done?'fin':''} ${today?'today':''}"><b>اليوم ${arNum(day)}</b><span class="dl">${lab}</span><small>${row.units.map(u=>thName(u)).join(' · ')}</small></div>`});
+  html+='</div>'}
+ const pd=surahReviewDays(c.s);if(pd.length){html+='<div class="pwk"><h5>مراجعة السورة بعد حفظها</h5>';pd.forEach(d=>{day++;const dn=d.blocks.every(b=>((c.pc||[])[b.fi]||0)>=b.need);html+='<div class="pday '+(dn?'fin':'')+'"><b>اليوم '+arNum(day)+'</b><span class="dl">'+(d.recite?'سرد':'مراجعة')+'</span><small>'+d.blocks.map(b=>b.label).join(' · ')+'</small></div>'});html+='</div>'}
+ v.appendChild(el(`<section class="glass pad pfull">${html}</section>`))}
+function planViewBody(v,again){const c=S.cur,s=c.s,idx=dayDiff(c.start);
  back(v,'رجوع',()=>{ms2=0;render()});
  
- v.appendChild(el(`<section class="glass pad"><h4>سورة ${SU[s-1]} · ${surahPct(s)}٪</h4>${bar(surahPct(s))}<p class="muted">خطة الأسبوع: ${AMOUNTS.find(x=>x[0]===c.w)?.[1]||''}</p></section>`));
- if(!c.week.length){v.appendChild(el('<div class="card okbox"><b>أتممتِ أثمان هذه السورة، بارك الله فيك</b></div>'));return}
+ v.appendChild(el(`<section class="glass pad"><h4>سورة ${SU[s-1]} · ${surahPct(s)}٪</h4>${bar(surahPct(s))}<p class="muted">الأسبوع ${arNum(weekNo(c))}: ${AMOUNTS.find(x=>x[0]===c.week.length)?.[1]||''}</p></section>`));
+ if(c.week.length&&thumnsOf(s).every(i=>thDone(i))){newWeek();again();return}
+ v.appendChild(pvTabs());if(pvFull){planFullView(v,c);const ch2=el('<button class="chip">تغيير الخطة</button>');ch2.onclick=()=>{ms2=0;render()};v.appendChild(ch2);return}
+ if(!c.week.length){renderPost(v,c,again);return}
  if(idx<0||idx>6){v.appendChild(el('<div class="card okbox"><b>انتهى أسبوع الخطة</b></div>'));const nb=el('<button class="btn">بدء أسبوع جديد</button>');nb.onclick=()=>{newWeek();again()};v.appendChild(nb);return}
  if(planRows(c).every((row,k)=>rowDone(c,k,row))){v.appendChild(el('<div class="card okbox"><b>أتممتِ خطة هذا الأسبوع</b></div>'));const nb=el('<button class="btn">الانتقال للأسبوع الجديد</button>');nb.onclick=()=>{newWeek();again()};v.appendChild(nb)}
  rollover(c,planRows(c),idx);dayView(v,c,planRows(c),idx,again);
  const ch=el('<button class="chip">تغيير الخطة</button>');ch.onclick=()=>{ms2=0;render()};v.appendChild(ch)}
+/* ---------- واجهة الحفظ الجديدة: بحث، ثم متابعة، ثم قائمة السور، ثم صفحة السورة ---------- */
+let hPrev=null,hPlanW=0;
+function srow(s){const done=(S.saved||[]).includes(s);const b=el(`<button class="srow ${done?'done':''}"><b>${SU[s-1]}</b><small>${done?'تم الحفظ ✓':(surahPct(s)?surahPct(s)+'٪':'')}</small></button>`);
+ b.onclick=()=>{if(done){memoDone(s);return}if(S.cur&&S.cur.s===s){planChoice('memo',s);return}hp=s;hOpt=null;render();$('#view').scrollTop=0};return b}
+function memoDone(s){modal('السورة محفوظة',(b,close)=>{b.appendChild(el(`<p class="muted">سورة ${SU[s-1]} محفوظة في حفظك، ثبّت الله محفوظك.</p>`));
+ const a=el('<button class="btn">مواصلة سورة أخرى</button>');a.onclick=close;
+ const r=el('<button class="chip">إعادة حفظ السورة</button>');r.onclick=()=>{close();hp=s;hOpt=null;render();$('#view').scrollTop=0};
+ b.appendChild(a);b.appendChild(r)})}
+function surahPage(v){const bk=el('<button class="chip backx">× رجوع</button>');bk.onclick=()=>{hp=0;hOpt=null;render();$('#view').scrollTop=0};v.appendChild(bk);
+ const I=SURAH_INFO[hp]||{};
+ const info=el(`<section class="glass pad"><h3>سورة ${SU[hp-1]}</h3>${I.k?`<p>${I.k}</p>`:''}<p>${I.n||('عدد آياتها '+VC[hp-1]+' آية.')}</p>${I.names?`<p class="muted">أشهر أسمائها: ${I.names}</p>`:''}</section>`);
+ const row=el('<div class="thcount"></div>');
+ row.appendChild(el(`<b>عدد أثمانها: ${thumnsOf(hp).length} ثمن</b>`));
+ const sh=el(`<button class="chip">${hOpt==='th'?'إخفاء الأثمان':'عرض الأثمان'}</button>`);
+ sh.onclick=()=>{hOpt=hOpt==='th'?null:'th';render()};
+ row.appendChild(sh);info.appendChild(row);v.appendChild(info);if(S.cur&&S.cur.s===hp)v.appendChild(cbar('memo',hp));
+ if(hOpt==='th'){const tl=el('<section class="glass pad"></section>');thumnsOf(hp).forEach(i=>tl.appendChild(thumnRow(i)));v.appendChild(tl)}
+ const planBtn=el('<button class="btn bigplan">ابدئي خطتك</button>');
+ planBtn.onclick=()=>{hPlanW=0;hOpt=hOpt==='plan'?null:'plan';render();$('#view').scrollTop=0};v.appendChild(planBtn);
+ if(hOpt==='plan'){
+  if(S.cur&&surahPct(S.cur.s)<100){v.appendChild(el(`<section class="glass pad"><h4>لا يمكن بدء سورة جديدة</h4><p>أكملي سورة ${SU[S.cur.s-1]} أو احذفيها أولًا.</p></section>`));
+   const gb=el(`<button class="chip">خطتي الحالية: سورة ${SU[S.cur.s-1]}</button>`);gb.onclick=()=>{ms2=S.cur.s;hp=0;render();$('#view').scrollTop=0};v.appendChild(gb);return}
+  const sec=el('<section class="glass pad"><h4>اختاري خطتك</h4></section>');
+  const s0=hp;
+  AMOUNTS.filter(([w])=>w<=Math.max(1,thumnsOf(s0).length)).forEach(([w,lab],i)=>{
+   const op=el('<div class="popt"></div>');
+   const b=el(`<button class="chip">الخطة ${arNum(i+1)}: ${lab} أسبوعيًا</button>`);
+   b.onclick=()=>{hPlanW=hPlanW===w?0:w;render();$('#view').scrollTop=0};
+   op.appendChild(b);
+   if(hPlanW===w){op.appendChild(el(`<div class="pprev">${planPreview(s0,w)}</div>`));
+    const st2=el('<button class="btn">ابدئي هذه الخطة</button>');
+    st2.onclick=()=>{archCur();freshStart(s0,false);S.cur={s:s0,w,start:YMD(new Date()),rc:null,week:[]};newWeek();ms2=s0;hp=0;hOpt=null;hPlanW=0;render();$('#view').scrollTop=0};
+    op.appendChild(st2)}
+   sec.appendChild(op)});
+  v.appendChild(sec)}
+}
+function newView2(v){
+ if(hp){surahPage(v);return}
+ const sr=el(`<section class="glass pad"><label class="sbar"><input type="search" aria-label="ابحثي عن السورة" placeholder="ابحثي عن السورة..." value="${esc(hsq)}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></label></section>`);
+ const inp=sr.querySelector('input');
+ const listBox=el('<div class="reslist"></div>');
+ const draw=()=>{const q=hsq.trim();listBox.innerHTML='';AVAIL_SURAHS.forEach(s=>{if(q&&!SU[s-1].includes(q))return;listBox.appendChild(srow(s))})};
+ inp.oninput=()=>{hsq=inp.value;draw()};
+ v.appendChild(sr);
+ if(S.cur){const b=el(`<button class="glass pad sub cont"><b>مواصلة حفظ سورة ${SU[S.cur.s-1]}</b><small>${surahPct(S.cur.s)}٪ محفوظة</small></button>`);b.onclick=()=>planChoice('memo',S.cur.s);v.appendChild(b)}
+ if(S.rv){const b=el(`<button class="glass pad sub cont"><b>مواصلة مراجعة سورة ${SU[S.rv.s-1]}</b><small>${pctOf(S.rv.s,true)}٪ مراجعة</small></button>`);b.onclick=()=>planChoice('review',S.rv.s);v.appendChild(b)}
+ v.appendChild(listBox);draw();
+ const pb=el('<div class="prevrow"></div>');
+ [['memo','حفظي السابق'],['review','مراجعتي السابقة']].forEach(([k,lab])=>{const b=el(`<button class="glass pad sub prevbtn ${hPrev===k?'on':''}"><b>${lab}</b></button>`);b.onclick=()=>{hPrev=hPrev===k?null:k;render()};pb.appendChild(b)});
+ v.appendChild(pb);
+ if(hPrev){
+  const plans=hPrev==='memo'
+   ?[...(S.cur?[{p:S.cur,cur:true,r:false}]:[]),...(S.arch||[]).map(p=>({p,cur:false,r:false}))]
+   :[...(S.rv?[{p:S.rv,cur:true,r:true}]:[]),...(S.rva||[]).map(p=>({p,cur:false,r:true}))];
+  if(!plans.length)v.appendChild(el('<p class="muted">لا توجد خطط سابقة بعد.</p>'));
+  plans.forEach(({p,cur,r})=>{const s=p.s;const row=el(`<div class="glass pad planrow"><button class="planbtn"><b>${r?'مراجعة':'حفظ'} سورة ${SU[s-1]} · ${pctOf(s,r)}٪</b>${bar(pctOf(s,r))}</button><button class="delx" aria-label="حذف">✕</button></div>`);
+   row.addEventListener('click',e=>{if(e.target.closest('.delx'))return;if(r){if(!cur){S.rva=S.rva.filter(x=>x!==p);archRv();S.rv=p}hv='review';rvOpen=true}else{if(!cur){S.arch=S.arch.filter(x=>x!==p);archCur();S.cur=p}ms2=s}save();render();$('#view').scrollTop=0});
+   row.querySelector('.delx').onclick=()=>{if(cur){if(r){S.rv=null;rvOpen=false}else{S.cur=null;ms2=0}}else if(r)S.rva=S.rva.filter(x=>x!==p);else S.arch=S.arch.filter(x=>x!==p);save();render()};
+   v.appendChild(row)})}
+}
 function archCur(){if(S.cur){S.arch=S.arch||[];S.arch.push(S.cur);S.cur=null}}
 function archRv(){if(S.rv){S.rva=S.rva||[];S.rva.push(S.rv);S.rv=null}}
 function newView(v){
- if(S.cur){const b=el(`<button class="glass pad sub"><b>خطتك الحالية: سورة ${SU[S.cur.s-1]}</b><small>${surahPct(S.cur.s)}٪ محفوظة · عرض الخطة</small></button>`);b.onclick=()=>{ms2=S.cur.s;render();$('#view').scrollTop=0};v.appendChild(b)}
+ if(S.cur){const b=el(`<button class="glass pad sub"><b>خطتك الحالية: سورة ${SU[S.cur.s-1]}</b><small>${surahPct(S.cur.s)}٪ محفوظة · عرض الخطة</small></button>`);b.onclick=()=>planChoice('memo',S.cur.s);v.appendChild(b)}
  const pick=s=>{hp=s;hOpt=null;render();$('#view').scrollTop=0};
  const sr=el(`<section class="glass pad"><label>ابحثي عن سورة</label><input type="search" aria-label="بحث عن سورة" placeholder="اكتبي اسم السورة" value="${hsq}"></section>`);
  const inp=sr.querySelector('input');inp.oninput=()=>{hsq=inp.value;const q=hsq.trim();const box=sr.querySelector('.res')||el('<div class="res wrap"></div>');box.innerHTML='';
@@ -13459,7 +13650,7 @@ function newView(v){
 function memorised(i){const[s1,,s2]=TH[i];S.log.push({t:'hifz',s:S.cur&&S.cur.s>=s1&&S.cur.s<=s2?S.cur.s:s1,i,d:Date.now()});
  for(let s=s1;s<=s2;s++)if(thumnsOf(s).every(thDone)&&!S.saved.includes(s)){S.saved.push(s);modal('مبارك',b=>b.appendChild(el(`<div class="cheer">${deco()}<p>أتممت حفظ سورة ${SU[s-1]}<br>ثبّت الله محفوظك</p></div>`)))}}
 function memo(v){const again=()=>{const y=$('#view').scrollTop;render();$('#view').scrollTop=y};
- if(ms2&&S.cur&&S.cur.s===ms2)planView(v,again);else newView(v)}
+ if(ms2&&S.cur&&S.cur.s===ms2)planView(v,again);else newView2(v)}
 /* ---------- تذكير اليوم ---------- */
 function reminder(){const lines=[],p=todayPlan();
  if(p&&p.type==='learn'){const done=p.units.every(([i])=>unitDone(i));lines.push(['memo',done?'✓ تم ورد الحفظ اليوم':`حفظ: ${p.units.map(([i])=>thName(i)).join(' و')}`])}
@@ -13502,10 +13693,17 @@ const SURAH_INFO={
  6:{k:'مكية، ما عدا الآيات 20 و23 و91 و93 و114 و141 و151 و152 و153 فإنها مدنية.',names:'الأنعام.'},
  7:{k:'مكية.',names:'الأعراف، وسُميت بذلك لورود ذكر اسم "الأعراف" فيها، وهو سور مضروب بين الجنة والنار.'},
  8:{k:'مدنية، ما عدا الآيات من 30 إلى 36 فهي مكية.',names:'الأنفال، وسُميت بذلك لذكر حكم الأنفال فيها، والأنفال هي الغنائم.'}};
+// تصنيف السور 9–114 من مرفأ المعرفة (قائمة سور القرآن الكريم): مكية أو مدنية.
+// عدد الآيات يُحسب تلقائيًا من بيانات Q.counts (رواية ورش).
+{const MD={9:'مدنية',10:'مكية',11:'مكية',12:'مكية',13:'مدنية',14:'مكية',15:'مكية',16:'مكية',17:'مكية',18:'مكية',19:'مكية',20:'مكية',21:'مكية',22:'مدنية',23:'مكية',24:'مدنية',25:'مكية',26:'مكية',27:'مكية',28:'مكية',29:'مكية',30:'مكية',31:'مكية',32:'مكية',33:'مدنية',34:'مكية',35:'مكية',36:'مكية',37:'مكية',38:'مكية',39:'مكية',40:'مكية',41:'مكية',42:'مكية',43:'مكية',44:'مكية',45:'مكية',46:'مكية',47:'مدنية',48:'مدنية',49:'مدنية',50:'مكية',51:'مكية',52:'مكية',53:'مكية',54:'مكية',55:'مدنية',56:'مكية',57:'مدنية',58:'مدنية',59:'مدنية',60:'مدنية',61:'مدنية',62:'مدنية',63:'مدنية',64:'مدنية',65:'مدنية',66:'مدنية',67:'مكية',68:'مكية',69:'مكية',70:'مكية',71:'مكية',72:'مكية',73:'مكية',74:'مكية',75:'مكية',76:'مدنية',77:'مكية',78:'مكية',79:'مكية',80:'مكية',81:'مكية',82:'مكية',83:'مكية',84:'مكية',85:'مكية',86:'مكية',87:'مكية',88:'مكية',89:'مكية',90:'مكية',91:'مكية',92:'مكية',93:'مكية',94:'مكية',95:'مكية',96:'مكية',97:'مكية',98:'مدنية',99:'مدنية',100:'مكية',101:'مكية',102:'مكية',103:'مكية',104:'مكية',105:'مكية',106:'مكية',107:'مكية',108:'مكية',109:'مكية',110:'مدنية',111:'مكية',112:'مكية',113:'مكية',114:'مكية'};
+for(const k in MD){if(!SURAH_INFO[k])SURAH_INFO[k]={k:MD[k]+'.'}}
+// أسماء السور وسبب التسمية، كما ورد في صفحات مرفأ المعرفة (قسم الأسماء). ما لم يذكر فيه شيء تُرك فارغًا.
+const SNAMES={9:'براءة، والتوبة، وهي الأشهر. سُميت «براءة» لافتتاحها بالبراءة، و«التوبة» لتكرر ذكرها فيها.',10:'يونس، وسُميت بذلك لذكر قصة النبي يونس عليه السلام.',11:'هود، وسُميت بذلك على اسم نبي الله هود عليه السلام.',12:'يوسف، وسُميت بذلك لتناولها قصة نبي الله يوسف عليه السلام.',13:'الرعد، وسُميت باسم الظاهرة الكونية المعروفة.',16:'النحل، وسُميت بذلك لذكر النحل والعسل في الآيتين 68 و69.',17:'الإسراء، وبنو إسرائيل، والأولى لحديث رحلة الإسراء في أولها، والثانية لأن أغلبها يتحدث عن بني إسرائيل.',18:'الكهف، وسُميت بذلك لورود قصة أصحاب الكهف فيها.',19:'مريم، وسُميت باسم مريم العذراء تخليدًا لها.',22:'الحج، وسُميت تخليدًا لنداء إبراهيم عليه السلام للناس بالحج.',23:'المؤمنون، لأنها بدأت بذكر صفات المؤمنين الذين نالوا الفلاح.',24:'النور، لِما فيها من إشعاعات النور الرباني من تشريع الأحكام والآداب، وسُميت بآية النور.',25:'الفرقان، وهو اسم من أسماء القرآن.',26:'الشعراء، لورود ذكر الشعراء فيها.',27:'النمل، لورود قصة النمل مع سليمان عليه السلام.',28:'القصص، لتفصيلها قصة موسى عليه السلام من ولادته إلى بعثته.',29:'العنكبوت، لورود لفظ العنكبوت فيها مثلًا للأصنام والآلهة.',31:'لقمان، لأنها تتناول قصة لقمان الحكيم ونصائحه لولده.',33:'الأحزاب، لتحزب المشركين على المسلمين في غزوة الخندق، وهي من أسماء تلك الغزوة.',44:'الدخان، لأن الله جعل الدخان آيةً لتخويف الكفار.',45:'الجاثية، لورود كلمة «جاثية» في الآية 28. وتُسمى أيضًا الشريعة والدهر.',46:'الأحقاف، لورود كلمة «الأحقاف» في الآية 21، وهي مساكن قوم هود. وتُسمى أيضًا التنزيل.',50:'ق، وسُميت بحروفها الأولى. وتُسمى أيضًا الباسقات.'};
+for(const k in SNAMES){SURAH_INFO[k]=Object.assign({},SURAH_INFO[k]||{},{names:SNAMES[k]})}}
 let hOpt=null,dOff=null;
 function thumnRow(i){const st=TH[i][1]?`تبدأ من الآية ${TH[i][1]}${TH[i][5]?': '+TH[i][5]:''}`:'';return el(`<div class="ulne"><div class="ut"><b>${thName(i)}</b></div><small>${st}</small></div>`)}
 function surahCard(s,full=true){const I=SURAH_INFO[s]||{};const ids=thumnsOf(s);const first=ids[0],last=ids[ids.length-1];
- const c=el(`<section class="glass pad surahcard"><h4>سورة ${SU[s-1]}</h4><p>${I.k||''}</p><p>${I.n||('عدد آياتها '+VC[s-1]+' آية.')}</p><p class="muted">أشهر أسمائها: ${I.names||''}</p><p><b>عدد الأثمان: ${ids.length}</b></p></section>`);
+ const c=el(`<section class="glass pad surahcard"><h4>سورة ${SU[s-1]}</h4><p>${I.k||''}</p><p>${I.n||('عدد آياتها '+VC[s-1]+' آية.')}</p>${I.names?`<p class="muted">أشهر أسمائها: ${I.names}</p>`:''}<p><b>عدد الأثمان: ${ids.length}</b></p></section>`);
  if(first!=null)c.appendChild(el(`<div class="ulne"><div class="ut"><b>${thName(first)}</b></div><small>تبدأ السورة من الآية ${TH[first][1]}${TH[first][5]?': '+TH[first][5]:''}</small></div>`));
  if(full&&ids.length>2){const d=el('<details><summary>كل الأثمان</summary></details>');const l=el('<div></div>');ids.slice(1,-1).forEach(i=>l.appendChild(el(`<div class="ulne"><div class="ut"><b>${thName(i)}</b></div>${TH[i][5]?`<small>تبدأ من الآية ${TH[i][1]}: ${TH[i][5]}</small>`:''}</div>`)));d.appendChild(l);c.appendChild(d)}
  if(last!=null&&last!==first)c.appendChild(el(`<div class="ulne"><div class="ut"><b>${thName(last)}</b></div><small>تنتهي السورة عند الآية ${TH[last][3]}</small></div>`));
@@ -13540,9 +13738,9 @@ function hifzStreakCard(){const H=S.cur,R=S.rv,n=streakN();const lvl=n===0?0:n<7
  b.onclick=()=>{if(H){hv='memo';ms2=H.s}else{hv='review';if(R)rvOpen=true}go('hifz')};return b}
 function progCards(){const row=el('<div class="progrow"></div>');const H=S.cur,R=S.rv;
  const hb=H?el(`<button class="glass pad progc" aria-label="خطة الحفظ"><small>الحفظ</small>${ringEl(surahPct(H.s))}<b>جاري حفظ سورة ${SU[H.s-1]}</b>${hrsLine(H,planRows(H))}</button>`):el('<button class="glass pad progc empty" aria-label="خطة الحفظ"><small>الحفظ</small><b>لا توجد خطة حفظ جارية</b></button>');
- hb.onclick=()=>{hv='memo';ms2=H?H.s:0;go('hifz')};
+ hb.onclick=()=>{if(H)planChoice('memo',H.s);else{hv='memo';ms2=0;go('hifz')}};
  const rb=R?el(`<button class="glass pad progc" aria-label="خطة المراجعة"><small>المراجعة</small>${ringEl(pctOf(R.s,true))}<b>جاري مراجعة سورة ${SU[R.s-1]}</b>${hrsLine(R,revRows(R))}</button>`):el('<button class="glass pad progc empty" aria-label="خطة المراجعة"><small>المراجعة</small><b>لا توجد خطة مراجعة جارية</b></button>');
- rb.onclick=()=>{hv='review';if(R)rvOpen=true;go('hifz')};
+ rb.onclick=()=>{if(R)planChoice('review',R.s);else{hv='review';go('hifz')}};
  row.appendChild(hb);row.appendChild(rb);return row}
 function freshStart(s,r){if(r){S.rva=(S.rva||[]).filter(p=>p.s!==s);delete S.review[s]}else{S.arch=(S.arch||[]).filter(p=>p.s!==s);thumnsOf(s).forEach(i=>delete S.mem[i])}save()}
 function ctaEl(msg,src,onc){const w=el(`<div class="ctawrap"><p class="mmsg">${msg}<small>${src}</small></p><button class="mbtn" type="button"><span class="mwrap"><span class="mcontent"><span class="mtxt">ابدئي خطتكِ</span><span class="marr"><i></i></span></span></span></button></div>`);w.querySelector('.mbtn').onclick=onc;return w}
@@ -13608,7 +13806,7 @@ function profileForm(host,onDone,label,firstRun){const u=S.user||{};const f=el(`
  <button class="btn" type="button">${label}</button></div>`);
  const go=()=>{const g=n=>((f.querySelector('[name='+n+']')||{}).value||'');const nm=g('name').trim();if(!nm){f.querySelector('[name=name]').focus();return}if(!g('age')){f.querySelector('[name=age]').focus();return}S.user={name:nm,kunya:g('kunya').trim(),age:g('age'),g:'f',city:WILAYAS.find(w=>w.n===g('city'))||u.city};save();onDone()};
  f.querySelector('button.btn').onclick=go;f.querySelectorAll('input').forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter')go()}));host.appendChild(f)}
-function settings(v){document.querySelectorAll('#gear .udot').forEach(d=>d.remove());title(v,'الإعدادات');
+function settingsOld(v){document.querySelectorAll('#gear .udot').forEach(d=>d.remove());title(v,'الإعدادات');
  const a=el('<section class="glass pad"><h4>معلوماتي</h4></section>');profileForm(a,()=>{go('home')},'حفظ');v.appendChild(a);
  const g=el('<button class="chip">استعمال موقعي الحالي للمواقيت</button>');g.onclick=()=>navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>{S.user.city={n:'موقعي',lat:+p.coords.latitude.toFixed(3),lng:+p.coords.longitude.toFixed(3)};save();go('home')},()=>{g.textContent='تعذر تحديد الموقع، اختر الولاية من القائمة'}):g.textContent='المتصفح لا يدعم تحديد الموقع';a.appendChild(g);
  const c=el('<section class="glass pad"><h4>اللون</h4><div class="wrap"></div></section>');Object.entries(THEMES).forEach(([k,t])=>{const b=el(`<button class="sw ${S.theme===k?'on':''}" style="background:${t[0]}" aria-label="${t[3]}" title="${t[3]}"></button>`);b.onclick=()=>{S.theme=k;save();render()};c.querySelector('.wrap').appendChild(b)});v.appendChild(c);
@@ -13623,6 +13821,40 @@ function settings(v){document.querySelectorAll('#gear .udot').forEach(d=>d.remov
  const box=e.querySelector('textarea'),msg=e.querySelector('p');
  e.querySelector('#bk').onclick=()=>{box.value=JSON.stringify(S);const sel=()=>{box.select();msg.textContent='حدّد النص وانسخه يدويًا.'};navigator.clipboard?navigator.clipboard.writeText(box.value).then(()=>msg.textContent='تم النسخ، احفظ النص في مكان آمن.',sel):sel()};
  e.querySelector('#rs').onclick=()=>{try{const o=JSON.parse(box.value);if(!o.user||!Array.isArray(o.saved))throw 0;S=Object.assign({},DEF,o);save();go('home')}catch(x){msg.textContent='النص غير صالح.'}};v.appendChild(e);v.appendChild(el('<p class="muted dev">تطوير: Om Hudaifa</p>'));}
+
+/* ---------- الإعدادات: قائمة بنود، كل بند ينفتح عند الضغط عليه ---------- */
+let setOpen=null;
+function settings(v){document.querySelectorAll('#gear .udot').forEach(d=>d.remove());title(v,'الإعدادات');
+ const items=[
+  {k:'profile',label:'معلوماتي',panel:p=>{profileForm(p,()=>{go('home')},'حفظ');const g=el('<button class="chip">استعمال موقعي الحالي للمواقيت</button>');g.onclick=()=>navigator.geolocation?navigator.geolocation.getCurrentPosition(q=>{S.user.city={n:'موقعي',lat:+q.coords.latitude.toFixed(3),lng:+q.coords.longitude.toFixed(3)};save();go('home')},()=>{g.textContent='تعذر تحديد الموقع، اختر الولاية من القائمة'}):g.textContent='المتصفح لا يدعم تحديد الموقع';p.appendChild(g)}},
+  {k:'theme',label:'اللون',panel:p=>{const w=el('<div class="wrap"></div>');Object.entries(THEMES).forEach(([k,t])=>{const b=el(`<button class="sw ${S.theme===k?'on':''}" style="background:${t[0]}" aria-label="${t[3]}" title="${t[3]}"></button>`);b.onclick=()=>{S.theme=k;save();render()};w.appendChild(b)});p.appendChild(w)}},
+  {k:'dark',label:'الوضع الليلي',toggle:()=>!!S.dark,act:()=>{S.dark=!S.dark;save();render()}},
+  {k:'notif',label:'التنبيهات',toggle:()=>S.notif!==false,act:async()=>{const on=S.notif===false;S.notif=on;save();const p=LNP();if(on){if(window.__pm)await scheduleReminders(window.__pm)}else if(p){try{await cancelReminders(p)}catch(e){}}render()}},
+  {k:'kan',label:'الكناشة',note:'الكناشة دفتر ملاحظات سريع: زر القلم في أعلى الصفحة يفتح لوحتها، تدوّنين فيها ما تريدين تذكّره من فائدة أو سؤال أثناء القراءة، وتجدين ما كتبتِه في تبويب «ملاحظاتي». تنويه: عند إيقافها يختفي زر القلم ولوحة الكناشة من الواجهة، ولا تُحذف ملاحظاتك، وتعود كما كانت عند تشغيلها.',toggle:()=>S.kan!==false,act:()=>{S.kan=S.kan===false;save();$('#pen').hidden=S.kan===false;const kn=$('#note');kn&&kn.remove();render()}},
+  {k:'sync',label:'تسجيل الدخول بحساب جوجل',g:true,panel:p=>{p.appendChild(el(`<p class="muted">${window.__syncUser?'مسجّلة باسم: '+esc(window.__syncUser):'احفظي تقدمك وملاحظاتك في حسابك لتجديه على أي جهاز.'}</p>`));const b=el(`<button class="btn">${window.__syncUser?'تسجيل الخروج':'الدخول بحساب Google'}</button>`);b.onclick=()=>{window.__syncMsg='';window.__syncUser?window.__signOut():window.__signIn()};p.appendChild(b);p.appendChild(el(`<p class="muted">${window.__syncMsg||''}</p>`))}},
+  {k:'time',label:'ضبط التاريخ الهجري ومواقيت الصلاة',panel:p=>{const d=el(`<div><div class="row"><button class="chip" data-d="-1">−</button><b>${S.hijri}</b><button class="chip" data-d="1">+</button></div><p class="muted">${hijri()}</p><h4>ضبط المواقيت (دقائق) لتطابق مسجدك</h4><div class="adj">${NAMES.map((n,i)=>`<label>${n}<input type="number" aria-label="تعديل التاريخ الهجري" data-i="${i}" value="${S.adj[i]}"></label>`).join('')}</div></div>`);d.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{S.hijri=Math.max(-2,Math.min(2,S.hijri+ +b.dataset.d));save();render()});d.querySelectorAll('[data-i]').forEach(x=>x.onchange=()=>{S.adj[+x.dataset.i]=+x.value||0;save()});p.appendChild(d)}},
+  {k:'backup',label:'نسخ احتياطي',panel:p=>{const e=el('<div><p class="muted">تقدمك محفوظ على هذا الجهاز فقط. انسخ النص واحفظه، ثم ألصقه هنا للاستعادة.</p><textarea rows="3" dir="ltr" aria-label="النسخة الاحتياطية"></textarea><div class="row"><button class="btn" id="bk">نسخ نسختي</button><button class="chip" id="rs">استعادة من النص</button></div><p class="muted" id="bkm"></p></div>');
+   const box=e.querySelector('textarea'),msg=e.querySelector('#bkm');
+   e.querySelector('#bk').onclick=()=>{box.value=JSON.stringify(S);const sel=()=>{box.select();msg.textContent='حدّد النص وانسخه يدويًا.'};navigator.clipboard?navigator.clipboard.writeText(box.value).then(()=>msg.textContent='تم النسخ، احفظ النص في مكان آمن.',sel):sel()};
+   e.querySelector('#rs').onclick=()=>{try{const o=JSON.parse(box.value);if(!o.user||!Array.isArray(o.saved))throw 0;S=Object.assign({},DEF,o);save();go('home')}catch(x){msg.textContent='النص غير صالح.'}};
+   p.appendChild(e)}}
+ ];
+ const wrap=el('<div class="setlist"></div>');
+ items.forEach(it=>{
+   const row=el('<div class="setitem"></div>');
+   if(it.toggle){
+     const on=it.toggle();
+     const b=el(`<button class="setrow ${on?'on':''}" role="switch" aria-checked="${on}" aria-label="${it.label}"><span class="sname">${it.label}</span><span class="swt"><i></i></span></button>`);
+     b.onclick=()=>it.act();row.appendChild(b);if(it.note)row.appendChild(el('<p class="muted setnote">'+it.note+'</p>'));
+   }else{
+     const isOpen=setOpen===it.k;
+     const b=el(`<button class="setrow ${isOpen?'open':''}"><span class="sname">${it.g?'<span class="gcol">G</span> ':''}${it.label}</span><span class="chev">‹</span></button>`);
+     b.onclick=()=>{setOpen=isOpen?null:it.k;render();$('#view').scrollTop=0};row.appendChild(b);
+     if(isOpen){const pn=el('<div class="setpanel glass pad"></div>');it.panel(pn);row.appendChild(pn)}
+   }
+   wrap.appendChild(row)});
+ v.appendChild(wrap);
+ v.appendChild(el('<p class="muted dev">تطوير: Om Hudaifa</p>'));}
 
 /* ---------- الكناشة العائمة ---------- */
 const CATS=['الفقه','العقيدة','التفسير','الحديث','التجويد','عام'];
@@ -13654,7 +13886,7 @@ function toggleNote(){let n=$('#note');if(n){n.remove();return}
 
 /* ---------- البداية ---------- */
 function boot(){migrateHifz();if((S.themeV||0)<3){S.dark=false;S.themeV=3;save()}document.documentElement.dir='rtl';document.documentElement.lang='ar';S.fx=randFx();save();applyTheme();
- $('#pen').innerHTML=ic('pen');$('#pen').onclick=()=>gate(toggleNote);
+ $('#pen').innerHTML=ic('pen');$('#pen').onclick=()=>gate(toggleNote);$('#pen').hidden=S.kan===false;if(S.kan===false){const kn=$('#note');kn&&kn.remove()}
  if(!S.user){const w=el('<div class="welcome"><div class="glass sheet"><h1>طالبة العلم</h1><p class="muted">أدخل معلوماتك للبدء، دون بريد إلكتروني.</p></div></div>');profileForm(w.firstChild,()=>{w.remove();render()},'ابدأ');document.body.appendChild(w)}else render()}
 boot();
 
