@@ -19,6 +19,9 @@ self.addEventListener('fetch',e=>{
   const req=e.request;
   if(req.method!=='GET')return;
   if(new URL(req.url).pathname.endsWith('version.json'))return;
+  /* ملفات التلاوة وصفحات المصحف تُحمَّل عمداً من زر «تحميل» ولها تخزينها الخاص، فلا تُكرَّر هنا */
+  const ru=new URL(req.url);
+  if(/\.(opus|mp3)$/i.test(ru.pathname)||ru.hostname==='raw.githubusercontent.com')return;
   e.respondWith((async()=>{
     const c=await caches.open(C);
     const home=self.registration.scope+'index.html';

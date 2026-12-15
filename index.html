@@ -1033,19 +1033,16 @@ html.dark .azrow ~ .card .sk-cnt.done b{color:var(--c)}
 .mthf{margin:0;background:var(--card,#fff8);border-radius:16px;padding:8px;border:1px solid color-mix(in srgb,var(--c) 14%,transparent)}
 .mthf figcaption{font-family:Cairo,sans-serif;font-size:12px;color:var(--c);padding:2px 4px 6px}
 .mthf img{display:block;width:100%;height:auto;border-radius:10px}
-/* ---- تأثير قلب الصفحة ---- */
-#view{perspective:1400px}
-.flipOutL{animation:flOutL .26s ease-in forwards}
-.flipOutR{animation:flOutR .26s ease-in forwards}
-.flipInL{animation:flInL .34s ease-out}
-.flipInR{animation:flInR .34s ease-out}
-@keyframes flOutL{to{transform:rotateY(-75deg);opacity:0}}
-@keyframes flOutR{to{transform:rotateY(75deg);opacity:0}}
-@keyframes flInL{from{transform:rotateY(75deg);opacity:0}}
-@keyframes flInR{from{transform:rotateY(-75deg);opacity:0}}
-.flipOutL,.flipOutR,.flipInL,.flipInR{transform-origin:center left;backface-visibility:hidden}
-.flipOutR,.flipInR{transform-origin:center right}
-@media (prefers-reduced-motion:reduce){.flipOutL,.flipOutR,.flipInL,.flipInR{animation:none}}
+/* ---- انزلاق صفحات المصحف (سحب أفقي عادي) ---- */
+.slOutNext{animation:pgOutR .22s ease-in forwards}
+.slOutPrev{animation:pgOutL .22s ease-in forwards}
+.slInNext{animation:pgInL .3s ease-out}
+.slInPrev{animation:pgInR .3s ease-out}
+@keyframes pgOutR{to{transform:translateX(100%);opacity:0}}
+@keyframes pgOutL{to{transform:translateX(-100%);opacity:0}}
+@keyframes pgInL{from{transform:translateX(-100%);opacity:0}to{transform:none;opacity:1}}
+@keyframes pgInR{from{transform:translateX(100%);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.slOutNext,.slOutPrev,.slInNext,.slInPrev{animation:none}}
 /* ---- صفحة المصحف الثابتة: ثلاثة أزرار أعلى الصفحة ---- */
 .mpv{height:calc(100dvh - 212px);min-height:420px;display:flex;flex-direction:column;overflow:hidden;gap:8px}
 .mtop3{display:flex;gap:6px;align-items:stretch}
@@ -1280,8 +1277,14 @@ html.dark .hbub img{filter:drop-shadow(0 0 4px rgba(255,220,235,.35))}
 .setcard{padding:4px 6px;border-radius:22px;margin-top:0}
 .setcard .setitem{border-bottom:1px solid color-mix(in srgb,var(--c) 12%,transparent)}
 .setcard .setitem:last-child{border-bottom:0}
-/* خيار الخلفية البيضاء في الوضع النهاري: يتجاوز صورة الخلفية الوردية */
-html.plainbg:not(.dark) body{background:#ffffff!important}
+/* خلفية الوضع النهاري: الأبيض هو الافتراضي، والوردية تبقى صورة img-bg.js، والتدرّج يأخذ لون الثيم */
+/* أعلى تخصيصاً من صورة img-bg.js القديمة، فتغلبها دائماً */
+html:not(.dark):not([data-bg="pink"]) body{background:#ffffff!important}
+html[data-bg="tint"]:not(.dark) body{background:linear-gradient(180deg,color-mix(in srgb,var(--c) 22%,#fff),#fff)!important}
+html[data-bg="petal"]:not(.dark) body{background:radial-gradient(circle at 20% 10%,#fde2ea 0%,transparent 55%),radial-gradient(circle at 85% 90%,#f9d3e0 0%,transparent 50%),#fff7fa!important}
+html[data-bg="lavender"]:not(.dark) body{background:linear-gradient(180deg,#f3eefb,#fbf8ff)!important}
+html[data-bg="mint"]:not(.dark) body{background:linear-gradient(180deg,#e7f6ef,#fbfffd)!important}
+html[data-bg="peach"]:not(.dark) body{background:linear-gradient(180deg,#fdeee4,#fffaf6)!important}
 .setcard .setrow{border:0!important;background:none!important;border-radius:14px;min-height:60px;padding:10px 12px;box-shadow:none;gap:12px}
 .setcard .setrow.open{background:color-mix(in srgb,var(--c) 8%,transparent)!important}
 .setcard .setrow .sname{text-align:start;font-weight:700;font-size:16px}
@@ -1357,7 +1360,7 @@ html.dark .rtext{color:#3a1a28}
 #view .zgrid .zbtn{min-height:0!important;height:auto!important;padding:9px 10px!important;gap:4px!important}
 #view .zgrid .zbtn svg{width:20px!important;height:20px!important}
 #view .zgrid .zbtn span{font-size:15px!important;line-height:1.3}
-.zadfig{width:min(40%,160px)!important;margin:4px auto 0!important}
+.zadfig{width:min(62%,250px)!important;margin:4px auto 0!important;translate:-16px 0}
 a.tgl{display:flex;align-items:center;gap:12px;padding:12px 14px;margin-top:6px;text-decoration:none;color:inherit;border-radius:20px}
 a.tgl .sic{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--c) 12%,transparent);color:var(--c)}
 a.tgl .sname{flex:1;font-weight:700;font-size:16px;text-align:start}
@@ -1371,7 +1374,7 @@ html.dark .hli-c{background:rgba(40,30,40,.85)}
 .hli b{font-size:14px;font-weight:700;color:var(--c)}
 .hli:focus-visible .hli-c{outline:2px solid var(--c);outline-offset:3px}
 .hland-fig{display:flex;justify-content:center;margin-top:10px}
-.hland-fig img{display:block;width:min(64%,250px);height:auto;pointer-events:none}
+.hland-fig img{display:block;width:min(82%,330px);height:auto;pointer-events:none}
 .hland-fig{flex:1 1 auto;align-items:center;margin-top:0;padding-bottom:24px}
 
 /* ===== الأزرار الرجوع: زر دائري بسهم، واسم الصفحة بجانبه بخط عريض ===== */
@@ -1655,6 +1658,112 @@ MIT License, Copyright (c) https://youtu.be/S6T6hrc8cQo, Galahhad (Galahad) */
   transform: translateY(-50%);
 }
 
+
+/* ===== فائدة اليوم بعرض الشاشة، وآية اليوم في أسفلها ===== */
+#view.home .fxrow{display:flex!important;flex-direction:column;gap:0}
+#view.home .fxwide{width:100%!important;max-width:none;flex:0 0 auto;align-items:stretch!important;text-align:start;padding:14px 16px 12px;box-sizing:border-box}
+#view.home .fxwide .cat,#view.home .fxwide p,#view.home .fxwide .fxfoot{text-align:start}
+#view.home .fxwide .fxaya{margin-top:10px;padding-top:10px;border-top:1px dashed color-mix(in srgb,var(--c) 30%,transparent);cursor:pointer;display:flex;flex-direction:column;gap:4px;text-align:start}
+#view.home .fxwide .fxayah{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--c)}
+#view.home .fxwide .fxayah svg{width:14px;height:14px}
+#view.home .fxwide .fxaya .ayaq{margin:0;font-size:clamp(18px,5vw,22px);line-height:1.9;text-align:start}
+#view.home .fxwide .fxaya .who{margin:0}
+
+/* ===== تحميل التلاوة والتفسير دون إنترنت ===== */
+.qdl{width:36px;height:36px;border-radius:50%;border:1px solid color-mix(in srgb,var(--c) 20%,transparent);background:#fff;color:var(--c);display:grid;place-items:center;flex:none;cursor:pointer;padding:0;font-size:11px;font-weight:700;font-family:inherit}
+.qdl.done{background:var(--c);color:#fff;border-color:var(--c)}
+html.dark .qdl{background:#2b2029}
+.dlrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+.dlrow span{font-size:14px;min-width:0}
+
+/* ===== المظهر والتيليجرام والكناشة في الإعدادات ===== */
+.lookh{font-size:14px;margin:12px 0 6px;color:var(--c)}
+.setnote summary{cursor:pointer;font-size:12px;color:var(--c);padding:4px 16px 6px;list-style:none}
+.setnote summary::-webkit-details-marker{display:none}
+.setnote p{font-size:12px;line-height:1.7;margin:0;padding:0 16px 8px}
+.tgl-ic{display:flex;width:56px;height:56px;margin:6px auto 12px;border-radius:50%;align-items:center;justify-content:center;background:var(--c);color:#fff;box-shadow:0 6px 16px -6px color-mix(in srgb,var(--c) 60%,transparent);text-decoration:none}
+.tgl-ic svg{width:26px;height:26px;fill:currentColor}
+.tgl-ic:active{box-shadow:0 0 16px 3px color-mix(in srgb,var(--c) 40%,transparent)}
+
+/* ===== القائمة الجانبية للإعدادات ===== */
+.dbd{position:fixed;inset:0;background:rgba(30,12,22,.35);opacity:0;transition:opacity .25s ease;z-index:60;pointer-events:none}
+.dbd.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;bottom:0;right:0;width:min(88vw,360px);z-index:61;transform:translateX(100%);transition:transform .28s ease;overflow-y:auto;overscroll-behavior:contain;border-radius:26px 0 0 26px;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box}
+.drawer.open{transform:none}
+.dhd{display:flex;align-items:center;justify-content:space-between;padding:16px 16px 6px;font-weight:700;font-size:18px;color:var(--c)}
+.dhd .x{width:36px;height:36px;border-radius:50%;border:0;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c);font-size:22px;line-height:1;cursor:pointer}
+.dbody{padding:4px 12px 28px;min-width:0}
+.drawer .setcard{margin-top:10px}
+.drawer .setgrp{margin-top:16px}
+.dshare{width:100%;border:0;background:transparent;font:inherit;color:inherit;text-align:start;cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px 14px}
+.dshare .sname{flex:1}
+@media (prefers-reduced-motion:reduce){.drawer,.dbd{transition:none}}
+.drawer .dbody > .setgrp:first-of-type{display:none}
+
+/* ===== ورقة تفسير الآية عند الضغط المستمر ===== */
+.ay{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.tsh-bd{position:fixed;inset:0;background:rgba(30,12,22,.35);opacity:0;transition:opacity .25s;z-index:74}
+.tsh-bd.open{opacity:1}
+.tsh{position:fixed;left:0;right:0;bottom:0;z-index:75;max-height:84vh;overflow-y:auto;background:#fffdf8;color:#2a1d24;border-radius:26px 26px 0 0;padding:8px 16px calc(20px + env(safe-area-inset-bottom,0px));transform:translateY(100%);transition:transform .28s ease;box-shadow:0 -10px 30px rgba(0,0,0,.18)}
+.tsh.open{transform:none}
+.tsh-grip{width:44px;height:5px;border-radius:4px;background:#d6cdd2;margin:4px auto 10px}
+.tsh-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.tsh-hd b{font-size:20px;color:#8a2c58;font-family:Cairo,sans-serif}
+.tsh-hd .x{width:38px;height:38px;border-radius:50%;border:0;background:#f3ecef;color:#5a3f4c;font-size:22px;cursor:pointer}
+.tsh-fr{border:1.5px double #c9a24a;border-radius:10px;background:#fbf5e6;padding:6px 8px 5px;text-align:center;box-shadow:inset 0 0 0 4px #fbf5e6,inset 0 0 0 5px rgba(201,162,74,.5)}
+.tsh-q{margin:0;font-family:AmiriQ,Amiri,serif;font-size:clamp(17px,5vw,21px);line-height:1.9;color:#2a1d24}
+.tsh-n{display:block;margin-top:2px;font-size:12px;color:#8a6b2e;font-family:Cairo,sans-serif}
+.tsh-ch{display:flex;gap:8px;justify-content:center;margin:14px 0 10px}
+.tsh-ch button{flex:1;max-width:170px;padding:9px 10px;border-radius:999px;border:1px solid #d9c9d1;background:#fff;color:#5a3f4c;font-family:Cairo,sans-serif;font-size:14px;cursor:pointer}
+.tsh-ch button.on{background:linear-gradient(135deg,#8a2c58,#b5487a);color:#fff;border-color:transparent}
+.tsh-tx{font-size:17px;line-height:2;text-align:justify;min-height:60px;color:#2a1d24;font-family:"Amiri","Noto Naskh Arabic",serif;white-space:pre-line}
+@media (prefers-reduced-motion:reduce){.tsh,.tsh-bd{transition:none}}
+
+/* شريط الاستماع يأخذ لون الثيم */
+.maybar{background:color-mix(in srgb,var(--c) 9%,#fff)!important}
+html.dark .maybar{background:color-mix(in srgb,var(--c) 22%,#241d27)!important}
+/* الخلفيات في الوضع الليلي، مبنية على لون الثيم */
+html.dark[data-bg="petal"] body{background:radial-gradient(circle at 20% 10%,color-mix(in srgb,var(--c) 28%,transparent) 0%,transparent 55%),radial-gradient(circle at 85% 90%,color-mix(in srgb,var(--c) 18%,transparent) 0%,transparent 50%),#1b151d!important}
+html.dark[data-bg="lavender"] body{background:linear-gradient(180deg,color-mix(in srgb,var(--c) 26%,#1b151d),#17131a)!important}
+html.dark[data-bg="mint"] body{background:linear-gradient(180deg,color-mix(in srgb,var(--c) 24%,#15191a),#131617)!important}
+html.dark[data-bg="peach"] body{background:linear-gradient(180deg,color-mix(in srgb,var(--c) 26%,#1d1714),#171311)!important}
+html.dark[data-bg="tint"] body{background:linear-gradient(180deg,color-mix(in srgb,var(--c) 30%,#141014),#141014)!important}
+html.dark:not([data-bg]) body,html.dark[data-bg="white"] body{background:#141014!important}
+
+/* وضع تعديل المواقع */
+.lk-edit{outline:1px dashed color-mix(in srgb,var(--c) 55%,transparent);outline-offset:4px;border-radius:14px;cursor:move;touch-action:none;user-select:none;-webkit-user-select:none}
+.lk-edit.lk-sel{outline:2px solid var(--c);outline-offset:6px}
+.lk-edit *{pointer-events:auto}
+.layBar{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);z-index:60;padding:6px max(10px,env(safe-area-inset-left,0px)) 6px max(10px,env(safe-area-inset-right,0px));background:var(--card,#fff);box-shadow:0 8px 20px -12px rgba(0,0,0,.35);display:flex;flex-direction:row;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:space-between}
+body.lay-on #view{padding-top:64px}
+.layBar .lb-t{font-size:12px;color:var(--c);font-weight:700;flex:1 1 100%;text-align:center}
+.layBar .lb-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.layBar .lb-b{min-width:40px;height:34px;padding:0 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--c) 30%,transparent);background:transparent;color:inherit;font:inherit;font-size:14px;cursor:pointer}
+.layBar .lb-b.on{background:var(--c);color:#fff;border-color:var(--c)}
+.layBar .lb-b:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+
+.lk-edit.lk-sel{position:relative}
+.lk-h{position:absolute;right:-12px;bottom:-12px;width:30px;height:30px;border-radius:50%;background:var(--c);border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.3);cursor:nwse-resize;touch-action:none;z-index:3}
+
+/* تصغير طفيف لبطاقتي فائدة اليوم ومهمة اليوم حتى لا يخرج النص من الإطار */
+#view.home .fxwide{padding:10px 12px 9px}
+#view.home .fxwide p{font-size:clamp(14px,4vw,17px);line-height:1.7}
+#view.home .fxwide .fxayah{font-size:12px}
+#view.home .fxwide .fxaya .ayaq{font-size:clamp(16px,4.4vw,19px);line-height:1.8}
+#view.home .hcard{padding:8px 10px;gap:4px}
+#view.home .hcard .hfl svg{width:15px;height:15px}
+#view.home .hcard .htitle{font-size:13px}
+#view.home .hcard .hsur{font-size:11.5px}
+#view.home .hcard .hdn{font-size:10.5px}
+
+/* شريط الاستماع المصغّر: زر التشغيل في المنتصف وإشارتا التبديل على الجانبين */
+.maybar{flex-direction:row!important;flex-wrap:nowrap!important;justify-content:center!important;gap:14px!important;padding:6px 14px!important;border-radius:999px!important;max-width:100%}
+.maybar .mwave{display:none!important}
+.maybar .mab{width:40px!important;height:40px!important;border:0!important;background:color-mix(in srgb,var(--c) 14%,#fff)!important;color:var(--c)!important}
+.maybar #mAyPlay{width:52px!important;height:52px!important;background:var(--c)!important;color:#fff!important}
+html.dark .maybar .mab{background:color-mix(in srgb,var(--c) 26%,#2a2230)!important;color:#fff!important}
+html.dark .maybar #mAyPlay{background:var(--c)!important}
+.maybar .mab svg{width:18px!important;height:18px!important}
 </style></head><body>
 <div id="app"><div class="top"><button id="pen" class="glass" aria-label="الكناشة"></button></div><main id="view"></main><nav id="nav" class="glass"></nav></div>
 <script>const WF=[
@@ -14136,7 +14245,7 @@ let MU={s:1,i:-1,auto:true},MA=null,MQ=[],MQi=0;
 function mAudio(){if(!MA){MA=new Audio();MA.preload='none';MA.addEventListener('play',mSync);MA.addEventListener('pause',mSync);MA.addEventListener('ended',mNextFile);MA.addEventListener('error',()=>{const l=document.getElementById('mLbl');if(l)l.textContent='تعذّر تحميل التلاوة، تحققي من الاتصال'})}return MA}
 function mSync(){const b=document.getElementById('mPlay');if(b)b.textContent=(MA&&!MA.paused&&!MA.ended)?'إيقاف':'تشغيل';mLbl();mUpdPlay();mHL()}
 function mLbl(){const l=document.getElementById('mLbl');if(!l)return;const x=MUSH_DATA[MU.s-1];l.textContent=MU.i>=0?`${x[1]} · الآية ${arNum(x[2][MU.i][0])}`:`${x[1]} · اضغطي على أي آية لتشغيلها`}
-function mNextFile(){if(!MQ)return mLbl();if(MQi<MQ.length){mAudio().src=MQ[MQi++];MA.play().catch(()=>{})}else{if(MU.auto&&MU.i<MUSH_DATA[MU.s-1][2].length-1)mPlayAyah(MU.i+1);else{mLbl();mMark()}}}
+function mNextFile(){if(!MQ)return mLbl();if(MQi<MQ.length){const u=MQ[MQi++];audioSrc(u).then(src=>{mAudio().src=src;MA.play().catch(()=>{})})}else{if(MU.auto&&MU.i<MUSH_DATA[MU.s-1][2].length-1)mPlayAyah(MU.i+1);else{mLbl();mMark()}}}
 // تجريبي: تشغيل آية من ملف السورة الكامل بالتوقيت. مغلق حتى يتم التحقق من الرابط والصوت.
 const WT_ON=false;
 const WT_URL=s=>`https://server13.mp3quran.net/husr/warsh/${String(s).padStart(3,'0')}.mp3`; // غير متحقق منه بعد
@@ -14145,7 +14254,33 @@ function mPlayTimed(i){const r=WT[MU.s]&&WT[MU.s][i];if(!r)return false;MU.i=i;M
  A.ontimeupdate=()=>{if(A.currentTime*1000>=r[1]){A.pause();A.ontimeupdate=null;if(MU.auto&&MU.i<MUSH_DATA[MU.s-1][2].length-1)mPlayAyah(MU.i+1)}};
  if(A.src!==u){A.src=u;A.addEventListener('loadedmetadata',go,{once:true})}else go();return true}
 // التفسير: ملفات منفصلة تُحمَّل عند الطلب. الآيات في التفسير مرقمة بعدّ حفص.
-function tafLoad(k){return new Promise((res,rej)=>{if(window.QURAN_TAFSIRS&&window.QURAN_TAFSIRS[k])return res();const sc=document.createElement('script');sc.src='tafsir/'+k+'.js';sc.onload=()=>res();sc.onerror=()=>rej();document.head.appendChild(sc)})}
+function tafLoad(k){return new Promise((res,rej)=>{if(window.QURAN_TAFSIRS&&window.QURAN_TAFSIRS[k])return res();
+ const sc=document.createElement('script');sc.src='tafsir/'+k+'.js';sc.onload=()=>res();
+ /* دون نت: نقرأ النسخة المحمّلة من التخزين ونشغّلها مباشرة */
+ sc.onerror=()=>{if(typeof caches==='undefined')return rej();caches.match(new URL('tafsir/'+k+'.js',document.baseURI).href).then(r=>r?r.text().then(t=>{const s2=document.createElement('script');s2.textContent=t;document.head.appendChild(s2);res()}):rej()).catch(()=>rej())};
+ document.head.appendChild(sc)})}
+/* تحميل التفسير للاستعمال دون نت: يُقرأ الملف كاملاً فيُخزَّن تلقائياً عبر الـ Service Worker */
+async function dlTafsir(k){const r=await fetch('tafsir/'+k+'.js');if(!r.ok)throw new Error('http '+r.status);await r.text();if(!S.dlT)S.dlT={};S.dlT[k]=true;save()}
+/* تحميل التلاوة للاستعمال دون نت: ملف لكل آية، يُخزَّن في تخزين مستقل باسم talib-audio-v1 */
+const AUD_C='talib-audio-v1';
+const DLI='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
+const DONEI='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+let MBLOB=null;
+function surahAudioUrls(s){const set=new Set();MUSH_DATA[s-1][2].forEach(a=>a[2].forEach(h=>set.add(mFile(s,h))));return [...set]}
+async function dlSurah(s,onP){
+ if(typeof caches==='undefined')throw new Error('no cache');
+ const urls=surahAudioUrls(s),c=await caches.open(AUD_C);let done=0,i=0;
+ const worker=async()=>{while(i<urls.length){const u=urls[i++];if(!(await c.match(u))){const r=await fetch(u,{mode:'cors'});if(!r.ok)throw new Error('http '+r.status);await c.put(u,r.clone())}done++;if(onP)onP(done,urls.length)}};
+ await Promise.all([worker(),worker(),worker(),worker()]);
+ if(!S.dlS)S.dlS=[];if(!S.dlS.includes(s))S.dlS.push(s);save();
+}
+/* الملف المحمّل يُشغَّل من الذاكرة، وإلا يُطلب من الشبكة كالمعتاد */
+async function audioSrc(u){try{if(typeof caches==='undefined')return u;const c=await caches.open(AUD_C);const r=await c.match(u);if(r){const b=await r.blob();if(MBLOB)URL.revokeObjectURL(MBLOB);MBLOB=URL.createObjectURL(b);return MBLOB}}catch(e){}return u}
+function surahDlBtn(s,btn,name){if(btn.dataset.busy)return;btn.dataset.busy='1';btn.textContent='0%';
+ dlSurah(s,(d,t)=>{btn.textContent=Math.round(d/t*100)+'%'})
+  .then(()=>{btn.innerHTML=DONEI;btn.classList.add('done');btn.setAttribute('aria-label','محمّلة دون إنترنت')})
+  .catch(()=>{btn.innerHTML=DLI;modal('تعذّر التحميل',(b,close)=>{b.innerHTML=`<p class="muted">لم تكتمل تلاوة ${name}. تحققي من الاتصال بالإنترنت ثم أعيدي المحاولة.</p>`})})
+  .finally(()=>{delete btn.dataset.busy})}
 function tafShow(){const box=document.getElementById('mTaf');if(!box)return;const k=MU.tf;if(!k||MU.i<0){box.hidden=true;return}
  const a=MUSH_DATA[MU.s-1][2][MU.i];box.hidden=false;box.textContent='جارٍ تحميل التفسير…';
  tafLoad(k).then(()=>{const T=window.QURAN_TAFSIRS[k]&&window.QURAN_TAFSIRS[k][MU.s];const t=a[2].map(h=>T&&T[h]).filter(Boolean).join(' ');box.textContent=t||'لا يوجد تفسير لهذه الآية'}).catch(()=>{box.textContent='تعذّر تحميل التفسير'})}
@@ -14153,31 +14288,29 @@ function mPlayAyah(i){if(WT_ON&&mPlayTimed(i))return;MU.i=i;const x=MUSH_DATA[MU
 function mMark(){document.querySelectorAll('.mayah').forEach(e=>e.classList.toggle('cur',+e.dataset.i===MU.i))}
 function mStop(){if(MA){MA.pause()}MQ=[];MQi=0}
 
-/* تأثير قلب الصفحة: dir=1 للتالية، dir=-1 للسابقة */
-/* السحب الأفقي لتقليب الصفحة: يضغط على زر الصفحة أو الثمن المناسب فيظهر تأثير القلب */
-/* السحب: الصفحة تتبع الإصبع، وعند الإفلات تُقلب إن تجاوز السحب ربع الشاشة وإلا تعود.
-   سحب من اليسار إلى اليمين: الصفحة التالية. سحب من اليمين إلى اليسار: السابقة. */
+/* التنقل بين صفحات المصحف: سحب أفقي عادي. الصفحة تتبع الإصبع، وعند الإفلات تنزلق للصفحة التالية
+   إن تجاوز السحب ربع الشاشة، وإلا تعود. سحب من اليسار إلى اليمين: الصفحة التالية. من اليمين إلى اليسار: السابقة. */
 function mSwipe(){const v=document.getElementById('view');if(!v||v._sw)return;v._sw=1;
  let x0=null,y0=null,node=null,W=360,drag=false,busy=false;
  v.addEventListener('touchstart',e=>{if(busy)return;x0=e.touches[0].clientX;y0=e.touches[0].clientY;node=document.getElementById('mushPg');W=v.clientWidth||360;drag=false},{passive:true});
  v.addEventListener('touchmove',e=>{if(x0==null||!node||busy)return;const dx=e.touches[0].clientX-x0,dy=e.touches[0].clientY-y0;
   if(!drag&&Math.abs(dx)<Math.abs(dy)*1.2)return;drag=true;
-  const a=Math.max(-70,Math.min(70,dx/W*90));
-  node.style.transition='none';node.style.transformOrigin=dx>0?'left center':'right center';
-  node.style.transform=`perspective(1200px) rotateY(${-a}deg)`;node.style.opacity=String(1-Math.min(.4,Math.abs(a)/150))},{passive:true});
+  const a=Math.max(-W*0.6,Math.min(W*0.6,dx));
+  node.style.transition='none';node.style.transform=`translateX(${a}px)`;node.style.opacity=String(1-Math.min(.35,Math.abs(a)/W*.5))},{passive:true});
  v.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;const wasDrag=drag;x0=null;drag=false;
   if(!node||!wasDrag)return;
   const isM=MU.mode==='mth';const key=isM?'mthP':'pg';const max=isM?485:604;const cur=MU[key]||1;
   const d=dx>0?1:-1;const next=cur+d;const ok=Math.abs(dx)>W*0.25&&next>=1&&next<=max;
   node.style.transition='transform .2s ease, opacity .2s ease';
-  if(ok){busy=true;node.style.transform=`perspective(1200px) rotateY(${-d*75}deg)`;node.style.opacity='0';
+  if(ok){busy=true;node.style.transform=`translateX(${d*W}px)`;node.style.opacity='0';
    setTimeout(()=>{busy=false;flipDir=d;MU[key]=next;render()},200)}
   else{node.style.transform='none';node.style.opacity='1'}
  },{passive:true})}
 let flipDir=0;
+/* أزرار الصفحة السابقة والتالية تستعمل الانزلاق نفسه */
 function flipTo(dir,fn){const v=document.getElementById('view');const t=v&&v.firstElementChild;if(!t||matchMedia('(prefers-reduced-motion: reduce)').matches){fn();return}
- t.classList.add(dir>0?'flipOutL':'flipOutR');flipDir=dir;setTimeout(fn,260)}
-function flipIn(node){if(!flipDir||!node)return;node.classList.add(flipDir>0?'flipInL':'flipInR');flipDir=0}
+ t.classList.add(dir>0?'slOutNext':'slOutPrev');flipDir=dir;setTimeout(fn,220)}
+function flipIn(node){if(!flipDir||!node)return;node.classList.add(flipDir>0?'slInNext':'slInPrev');flipDir=0}
 let mPgIdx=null;
 function mPageOf(s,a){if(!mPgIdx){mPgIdx={};for(const p in WPG)for(const [ss,aa] of WPG[p])mPgIdx[ss+':'+aa]=+p}return mPgIdx[s+':'+a]}
 /* قائمة السور: تفتح المصحف مباشرة على أول صفحة في السورة */
@@ -14186,10 +14319,11 @@ const QHP='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="c
 const QSTAR=(n)=>`<span class="qno"><svg viewBox="0 0 48 48" aria-hidden="true"><polygon points="${Array.from({length:16},(_,k)=>{const r=k%2?18:23,t=Math.PI*k/8-Math.PI/2;return (24+r*Math.cos(t)).toFixed(1)+','+(24+r*Math.sin(t)).toFixed(1)}).join(' ')}"/></svg><i>${arNum(n)}</i></span>`;
 function mSurahList(v){
  const list=el('<div class="slist qlist"></div>');
- MUSH_DATA.forEach(y=>{const row=el(`<div class="qrow" role="button" tabindex="0">${QSTAR(y[0])}<span class="qtx"><b>${y[1]}</b><small>${arNum(y[2].length)} آية</small></span><button class="qhp" type="button" aria-label="استماع إلى ${y[1]}">${QHP}</button><span class="qchev" aria-hidden="true">‹</span></div>`);
+ MUSH_DATA.forEach(y=>{const row=el(`<div class="qrow" role="button" tabindex="0">${QSTAR(y[0])}<span class="qtx"><b>${y[1]}</b><small>${arNum(y[2].length)} آية</small></span><button class="qhp" type="button" aria-label="استماع إلى ${y[1]}">${QHP}</button><button class="qdl${(S.dlS||[]).includes(y[0])?' done':''}" type="button" aria-label="${(S.dlS||[]).includes(y[0])?'محمّلة دون إنترنت':'تحميل تلاوة '+y[1]+' دون إنترنت'}">${(S.dlS||[]).includes(y[0])?DONEI:DLI}</button><span class="qchev" aria-hidden="true">‹</span></div>`);
   const open=(listen)=>{mStop();MU.s=y[0];MU.i=-1;MU.bar=false;MU.listen=!!listen;MQ=null;MU.pg=mPageOf(y[0],1)||1;MU.view='page';render();$('#view').scrollTop=0};
   row.onclick=e=>{if(e.target.closest('.qhp'))return;open(false)};
   row.querySelector('.qhp').onclick=e=>{e.stopPropagation();open(true)};
+  row.querySelector('.qdl').onclick=e=>{e.stopPropagation();if(!row.querySelector('.qdl').classList.contains('done'))surahDlBtn(y[0],row.querySelector('.qdl'),y[1])};
   list.appendChild(row)});
  v.appendChild(list);
 }
@@ -14245,15 +14379,25 @@ function mushafFixed(v,mode){
    <button class="mab" id="mAyPrev" type="button" aria-label="الآية السابقة">${ic('prev',22)}</button>
    <button class="mab" id="mAyPlay" type="button" aria-label="تشغيل"></button>
    <button class="mab" id="mAyNext" type="button" aria-label="الآية التالية">${ic('next',22)}</button>
-   <button class="mab mauto${MU.auto?' on':''}" id="mAyAuto" type="button" aria-label="تلقائي">تلقائي</button>
   </div>
  </div>`);
  v.appendChild(wrap);flipIn(wrap);mSwipe();mFitH();
+ {const im=document.getElementById('mImg');if(im)pageSrc(src).then(s2=>{if(s2!==src&&document.getElementById('mImg')===im)im.src=s2})}
  const st=wrap.querySelector('.mstage'),tx=wrap.querySelector('#mTxt');
  if(MU.listen){
   st.hidden=true;tx.hidden=false;
   tx.innerHTML=mViewList().map(x=>`<span class="ay" data-s="${x.s}" data-i="${x.i}">${x.t} <i class="ayn">﴿${arNum(x.an)}﴾</i></span>`).join(' ');
-  tx.querySelectorAll('.ay').forEach(e=>e.onclick=()=>{MU.s=+e.dataset.s;MU.bar=true;mPlayAyah(+e.dataset.i);mHL();mShowBar()});
+  tx.querySelectorAll('.ay').forEach(e=>{
+   let timer=null,fired=false,sx=0,sy=0;
+   e.oncontextmenu=ev=>ev.preventDefault();
+   /* الضغط المستمر على الآية يفتح تفسيرها، والنقرة العادية تشغّلها */
+   e.onpointerdown=ev=>{fired=false;sx=ev.clientX;sy=ev.clientY;clearTimeout(timer);timer=setTimeout(()=>{fired=true;ayahSheet(+e.dataset.s,+e.dataset.i,e.firstChild.textContent.trim())},450)};
+   e.onpointermove=ev=>{if(Math.abs(ev.clientX-sx)>10||Math.abs(ev.clientY-sy)>10)clearTimeout(timer)};
+   e.onpointerup=()=>clearTimeout(timer);
+   e.onpointercancel=()=>clearTimeout(timer);
+   e.onpointerleave=()=>clearTimeout(timer);
+   e.onclick=()=>{if(fired){fired=false;return}MU.s=+e.dataset.s;MU.bar=true;mPlayAyah(+e.dataset.i);mHL();mShowBar()};
+  });
   mFit(tx);
  }
  mShowBar();mHL();mUpdPlay();
@@ -14264,7 +14408,6 @@ function mushafFixed(v,mode){
  document.getElementById('mAyPlay').onclick=()=>{if(MA&&!MA.paused&&!MA.ended){MA.pause()}else if(MA&&MA.src&&MQ&&MQ.length){MA.play().catch(()=>{})}else if(MU.i>=0){mPlayAyah(MU.i)}};
  document.getElementById('mAyPrev').onclick=()=>mAyStep(-1);
  document.getElementById('mAyNext').onclick=()=>mAyStep(1);
- document.getElementById('mAyAuto').onclick=e=>{MU.auto=!MU.auto;e.currentTarget.classList.toggle('on',MU.auto)};
 }
 function mushafPage(v){mushafFixed(v,'page')}
 /* اختيار التفسير ثم الانتقال مباشرة لصفحته */
@@ -14310,6 +14453,64 @@ function mthAyahs(n){const t=TH_ORIG[n-1];const [s1,a1,s2,a2]=t;const out=[];
 const MTH_PAGES=[[1,3],[4,4],[5,5],[6,6],[7,7],[8,8],[9,9],[10,10],[11,11],[12,12],[13,13],[14,14],[15,15],[16,16],[17,17],[18,18],[19,19],[20,20],[21,21],[22,22],[23,23],[24,24],[25,25],[26,26],[27,27],[28,28],[29,29],[30,30],[31,31],[32,32],[33,33],[34,34],[35,35],[36,36],[37,37],[38,38],[39,39],[40,40],[41,41],[42,42],[43,43],[44,44],[45,45],[46,46],[47,47],[48,48],[49,49],[50,50],[51,51],[52,52],[53,53],[54,54],[55,55],[56,56],[57,57],[58,58],[59,59],[60,60],[61,61],[62,62],[63,63],[64,64],[65,65],[66,66],[67,67],[68,68],[69,69],[70,70],[71,71],[72,72],[73,73],[74,74],[75,75],[76,76],[77,77],[78,78],[79,79],[80,80],[81,81],[82,82],[83,83],[84,84],[85,85],[86,86],[87,87],[88,88],[89,89],[90,90],[91,91],[92,92],[93,93],[94,94],[95,95],[96,96],[97,97],[98,98],[99,99],[100,100],[101,101],[102,102],[103,103],[104,104],[105,105],[106,106],[107,107],[108,108],[109,109],[110,110],[111,111],[112,112],[113,113],[114,114],[115,115],[116,116],[117,117],[118,118],[119,119],[120,120],[121,121],[122,122],[123,123],[124,124],[125,125],[126,126],[127,127],[128,128],[129,129],[130,130],[131,131],[132,132],[133,133],[134,134],[135,135],[136,136],[137,137],[138,138],[139,139],[140,140],[141,141],[142,142],[143,143],[144,144],[145,145],[146,146],[147,147],[148,148],[149,149],[150,150],[151,151],[152,152],[153,153],[154,154],[155,155],[156,156],[157,157],[158,158],[159,159],[160,160],[161,161],[162,162],[163,163],[164,164],[165,165],[166,166],[167,167],[168,168],[169,169],[170,170],[171,171],[172,172],[173,173],[174,174],[175,175],[176,176],[177,177],[178,178],[179,179],[180,180],[181,181],[182,182],[183,183],[184,184],[185,185],[186,186],[187,187],[188,188],[189,189],[190,190],[191,191],[192,192],[193,193],[194,194],[195,195],[196,196],[197,197],[198,198],[199,199],[200,200],[201,201],[202,202],[203,203],[204,204],[205,205],[206,206],[207,207],[208,208],[209,209],[210,210],[211,211],[212,212],[213,213],[214,214],[215,215],[216,216],[217,217],[218,218],[219,219],[220,220],[221,221],[222,222],[223,223],[224,224],[225,225],[226,226],[227,227],[228,228],[229,229],[230,230],[231,231],[232,232],[233,233],[234,234],[235,235],[236,236],[237,237],[238,238],[239,239],[240,240],[241,241],[242,242],[243,243],[244,244],[245,245],[246,246],[247,247],[248,248],[249,249],[250,250],[251,251],[252,252],[253,253],[254,254],[255,255],[256,256],[257,257],[258,258],[259,259],[260,260],[261,261],[262,262],[263,263],[264,264],[265,265],[266,266],[267,267],[268,268],[269,269],[270,270],[271,271],[272,272],[273,273],[274,274],[275,275],[276,276],[277,277],[278,278],[279,279],[280,280],[281,281],[282,282],[283,283],[284,284],[285,285],[286,286],[287,287],[288,288],[289,289],[290,290],[291,291],[292,292],[293,293],[294,294],[295,295],[296,296],[297,297],[298,298],[299,299],[300,300],[301,301],[302,302],[303,303],[304,304],[305,305],[306,306],[307,307],[308,308],[309,309],[310,310],[311,311],[312,312],[313,313],[314,314],[315,315],[316,316],[317,317],[318,318],[319,319],[320,320],[321,321],[322,322],[323,323],[324,324],[325,325],[326,326],[327,327],[328,328],[329,329],[330,330],[331,331],[332,332],[333,333],[334,334],[335,335],[336,336],[337,337],[338,338],[339,339],[340,340],[341,341],[342,342],[343,343],[344,344],[345,345],[346,346],[347,347],[348,348],[349,349],[350,350],[351,351],[352,352],[353,353],[354,354],[355,355],[356,356],[357,357],[358,358],[359,359],[360,360],[361,361],[362,362],[363,363],[364,364],[365,365],[366,366],[367,367],[368,368],[369,369],[370,370],[371,371],[372,372],[373,373],[374,374],[375,375],[376,376],[377,377],[378,378],[379,379],[380,380],[381,381],[382,382],[383,383],[384,384],[385,385],[386,386],[387,387],[388,388],[389,389],[390,390],[391,391],[392,392],[393,393],[394,394],[395,395],[396,396],[397,397],[398,398],[399,399],[400,400],[401,401],[402,402],[403,403],[404,404],[405,405],[406,406],[407,407],[408,408],[409,409],[410,410],[411,411],[412,412],[413,413],[414,414],[415,415],[416,416],[417,417],[418,418],[419,419],[420,420],[421,421],[422,422],[423,423],[424,424],[425,425],[426,426],[427,427],[428,428],[429,429],[430,430],[431,431],[432,432],[433,433],[434,434],[435,435],[436,436],[437,437],[438,438],[439,439],[440,440],[441,441],[442,442],[443,443],[444,444],[445,445],[446,446],[447,447],[448,448],[449,449],[450,450],[451,451],[452,452],[453,453],[454,454],[455,455],[456,456],[457,457],[458,458],[459,459],[460,460],[461,461],[462,462],[463,463],[464,464],[465,465],[466,466],[467,467],[468,468],[469,469],[470,470],[471,471],[472,472],[473,473],[474,474],[475,475],[476,476],[477,477],[478,478],[479,480],[480,481],[481,483],[483,485]];
 const MTH_BASE="https://raw.githubusercontent.com/youssef1817/warsh-muthamman-assets/main/pages/warsh_muthamman_png/";
 const mthImg=p=>MTH_BASE+"page"+String(p).padStart(3,"0")+".png";
+
+/* صفحات المصحف: تُحمَّل كل صفحة وتُخزَّن في تخزين مستقل باسم talib-pages-v1، وتُعرض منه عند غياب النت */
+const PG_C='talib-pages-v1';
+const PG_URL=n=>'https://raw.githubusercontent.com/maknon/Quran/refs/heads/main/pages-warsh/'+n+'.png';
+const PG_OBJ={};
+async function pageSrc(u){try{if(typeof caches==='undefined')return u;if(PG_OBJ[u])return PG_OBJ[u];const c=await caches.open(PG_C);const r=await c.match(u);if(r){const b=await r.blob();PG_OBJ[u]=URL.createObjectURL(b);return PG_OBJ[u]}}catch(e){}return u}
+function mainPageUrls(){const a=[];for(let n=1;n<=604;n++)a.push(PG_URL(n));return a}
+function mthPageUrls(){const a=[];for(let n=1;n<=485;n++)a.push(mthImg(n));return a}
+async function dlPages(onP,urls){
+ if(typeof caches==='undefined')throw new Error('no cache');
+ const list=urls||mainPageUrls();
+ const c=await caches.open(PG_C);let done=0,i=0;
+ const worker=async()=>{while(i<list.length){const u=list[i++];if(!(await c.match(u))){const r=await fetch(u,{mode:'cors'});if(!r.ok)throw new Error('http '+r.status);await c.put(u,r.clone())}done++;if(onP)onP(done,list.length)}};
+ await Promise.all([worker(),worker(),worker(),worker()]);
+}
+/* قسم «التحميل دون إنترنت» في الإعدادات: التفسير، والتلاوة المحمّلة */
+function offlinePanel(p){
+ p.appendChild(el('<p class="muted">التطبيق يعمل دون إنترنت بعد أول فتح له. حمّلي التفسير والتلاوة لتستعمليهما بلا شبكة.</p>'));
+ [['muyassar','تفسير الميسر'],['saadi','تفسير السعدي']].forEach(([k,lab])=>{
+  const ok=!!(S.dlT&&S.dlT[k]);
+  const r=el(`<div class="dlrow"><span>${lab}</span><button class="chip${ok?' on':''}" type="button"${ok?' disabled':''}>${ok?'محمّل ✓':'تحميل'}</button></div>`);
+  const b=r.querySelector('button');
+  if(!ok)b.onclick=()=>{b.disabled=true;b.textContent='جارٍ التحميل…';dlTafsir(k).then(()=>render()).catch(()=>{b.disabled=false;b.textContent='تعذّر، أعيدي المحاولة'})};
+  p.appendChild(r)});
+ const pr=el(`<div class="dlrow"><span>صفحات المصحف (604 صفحة)</span><button class="chip${S.dlP?' on':''}" type="button"${S.dlP?' disabled':''}>${S.dlP?'محمّلة ✓':'تحميل'}</button></div>`);
+ const pb=pr.querySelector('button');
+ if(!S.dlP)pb.onclick=()=>{pb.disabled=true;dlPages((d,t)=>{pb.textContent=Math.round(d/t*100)+'%'}).then(()=>{S.dlP=true;save();render()}).catch(()=>{pb.disabled=false;pb.textContent='تعذّر، أعيدي المحاولة'})};
+ p.appendChild(pr);
+ p.appendChild(el('<p class="muted">صفحات المصحف كبيرة الحجم، فقد يستغرق تحميلها وقتاً. اتركي التطبيق مفتوحاً حتى يكتمل.</p>'));
+ const pm=el(`<div class="dlrow"><span>صفحات ورش المثمّن (485 صفحة)</span><button class="chip${S.dlM?' on':''}" type="button"${S.dlM?' disabled':''}>${S.dlM?'محمّلة ✓':'تحميل'}</button></div>`);
+ const pmb=pm.querySelector('button');
+ if(!S.dlM)pmb.onclick=()=>{pmb.disabled=true;dlPages((d,t)=>{pmb.textContent=Math.round(d/t*100)+'%'},mthPageUrls()).then(()=>{S.dlM=true;save();render()}).catch(()=>{pmb.disabled=false;pmb.textContent='تعذّر، أعيدي المحاولة'})};
+ p.appendChild(pm);
+ const n=(S.dlS||[]).length;
+ const r2=el(`<div class="dlrow"><span>التلاوة المحمّلة: ${arNum(n)} من ${arNum(114)} سورة</span><button class="chip" type="button" id="dlDel"${n?'':' disabled'}>حذف التلاوة</button></div>`);
+ r2.querySelector('#dlDel').onclick=async()=>{if(!confirm('حذف كل التلاوة المحمّلة من هذا الجهاز؟'))return;try{if(typeof caches!=='undefined')await caches.delete(AUD_C)}catch(e){}S.dlS=[];save();render()};
+ p.appendChild(r2);
+ p.appendChild(el('<p class="muted">حمّلي كل سورة بزر التحميل ⬇ بجانبها في قائمة السور بالمصحف.</p>'));
+}
+
+/* ورقة التفسير: الآية بإطارها، واختيار بين تفسير الميسر والسعدي */
+function ayahSheet(s,i,text){
+ if(document.getElementById('tsh'))return;
+ const a=MUSH_DATA[s-1][2][i];
+ const bd=el('<div class="tsh-bd" id="tshbd"></div>');
+ const sh=el(`<section class="tsh" id="tsh" role="dialog" aria-label="تفسير الآية"><div class="tsh-grip"></div><div class="tsh-hd"><b>التفسير</b><button class="x" type="button" aria-label="إغلاق">×</button></div><div class="tsh-fr"><p class="tsh-q">${esc(text)}</p><small class="tsh-n">﴿${arNum(a[0])}﴾ · ${esc(MUSH_DATA[s-1][1])}</small></div><div class="tsh-ch"><button type="button" data-k="muyassar">تفسير الميسر</button><button type="button" data-k="saadi">تفسير السعدي</button></div><div class="tsh-tx"></div></section>`);
+ const close=()=>{sh.classList.remove('open');bd.classList.remove('open');setTimeout(()=>{sh.remove();bd.remove()},250)};
+ bd.onclick=close; sh.querySelector('.x').onclick=close;
+ const tx=sh.querySelector('.tsh-tx');
+ const show=k=>{MU.tf=k;sh.querySelectorAll('.tsh-ch button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+  tx.textContent='جارٍ تحميل التفسير…';
+  tafLoad(k).then(()=>{const T=window.QURAN_TAFSIRS[k]&&window.QURAN_TAFSIRS[k][s];const t=a[2].map(h=>T&&T[h]).filter(Boolean).join(' ');tx.textContent=t||'لا يوجد تفسير لهذه الآية'})
+   .catch(()=>{tx.textContent='تعذّر تحميل التفسير. حمّليه من الإعدادات لتستعمليه دون نت.'})};
+ sh.querySelectorAll('.tsh-ch button').forEach(b=>b.onclick=()=>show(b.dataset.k));
+ document.body.appendChild(bd);document.body.appendChild(sh);
+ requestAnimationFrame(()=>{sh.classList.add('open');bd.classList.add('open')});
+ show(MU.tf==='saadi'?'saadi':'muyassar');
+}
 const IMG={"q": "data:image/webp;base64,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", "a": "data:image/webp;base64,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"};
 /* ===== بيانات: رسالة اليوم والمتشابهات (قبل الإقلاع) ===== */
 const RISALA=["أما زلتِ تستهينين بسماع الأغاني؟\n\nأختي، لمن تسمعين الأغاني وتستهترين بهذه المعصية، أقول لكِ: هل فكرتِ يومًا في عاقبة ما تسمعين؟ وهل أنتِ مستعدة لما ورد في الوعيد الشديد بشأن المعازف؟\n\nتخيّلي أن تذوب أذنكِ رصاصًا! أترضين أن تعرّضي نفسكِ لمثل هذا الوعيد من أجل دقائق من الطرب؟!\n\nأختي، لا تبيعي آخرتكِ بلحظات من المتعة الزائلة، ولا تجعلي الشيطان يزيّن لكِ المعصية حتى تألفيها ولا يعود قلبكِ ينكرها.\n\nالشيطان عدوّكِ، لا يريد لكِ النجاة، بل يريد أن يجرّكِ خطوة بعد خطوة بعيدًا عن طاعة الله.\n\nكم من أغنية حفظتِ كلماتها، وكم من آيات القرآن هجرتِ تكرارها؟ كم من ساعة ضاعت في سماع ما لا ينفعكِ، وكان بإمكانكِ أن تملئيها بما يرفع درجاتكِ\n\nأغلقي باب المعصية قبل أن يألفها قلبكِ، وتوبي إلى الله، واستبدلي ما لا يرضيه بما يقرّبكِ منه.\n\nتذكّري: الدنيا قصيرة، والآخرة باقية، فلا تجعلي لذّة عابرة سببًا في حسرة طويلة.\n\nاللهم طهّر أسماعنا وقلوبنا، وحبّب إلينا الإيمان والطاعة، وكرّه إلينا المعصية.", "أحيانًا تأتيك الصدمة ممن كنتِ تظنينهم شيئًا آخر؛ ممن رفعتِ سقف التوقعات فيهم، ورسمتِ لهم صورة جميلة في قلبك، فإذا بالمواقف تكشف لك وجوهًا لم تكوني تتوقعين رؤيتها، وتسقط أقنعة طالما أخفت حقيقتهم.\n\nتتألمين، لا لأنك خسرتِهم فحسب، بل لأن الصورة التي وضعتها  عنهم لم تكن حقيقية.\n\nلكن تذكّري: لا تجعلي خيبة ظنك بالناس تُفسد قلبك، ولا تسمحي لها أن تسلبك نقاءك.\n\nليس كل من خذلك يستحق حزنك، وليس كل من سقط من عينك يستحق أن تسقطي معه.\n\nارفعي سقف يقينك بالله، لا سقف توقعاتك من البشر، وأحسني الظن بالناس دون أن تُسلّمي قلوبك لهم بلا بصيرة.\n\nفبعض المواقف المؤلمة ليست نهاية الطريق، بل كشفٌ لحقيقة كان ينبغي أن تعرفيها.\n\nصباح القلوب التي تعلّمت أن تتعلّق بالله، لا بصور رسمتها للناس.", "غضُّ البصر في المواقع... كغضِّ البصر في الواقع، في الشارع تستحيي من الناس، وفي هاتفك هل تستحيي من الله؟ الشاشة ليست ستارًا، والخلوة مع الهاتف هي الخلوة الحقيقية.\nنظرة في الواقع تفتن قلبك مرة، ونظرة في المواقع تفتنك كل يوم، قال تعالى: ﴿قُل لِّلْمُؤْمِنِينَ يَغُضُّوا مِنْ أَبْصَارِهِمْ﴾ وقال: ﴿وَقُل لِّلْمُؤْمِنَاتِ يَغْضُضْنَ مِنْ أَبْصَارِهِنَّ﴾ فالأمر للرجل والمرأة معًا، لا هو حلال له حرام عليها، ولا هو حرام عليه حلال لها.\nلا تقل: مجرد مقطع، ولا تقولي: مجرد صورة، فالنظرة سهم، والسهم إذا استقر في القلب أفسده، من غض بصره في هاتفه حفظ الله قلبه في واقعه، ومن أطلق بصره في الخفاء ضاع منه نور وجهه في العلن.\nأغلق اليوم حسابًا يفتنك، يفتح الله لك بابًا من النور لا تعرف قدره.", "إيّاكِ أن تُتعبي قلبكِ بالخوف من أمرٍ لم يحدث بعد، ولا تُرهقي روحكِ بتوقّع البلاء واستباق الأحزان.\n\nما غاب عنكِ فهو في علم الله، وما أخفاه الله عنكِ فليس عليكِ أن تحملي همّه اليوم.\n\nتذكّري أن الله إذا أنزل البلاء أنزل معه اللطف، وإذا ضاقت بكِ الأسباب فربّ الأسباب لا يعجزه شيء.\n\nفلا تعيشي مصيبةً لم تقع، ولا تحزني على أمرٍ فيه الخير الكثير، بل أحسني الظن بربكِ، وتوكّلي عليه، وأقبلي على يومكِ بقلبٍ مطمئن.\n\nلعلّ ما تخشين وقوعه لن يقع، ولعلّ ما تنتظرينه من خيرٍ أقرب إليكِ مما تظنين.\n\nاطمئنّي، فربٌّك القيّوم لا تأخذه سنةٌ ولا نوم."];
@@ -14370,22 +14571,28 @@ function loadNav(){try{const n=JSON.parse(localStorage.getItem(NAVKEY)||'null');
 }catch(e){}}
 /* الضغط على أيقونة التبويب النشطة يعيدها إلى واجهتها الأولى */
 function resetTab(p){if(p==='hifz'){hLand=true;hv='memo';hp=0;ms2=0;rvOpen=false;rs=0;pick=false;hPS=false}if(p==='zad'){zt=-1;zq=''}if(p==='mushaf'){MU.view='list';MU.listen=false;MU.bar=false;mStop()}}
-function applyTheme(){document.documentElement.classList.toggle('dark',!!S.dark);document.documentElement.classList.toggle('plainbg',!!S.plainBg);document.documentElement.dataset.font=S.font||'def';const t=THEMES[S.theme],r=document.documentElement.style;r.setProperty('--c',t[0]);r.setProperty('--g1',t[1]);r.setProperty('--g2',t[2]);document.body.classList.toggle('fem',!!fem())}
+/* خلفيات الوضع النهاري: الافتراضي أبيض، ثم الصورة الوردية الأصلية، ثم تدرّج بلون الثيم */
+const BG_OPTS=[['white','أبيض','#ffffff'],['petal','بتلات','radial-gradient(circle at 20% 10%,#fde2ea 0%,transparent 55%),radial-gradient(circle at 85% 90%,#f9d3e0 0%,transparent 50%),#fff7fa'],['lavender','لافندر','linear-gradient(180deg,#f3eefb,#fbf8ff)'],['mint','نعناع','linear-gradient(180deg,#e7f6ef,#fbfffd)'],['peach','خوخي','linear-gradient(180deg,#fdeee4,#fffaf6)'],['tint','تدرّج الثيم','linear-gradient(180deg,color-mix(in srgb,var(--c) 22%,#fff),#fff)']];
+const bgKey=()=>BG_OPTS.some(o=>o[0]===S.bg)?S.bg:'white';
+/* المصحف يبقى فاتحاً دائماً، لأن الخلفية الداكنة لا تصلح خلف الكتابة المصحفية */
+function applyTheme(){document.documentElement.classList.toggle('dark',!!S.dark&&page!=='mushaf');document.documentElement.dataset.bg=bgKey();document.documentElement.dataset.font=S.font||'def';const t=THEMES[S.theme],r=document.documentElement.style;r.setProperty('--c',t[0]);r.setProperty('--g1',t[1]);r.setProperty('--g2',t[2]);document.body.classList.toggle('fem',!!fem())}
 const NAV=()=>[['mushaf','المصحف','book'],['hifz','خطة الحفظ','plan'],['home','الرئيسية','home'],['zad',zad(),'pen'],['settings','الإعدادات','gear']];
 const GATED=['zad','mushaf','hifz','quiz','azkar','harvest','settings','art'];
 const NATIVE_APP=()=>!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
 // TODO: لإعادة تفعيل بوابة تسجيل الدخول على العناصر المحمية، غيّري القيمة إلى true
 const LOGIN_GATE=false;
 function gate(fn){if(LOGIN_GATE&&!window.__syncUser&&!NATIVE_APP()){authGate(fn);return}fn()}
+/* في الرئيسية: كل عنصر يتطلب تسجيل الدخول أولاً (ما عدا النسخة داخل تطبيق الهاتف) */
+document.addEventListener('click',e=>{if(page!=='home'||LAY_EDIT||window.__syncUser||NATIVE_APP())return;if(!e.target.closest||!e.target.closest('#view'))return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();authGate(()=>{})},true);
 function authGate(fn){modal('سجّلي الدخول للمتابعة',(b,close)=>{const bx=el('<div class="gbox"></div>');b.appendChild(bx);bx.appendChild(el('<p class="muted">هذه الخدمة تحتاج إلى حساب Google لحفظ تقدمك ومزامنته بين أجهزتك. الدخول بضغطة واحدة دون كلمة سر.</p>'));
  const k=el('<button class="btn gbtn">تسجيل الدخول بحساب Google</button>');k.onclick=()=>{if(!window.__signIn){document.getElementById('gmsg').textContent='خدمة الدخول لم تُحمَّل. تحققي من الاتصال بالإنترنت وأعيدي تحميل الصفحة.';return}window.__afterAuth=()=>{close();fn()};window.__signIn()};bx.appendChild(k);bx.appendChild(el('<p class="muted" id="gmsg"></p>'));
  const c=el('<button class="chip">لاحقًا</button>');c.onclick=close;b.appendChild(c)})}
-function go(p){if(LOGIN_GATE&&GATED.includes(p)&&!window.__syncUser&&!NATIVE_APP()){authGate(()=>go(p));return}document.querySelectorAll('#note,.modal').forEach(n=>n.remove());page=p;render();$('#view').scrollTop=0}
-function render(){saveNav();applyTheme();{const pb=document.querySelector('#pen');if(pb){pb.hidden=S.kan===false||page==='home';if(page==='home'){const kn=document.querySelector('#note');kn&&kn.remove()}}}
+function go(p){if(p==='settings'){openDrawer();return}if(LOGIN_GATE&&GATED.includes(p)&&!window.__syncUser&&!NATIVE_APP()){authGate(()=>go(p));return}closeDrawer();LAY_EDIT=false;document.querySelectorAll('#note,.modal').forEach(n=>n.remove());page=p;render();$('#view').scrollTop=0}
+function render(){if(page==='settings')page='home';if(document.getElementById('drawer'))renderDrawer();saveNav();applyTheme();{const pb=document.querySelector('#pen');if(pb){pb.hidden=S.kan===false||page==='home';if(page==='home'){const kn=document.querySelector('#note');kn&&kn.remove()}}}
  $('#nav').innerHTML=NAV().map(n=>`<button class="${n[0]===page?'on':''}${n[0]==='home'?' hz':''}" data-p="${n[0]}">${ic(n[2],n[0]==='home'?26:21)}<span>${n[1]}</span></button>`).join('');
- document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{const p=b.dataset.p;if(p===page)resetTab(p);else if(p==='mushaf')resetTab(p);go(p)});
+ document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{const p=b.dataset.p;if(p==='settings'){openDrawer();return}if(p===page)resetTab(p);else if(p==='mushaf')resetTab(p);go(p)});
  const v=$('#view');v.innerHTML='';v.className=page==='home'?'home':'';
- ({home,zad:zadPage,mushaf:mushafView,hifz,quiz,settings,azkar,harvest,art:artPage}[page])(v);}
+ ({home,zad:zadPage,mushaf:mushafView,hifz,quiz,settings,azkar,harvest,art:artPage}[page])(v);layApply();if(LAY_EDIT)layWire();else layBarHide();}
 let artI=-1;
 function artPage(v){if(artI<0)artI=randArt(-1);const m=MAQALAT[artI];back(v,'الرئيسية',()=>go('home'));title(v,m[0]);const c=el('<article class="glass pad artbody"></article>');m[1].split('\n').filter(x=>x.trim()).forEach(x=>c.appendChild(el(`<p>${x}</p>`)));v.appendChild(c);const nb=el('<button class="btn">مقال آخر</button>');nb.onclick=()=>{artI=randArt(artI);render()};v.appendChild(nb)}
 function modal(title,build){const m=el(`<div class="modal"><div class="sheet glass"><header><h3>${title}</h3><button class="x" aria-label="إغلاق">×</button></header><div class="body"></div></div></div>`);
@@ -14460,7 +14667,7 @@ function home(v){if(window.__upd&&!updDismissed())v.appendChild(updCard());const
  const wrap=el('<div class="hfix"></div>');v.appendChild(wrap);
  wrap.appendChild(el(`<section class="glass head">${deco()}<div class="dates"><span>${hijri()}</span><span>${new Date().toLocaleDateString('ar-DZ',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</span></div></section>`));
  /* الصلاة القادمة: بطاقة صغيرة، وتفتح المواقيت كاملة عند الضغط */
- const pc=el('<button class="htile ptile pframe" aria-label="الصلاة القادمة"><img class="fimg" src="'+FRAME_IMG+'" alt=""><span class="pwrap"><small>الصلاة القادمة</small><b class="pn"><i class="ldr"></i>جارٍ التحميل…</b><i class="cd" dir="ltr">--:--:--</i></span></button>');
+ const pc=el('<button class="htile ptile pframe" data-lk="ptile" aria-label="الصلاة القادمة"><img class="fimg" src="'+FRAME_IMG+'" alt=""><span class="pwrap"><small>الصلاة القادمة</small><b class="pn"><i class="ldr"></i>جارٍ التحميل…</b><i class="cd" dir="ltr">--:--:--</i></span></button>');
  const t=el('<section hidden><div class="times"></div><div class="src"></div></section>');wrap.appendChild(t);
  const tb=t.querySelector('.times');
  pc.onclick=()=>modal('مواقيت الصلاة',(b)=>{const w=el('<div class="times"></div>');w.innerHTML=tb.innerHTML;b.appendChild(w);const s=el('<p class="muted"></p>');s.textContent=t.querySelector('.src').textContent;b.appendChild(s)});
@@ -14468,7 +14675,7 @@ function home(v){if(window.__upd&&!updDismissed())v.appendChild(updCard());const
  const azT=el('<button class="htile" aria-label="أذكاري"><span class="hic"></span><b>أذكاري</b></button>');
  const setAzT=t=>{azT.querySelector('.hic').innerHTML=ic(dayIc(t),30)};setAzT(null);
  azT.onclick=async()=>{const r=await times();az=azWin(r.t);go('azkar')};
- const row=el('<div class="hrow duo"></div>');const ev=el('<button class="envb" type="button" aria-label="رسالة اليوم"><img src="'+ENV_IMG+'" alt=""></button>');ev.onclick=openRisala;row.appendChild(pc);row.appendChild(ev);
+ const row=el('<div class="hrow duo"></div>');const ev=el('<button class="envb" type="button" data-lk="env" aria-label="رسالة اليوم"><img src="'+ENV_IMG+'" alt=""></button>');ev.onclick=openRisala;row.appendChild(pc);row.appendChild(ev);
  
  wrap.appendChild(row);
  times().then(r=>{if(!pc.isConnected)return;window.__pm=r.t||null;setAzT(r.t);
@@ -14492,18 +14699,14 @@ function home(v){if(window.__upd&&!updDismissed())v.appendChild(updCard());const
  const wireActs=(card,txt,k)=>{card.querySelector('[data-act=share]').onclick=async()=>{try{if(navigator.share)await navigator.share({text:txt});else await navigator.clipboard.writeText(txt)}catch(e){}};
   card.querySelector('[data-act=fav]').onclick=()=>{S.favs=S.favs||[];const i=S.favs.indexOf(k);if(i<0)S.favs.push(k);else S.favs.splice(i,1);save();render()}};
  const fxKey='f'+S.fx, fxTxt=`${f2[1]} — ${WHO[f2[2]]||f2[2]}`;
- const fxC=el(`<section class="glass fx fxc fxv"><div class="fxh"><div class="fxbadge">${ic('quill',15)}<span>فائدة اليوم</span></div>${acts(fxKey,'فائدة أخرى')}</div><div class="cat">${f2[0]}</div><p>${f2[1]}</p><div class="fxfoot"><cite class="who">${WHO[f2[2]]||f2[2]}</cite></div></section>`);
+ /* بطاقة واحدة عريضة: فائدة اليوم، وآية اليوم في أسفلها (تفتح التدبّر عند الضغط) */
+  const fxC=el(`<section class="glass fx fxc fxv fxwide" data-lk="fx"><div class="fxh"><div class="fxbadge">${ic('quill',15)}<span>فائدة اليوم</span></div>${acts(fxKey,'فائدة أخرى')}</div><div class="cat">${f2[0]}</div><p>${f2[1]}</p><div class="fxfoot"><cite class="who">${WHO[f2[2]]||f2[2]}</cite></div></section>`);
  fxC.querySelector('.refresh').onclick=()=>gate(()=>{S.fx=randFx();save();render()});
  wireActs(fxC,fxTxt,fxKey);
- const a2=ayaToday(), ayKey='a'+a2.s+':'+a2.n;
- const ayC=el(`<section class="glass fx fxc fxv"><div class="fxh"><div class="fxbadge">${ic('book',15)}<span>آية اليوم</span></div>${acts(ayKey,'آية أخرى')}</div><p class="quran ayaq" role="button" tabindex="0">﴿${a2.t}﴾</p><div class="fxfoot"><cite class="who">سورة ${a2.s} · الآية ${a2.n}</cite></div></section>`);
- ayC.querySelector('.refresh').onclick=()=>{S.ai=ayaIdx()+1;save();render()};
- ayC.querySelector('.ayaq').onclick=ayaModal;
- wireActs(ayC,`﴿${a2.t}﴾ — سورة ${a2.s} · الآية ${a2.n}`,ayKey);
- fr.appendChild(fxC);fr.appendChild(ayC);wrap.appendChild(fr); requestAnimationFrame(fitFx);
- wrap.appendChild(hifzStreakCard());
- const hfW=el('<div class="hfigw"><img class="hfig" src="'+HOME_FIG+'" alt=""><i class="pet" style="left:8%;animation-delay:0s;animation-duration:9s"></i><i class="pet" style="left:30%;animation-delay:2.5s;animation-duration:11s"></i><i class="pet" style="left:52%;animation-delay:5s;animation-duration:10s"></i><i class="pet" style="left:70%;animation-delay:1.2s;animation-duration:12s"></i><i class="pet" style="left:86%;animation-delay:6.5s;animation-duration:9.5s"></i><i class="pet" style="left:20%;animation-delay:4s;animation-duration:13s"></i><i class="pet" style="left:62%;animation-delay:8s;animation-duration:11s"></i></div>');
-const bub=(cls,src,lbl,fn)=>{const b=el('<button class="hbub '+cls+'" type="button" aria-label="'+lbl+'"><img src="'+src+'" alt=""></button>');if(fn)b.onclick=fn;else b.disabled=true;return b};
+  fr.appendChild(fxC);wrap.appendChild(fr); requestAnimationFrame(fitFx);
+ const sk=hifzStreakCard();if(sk&&sk.setAttribute)sk.setAttribute('data-lk','streak');wrap.appendChild(sk);
+ const hfW=el('<div class="hfigw"><img class="hfig" data-lk="fig" src="'+HOME_FIG+'" alt=""><i class="pet" style="left:8%;animation-delay:0s;animation-duration:9s"></i><i class="pet" style="left:30%;animation-delay:2.5s;animation-duration:11s"></i><i class="pet" style="left:52%;animation-delay:5s;animation-duration:10s"></i><i class="pet" style="left:70%;animation-delay:1.2s;animation-duration:12s"></i><i class="pet" style="left:86%;animation-delay:6.5s;animation-duration:9.5s"></i><i class="pet" style="left:20%;animation-delay:4s;animation-duration:13s"></i><i class="pet" style="left:62%;animation-delay:8s;animation-duration:11s"></i></div>');
+const bub=(cls,src,lbl,fn)=>{const b=el('<button class="hbub '+cls+'" type="button" data-lk="'+cls+'" aria-label="'+lbl+'"><img src="'+src+'" alt=""></button>');if(fn)b.onclick=fn;else b.disabled=true;return b};
 hfW.appendChild(bub('b-greet',BUBS.greet,'مرحبًا يا طالبة العلم',null));
 hfW.appendChild(bub('b-az',BUBS.az,'أذكاري',()=>azT.onclick()));
 hfW.appendChild(bub('b-quiz',BUBS.quiz,'تحدي المعرفة',()=>go('quiz')));
@@ -15138,7 +15341,7 @@ function quiz(v){title(v,'تحدي المعرفة');
 /* صورة الملف الشخصي: تُصغّر إلى 256×256 وتُحفظ داخل S.user.photo */
 function photoPicker(host){
  const has=()=>!!(S.user&&S.user.photo);
- const box=el(`<div class="photo-pick"><div class="pp-av">${has()?`<img src="${S.user.photo}" alt="صورة الملف الشخصي">`:ic('turban',30)}</div><div class="pp-btns"><button class="chip" type="button" id="ppAdd">${has()?'تغيير الصورة':'إضافة صورة'}</button>${has()?'<button class="chip" type="button" id="ppDel">حذف الصورة</button>':''}<small class="muted" id="ppMsg"></small><input type="file" accept="image/*" id="ppFile" hidden></div></div>`);
+ const box=el(`<div class="photo-pick"><div class="pp-av">${has()?`<img src="${S.user.photo}" alt="صورة الملف الشخصي">`:flower('pp-fl')}</div><div class="pp-btns"><button class="chip" type="button" id="ppAdd">${has()?'تغيير الصورة':'إضافة صورة'}</button>${has()?'<button class="chip" type="button" id="ppDel">حذف الصورة</button>':''}<small class="muted" id="ppMsg"></small><input type="file" accept="image/*" id="ppFile" hidden></div></div>`);
  const msg=box.querySelector('#ppMsg'), file=box.querySelector('#ppFile');
  box.querySelector('#ppAdd').onclick=()=>file.click();
  const del=box.querySelector('#ppDel');
@@ -15183,34 +15386,11 @@ function settingsOld(v){document.querySelectorAll('#gear .udot').forEach(d=>d.re
 
 /* ---------- الإعدادات: قائمة بنود، كل بند ينفتح عند الضغط عليه ---------- */
 let setOpen=null;
-function settings(v){document.querySelectorAll('#gear .udot').forEach(d=>d.remove());title(v,'الإعدادات');
- const items=[
-  {k:'profile',ico:'turban',label:'معلوماتي',panel:p=>{photoPicker(p);profileForm(p,()=>{go('home')},'حفظ');const g=el('<button class="chip">استعمال موقعي الحالي للمواقيت</button>');g.onclick=()=>navigator.geolocation?navigator.geolocation.getCurrentPosition(q=>{S.user.city={n:'موقعي',lat:+q.coords.latitude.toFixed(3),lng:+q.coords.longitude.toFixed(3)};save();go('home')},()=>{g.textContent='تعذر تحديد الموقع، اختر الولاية من القائمة'}):g.textContent='المتصفح لا يدعم تحديد الموقع';p.appendChild(g)}},
-  {k:'theme',ico:'sun',val:()=>THEMES[S.theme][3],label:'اللون',panel:p=>{const w=el('<div class="wrap"></div>');Object.entries(THEMES).forEach(([k,t])=>{const b=el(`<button class="sw ${S.theme===k?'on':''}" style="background:${t[4]||t[0]}" aria-label="${t[3]}" title="${t[3]}"></button>`);b.onclick=()=>{S.theme=k;save();render()};w.appendChild(b)});p.appendChild(w)}},
-  {k:'font',ico:'pen',val:()=>({def:'الافتراضي',cairo:'Cairo',amiri:'Amiri'})[S.font]||'الافتراضي',label:'الخط',panel:p=>{const w=el('<div class="row fwrap"><button class="chip fopt" data-f="def" style="font-family:inherit">الافتراضي</button><button class="chip fopt" data-f="cairo" style="font-family:Cairo">Cairo — عصري</button><button class="chip fopt" data-f="amiri" style="font-family:Amiri">Amiri — كلاسيكي</button><button class="chip fopt" data-f="naskh" style="font-family:Noto Naskh Arabic">Noto Naskh — نسخ واضح</button></div>');w.querySelectorAll('.fopt').forEach(b=>{if((S.font||'def')===b.dataset.f)b.classList.add('on');b.onclick=()=>{S.font=b.dataset.f;save();render();w.querySelectorAll('.fopt').forEach(x=>x.classList.toggle('on',x===b))}});p.appendChild(w)}},
-  {k:'dark',ico:'moon',label:'الوضع الليلي',toggle:()=>!!S.dark,act:()=>{S.dark=!S.dark;save();render()}},
-  {k:'plainbg',ico:'sun',label:'الخلفية البيضاء في الوضع النهاري',toggle:()=>!!S.plainBg,act:()=>{S.plainBg=!S.plainBg;save();render()}},
-  {k:'notif',ico:'wake',label:'التنبيهات',toggle:()=>S.notif!==false,act:async()=>{const on=S.notif===false;S.notif=on;save();const p=LNP();if(on){if(window.__pm)await scheduleReminders(window.__pm)}else if(p){try{await cancelReminders(p)}catch(e){}}render()}},
-  {k:'kan',ico:'pen',label:'الكناشة',note:'الكناشة دفتر ملاحظات سريع: زر القلم في أعلى الصفحة يفتح لوحتها، تدوّنين فيها ما تريدين تذكّره من فائدة أو سؤال أثناء القراءة، وتجدين ما كتبتِه في تبويب «ملاحظاتي». تنويه: عند إيقافها يختفي زر القلم ولوحة الكناشة من الواجهة، ولا تُحذف ملاحظاتك، وتعود كما كانت عند تشغيلها.',toggle:()=>S.kan!==false,act:()=>{S.kan=S.kan===false;save();$('#pen').hidden=S.kan===false;const kn=$('#note');kn&&kn.remove();render()}},
-  {k:'sync',ico:'globe',label:'تسجيل الدخول بحساب جوجل',g:true,panel:p=>{p.appendChild(el(`<p class="muted">${window.__syncUser?'مسجّلة باسم: '+esc(window.__syncUser):'احفظي تقدمك وملاحظاتك في حسابك لتجديه على أي جهاز.'}</p>`));const b=el(`<button class="btn">${window.__syncUser?'تسجيل الخروج':'الدخول بحساب Google'}</button>`);b.onclick=()=>{window.__syncMsg='';window.__syncUser?window.__signOut():window.__signIn()};p.appendChild(b);p.appendChild(el(`<p class="muted">${window.__syncMsg||''}</p>`))}},
-  {k:'time',ico:'mosque',label:'ضبط التاريخ الهجري ومواقيت الصلاة',panel:p=>{const d=el(`<div><div class="row"><button class="chip" data-d="-1">−</button><b>${S.hijri}</b><button class="chip" data-d="1">+</button></div><p class="muted">${hijri()}</p><h4>ضبط المواقيت (دقائق) لتطابق مسجدك</h4><div class="adj">${NAMES.map((n,i)=>`<label>${n}<input type="number" aria-label="تعديل التاريخ الهجري" data-i="${i}" value="${S.adj[i]}"></label>`).join('')}</div></div>`);d.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{S.hijri=Math.max(-2,Math.min(2,S.hijri+ +b.dataset.d));save();render()});d.querySelectorAll('[data-i]').forEach(x=>x.onchange=()=>{S.adj[+x.dataset.i]=+x.value||0;save()});p.appendChild(d)}},
-  {k:'backup',ico:'copy',label:'نسخ احتياطي',panel:p=>{const e=el('<div><p class="muted">تقدمك محفوظ على هذا الجهاز فقط. انسخ النص واحفظه، ثم ألصقه هنا للاستعادة.</p><textarea rows="3" dir="ltr" aria-label="النسخة الاحتياطية"></textarea><div class="row"><button class="btn" id="bk">نسخ نسختي</button><button class="chip" id="rs">استعادة من النص</button></div><p class="muted" id="bkm"></p></div>');
-   const box=e.querySelector('textarea'),msg=e.querySelector('#bkm');
-   e.querySelector('#bk').onclick=()=>{box.value=JSON.stringify(S);const sel=()=>{box.select();msg.textContent='حدّد النص وانسخه يدويًا.'};navigator.clipboard?navigator.clipboard.writeText(box.value).then(()=>msg.textContent='تم النسخ، احفظ النص في مكان آمن.',sel):sel()};
-   e.querySelector('#rs').onclick=()=>{try{const o=JSON.parse(box.value);if(!o.user||!Array.isArray(o.saved))throw 0;S=Object.assign({},DEF,o);save();go('home')}catch(x){msg.textContent='النص غير صالح.'}};
-   p.appendChild(e)}}
- ];
-  const av=(S.user&&S.user.name)?esc(S.user.name):'';
- const prof=el(`<section class="glass setprof"><div class="sp-av">${S.user&&S.user.photo?`<img src="${S.user.photo}" alt="">`:ic('turban',30)}</div><div class="sp-tx"><b>${av||'حسابي'}</b><small>${esc((S.user&&S.user.city&&S.user.city.n)||'')}</small></div><button class="sp-edit" type="button" aria-label="تعديل المعلومات">${ic('pen',16)}</button></section>`);
- prof.querySelector('.sp-edit').onclick=()=>{setOpen='profile';render();$('#view').scrollTop=0};
- v.appendChild(prof);
- v.appendChild(el('<h3 class="setgrp">الإعدادات</h3>'));
- const wrap=el('<div class="setlist glass setcard"></div>');
- items.forEach(it=>{
-   const row=el('<div class="setitem"></div>');
-   if(it.k==='dark'){
-     const on=it.toggle();
-     const r=el(`<div class="setrow dkrow"><span class="sic">${ic(it.ico,20)}</span><span class="sname">${it.label}</span><label class="tsw"></label></div>`);
+function themePanel(p){const w=el('<div class="wrap"></div>');Object.entries(THEMES).forEach(([k,t])=>{const b=el(`<button class="sw ${S.theme===k?'on':''}" style="background:${t[4]||t[0]}" aria-label="${t[3]}" title="${t[3]}"></button>`);b.onclick=()=>{S.theme=k;save();render()};w.appendChild(b)});p.appendChild(w)}
+function bgPanel(p){const w=el('<div class="wrap"></div>');BG_OPTS.forEach(([k,name,css])=>{const b=el(`<button class="sw ${bgKey()===k?'on':''}" style="background:${css}" aria-label="${name}" title="${name}"></button>`);b.onclick=()=>{S.bg=k;save();render()};w.appendChild(b)});p.appendChild(w);p.appendChild(el('<p class="muted">الافتراضي هو الأبيض، والتدرّج يأخذ لون الثيم المختار.</p>'))}
+function darkRowEl(){
+     const on=!!S.dark;
+     const r=el(`<div class="setrow dkrow"><span class="sic">${ic('moon',20)}</span><span class="sname">الوضع الليلي</span><label class="tsw"></label></div>`);
      const sw=el(`<label class="tsw">
   
   <div class="tsw__container">
@@ -15234,12 +15414,154 @@ function settings(v){document.querySelectorAll('#gear .udot').forEach(d=>d.remov
 `);
      const cb=el('<input type="checkbox" class="tsw__checkbox">');cb.checked=!!on;cb.setAttribute('aria-label','الوضع الليلي');r.querySelector('.tsw').appendChild(cb);r.querySelector('.tsw').appendChild(sw.querySelector('.tsw__container'));
      r.querySelector('.tsw__checkbox').onchange=e=>{S.dark=!!e.target.checked;save();render()};
-     row.appendChild(r);wrap.appendChild(row);return;
+ return r;
+}
+function profilePanel(p){photoPicker(p);profileForm(p,()=>{go('home')},'حفظ');const g=el('<button class="chip">استعمال موقعي الحالي للمواقيت</button>');g.onclick=()=>navigator.geolocation?navigator.geolocation.getCurrentPosition(q=>{S.user.city={n:'موقعي',lat:+q.coords.latitude.toFixed(3),lng:+q.coords.longitude.toFixed(3)};save();go('home')},()=>{g.textContent='تعذر تحديد الموقع، اختر الولاية من القائمة'}):g.textContent='المتصفح لا يدعم تحديد الموقع';p.appendChild(g)}
+function lookPanel(p){p.appendChild(el('<h4 class="lookh">اللون</h4>'));themePanel(p);p.appendChild(darkRowEl());p.appendChild(el('<h4 class="lookh">الخلفية (الوضع النهاري)</h4>'));bgPanel(p)}
+/* تعديل مواقع الشخصيات والعناصر: الموقع والحجم يُخزَّنان لكل صفحة في S.lay */
+let LAY_EDIT=false, laySel=null;
+const LAY_PAGES=['home'];
+function layGet(k){const L=S.lay&&S.lay[page];return L&&L[k]}
+function laySet(k,patch){S.lay=S.lay||{};S.lay[page]=S.lay[page]||{};S.lay[page][k]=Object.assign({x:0,y:0,s:1},S.lay[page][k]||{},patch);save()}
+function layApply(){document.querySelectorAll('#view [data-lk]').forEach(e=>{const L=layGet(e.dataset.lk);if(L){e.style.translate=L.x+'px '+L.y+'px';e.style.scale=String(L.s)}else{e.style.translate='';e.style.scale=''}})}
+function layEditOn(){LAY_EDIT=true;document.body.classList.add('lay-on');render()}
+function layEditOff(){LAY_EDIT=false;laySel=null;document.body.classList.remove('lay-on');layBarHide();render()}
+function layBarHide(){const b=document.getElementById('layBar');if(b)b.remove()}
+let layPts=new Map(), layPinch=null, layPush=new Map();
+function layFit(el,x,y){
+ el.style.translate=x+'px '+y+'px';
+ const r=el.getBoundingClientRect();let dx=0,dy=0;
+ if(r.left<8)dx=8-r.left;else if(r.right>innerWidth-8)dx=innerWidth-8-r.right;
+ if(r.top<72)dy=72-r.top;else if(r.bottom>innerHeight-8)dy=innerHeight-8-r.bottom;
+ if(dx||dy){x+=dx;y+=dy;el.style.translate=x+'px '+y+'px'}
+ return {x,y};
+}
+function layMagnet(e){
+ const ra=e.getBoundingClientRect(),G=8;
+ document.querySelectorAll('#view [data-lk]').forEach(B=>{
+  if(B===e||B.contains(e)||e.contains(B))return;
+  const bk=B.dataset.lk,rb=B.getBoundingClientRect();
+  const ox=Math.min(ra.right+G,rb.right)-Math.max(ra.left-G,rb.left);
+  const oy=Math.min(ra.bottom+G,rb.bottom)-Math.max(ra.top-G,rb.top);
+  if(ox<=0||oy<=0)return;
+  const cur=layPush.get(bk)||Object.assign({x:0,y:0,s:1},layGet(bk)||{});
+  let x=cur.x,y=cur.y;
+  if(ox<oy)x+=(rb.left+rb.width/2>=ra.left+ra.width/2?1:-1)*ox;
+  else y+=(rb.top+rb.height/2>=ra.top+ra.height/2?1:-1)*oy;
+  const f=layFit(B,x,y);
+  layPush.set(bk,{x:f.x,y:f.y});
+ });
+}
+const layClamp=v=>Math.min(2.2,Math.max(0.5,+v.toFixed(2)));
+function layHandle(e){
+ document.querySelectorAll('#view .lk-h').forEach(h=>{if(h.parentNode!==e)h.remove()});
+ let h=e.querySelector(':scope > .lk-h');
+ if(!h){h=document.createElement('span');h.className='lk-h';h.setAttribute('aria-label','اسحبي لتكبير العنصر أو تصغيره');e.appendChild(h)}
+ const k=e.dataset.lk;
+ h.onpointerdown=ev=>{
+   ev.stopPropagation();ev.preventDefault();
+   laySel=k;const L=Object.assign({x:0,y:0,s:1},layGet(k)||{});
+   const r=e.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+   const d0=Math.hypot(ev.clientX-cx,ev.clientY-cy)||1;let s=L.s;
+   const mv=m=>{s=layClamp(L.s*Math.hypot(m.clientX-cx,m.clientY-cy)/d0);e.style.scale=String(s)};
+   const up=()=>{document.removeEventListener('pointermove',mv);document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',up);
+    const f=layFit(e,L.x,L.y);if(s!==L.s||f.x!==L.x||f.y!==L.y)laySet(k,{s,x:f.x,y:f.y})};
+   document.addEventListener('pointermove',mv);document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up);
+ };
+}
+function layWire(){
+ layPts=new Map();layPinch=null;
+ document.querySelectorAll('#view [data-lk]').forEach(e=>{
+  const k=e.dataset.lk;
+  e.classList.add('lk-edit');
+  if(laySel===k){e.classList.add('lk-sel');layHandle(e)}
+  e.onclick=ev=>{ev.preventDefault();ev.stopPropagation()};
+  e.ondragstart=ev=>ev.preventDefault();e.querySelectorAll('img').forEach(i=>i.draggable=false);
+  e.onpointerdown=ev=>{
+   if(ev.target.classList&&ev.target.classList.contains('lk-h'))return;
+   laySel=k;document.querySelectorAll('#view .lk-sel').forEach(x=>x.classList.remove('lk-sel'));e.classList.add('lk-sel');layHandle(e);
+   layPts.set(ev.pointerId,{x:ev.clientX,y:ev.clientY,k});
+   const same=[...layPts.values()].filter(v=>v.k===k);
+   if(same.length>=2&&!layPinch){
+    const L=Object.assign({x:0,y:0,s:1},layGet(k)||{});
+    const d0=Math.hypot(same[0].x-same[1].x,same[0].y-same[1].y)||1;
+    layPinch={k,e,d0,s0:L.s,s:L.s};
+    return;
    }
+   if(layPinch)return;
+   const L=Object.assign({x:0,y:0,s:1},layGet(k)||{}),sx=ev.clientX,sy=ev.clientY;let nx=L.x,ny=L.y;
+   layPush=new Map();
+   const mv=m=>{if(layPinch)return;const f=layFit(e,L.x+(m.clientX-sx),L.y+(m.clientY-sy));nx=f.x;ny=f.y;layMagnet(e)};
+   const up=()=>{document.removeEventListener('pointermove',mv);document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',up);
+    if(!layPinch){if(nx!==L.x||ny!==L.y)laySet(k,{x:nx,y:ny});layPush.forEach((v,bk)=>laySet(bk,{x:v.x,y:v.y}));layPush=new Map()}};
+   document.addEventListener('pointermove',mv);document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up);
+  };
+ });
+ if(!window.__layDocWired){
+  window.__layDocWired=true;
+  document.addEventListener('pointermove',m=>{if(!layPts.has(m.pointerId))return;layPts.get(m.pointerId).x=m.clientX;layPts.get(m.pointerId).y=m.clientY;
+   if(!layPinch)return;const ps=[...layPts.values()].filter(v=>v.k===layPinch.k);if(ps.length<2)return;
+   const d=Math.hypot(ps[0].x-ps[1].x,ps[0].y-ps[1].y);layPinch.s=layClamp(layPinch.s0*d/layPinch.d0);layPinch.e.style.scale=String(layPinch.s)});
+  const endPt=ev=>{if(!layPts.has(ev.pointerId))return;layPts.delete(ev.pointerId);
+   if(layPinch&&layPts.size<2){const P=layPinch;layPinch=null;const B=Object.assign({x:0,y:0,s:1},layGet(P.k)||{});const f=layFit(P.e,B.x,B.y);if(P.s!==P.s0||f.x!==B.x||f.y!==B.y)laySet(P.k,{s:P.s,x:f.x,y:f.y})}};
+  document.addEventListener('pointerup',endPt);document.addEventListener('pointercancel',endPt);
+ }
+ let b=document.getElementById('layBar');
+ if(!b){
+  b=el('<div class="layBar" id="layBar" role="toolbar" aria-label="تعديل المواقع"><span class="lb-t" id="layT">اسحبي العنصر لتحريكه، والمقبض لتكبيره</span><div class="lb-row"><button class="lb-b" type="button" data-a="-" aria-label="تصغير">−</button><button class="lb-b" type="button" data-a="+" aria-label="تكبير">+</button><button class="lb-b" type="button" data-a="reset">إعادة الضبط</button><button class="lb-b on" type="button" data-a="done">تم</button></div></div>');
+  document.body.appendChild(b);
+  b.onclick=ev=>{
+   const a=ev.target.dataset&&ev.target.dataset.a;if(!a)return;
+   if(a==='done'){layEditOff();return}
+   if(a==='reset'){if(S.lay)delete S.lay[page];save();layApply();return}
+   if(!laySel){b.querySelector('#layT').textContent='اختاري عنصراً أولاً بالضغط عليه';return}
+   const L=Object.assign({x:0,y:0,s:1},layGet(laySel)||{});
+   const s2=layClamp(L.s+(a==='+'?0.1:-0.1));
+   const t=document.querySelector('#view [data-lk="'+laySel+'"]');if(t)t.style.scale=String(s2);
+   laySet(laySel,{s:s2});
+  };
+ }
+}
+/* القائمة الجانبية: تُفتح من زر الإعدادات في الشريط السفلي، وتحتوي على كل خيارات الإعدادات */
+function openDrawer(){if(document.getElementById('drawer'))return;
+ const bd=el('<div class="dbd" id="dbd"></div>');
+ const d=el('<aside class="drawer glass" id="drawer" role="dialog" aria-label="الإعدادات"><div class="dhd"><span>الإعدادات</span><button class="x" id="dx" type="button" aria-label="إغلاق">×</button></div><div class="dbody" id="dbody"></div></aside>');
+ document.body.appendChild(bd);document.body.appendChild(d);
+ bd.onclick=closeDrawer;d.querySelector('#dx').onclick=closeDrawer;
+ renderDrawer();
+ requestAnimationFrame(()=>{d.classList.add('open');bd.classList.add('open')});
+}
+function renderDrawer(){const b=document.getElementById('dbody');if(!b)return;b.innerHTML='';settings(b)}
+function closeDrawer(){const d=document.getElementById('drawer'),bd=document.getElementById('dbd');if(d)d.remove();if(bd)bd.remove();setOpen=null}
+function settings(v){document.querySelectorAll('#gear .udot').forEach(d=>d.remove());if(!v.closest('#drawer'))title(v,'الإعدادات');
+ const items=[
+  {k:'look',ico:'sun',label:'المظهر',panel:p=>lookPanel(p)},
+  {k:'layedit',ico:'pen',label:'تعديل مواقع الشخصيات والعناصر',panel:p=>{p.appendChild(el('<p class="muted">تتحرك كل العناصر في الرئيسية وتُكبَّر، وتُضبط مواقعها هناك فقط.</p>'));const g=el('<button class="btn" type="button">ابدئي التعديل</button>');g.onclick=()=>{closeDrawer();if(!LAY_PAGES.includes(page))page='home';layEditOn()};p.appendChild(g)}},
+  {k:'font',ico:'pen',val:()=>({def:'الافتراضي',cairo:'Cairo',amiri:'Amiri'})[S.font]||'الافتراضي',label:'الخط',panel:p=>{const w=el('<div class="row fwrap"><button class="chip fopt" data-f="def" style="font-family:inherit">الافتراضي</button><button class="chip fopt" data-f="cairo" style="font-family:Cairo">Cairo — عصري</button><button class="chip fopt" data-f="amiri" style="font-family:Amiri">Amiri — كلاسيكي</button><button class="chip fopt" data-f="naskh" style="font-family:Noto Naskh Arabic">Noto Naskh — نسخ واضح</button></div>');w.querySelectorAll('.fopt').forEach(b=>{if((S.font||'def')===b.dataset.f)b.classList.add('on');b.onclick=()=>{S.font=b.dataset.f;save();render();w.querySelectorAll('.fopt').forEach(x=>x.classList.toggle('on',x===b))}});p.appendChild(w)}},
+  {k:'notif',ico:'wake',label:'التنبيهات',toggle:()=>S.notif!==false,act:async()=>{const on=S.notif===false;S.notif=on;save();const p=LNP();if(on){if(window.__pm)await scheduleReminders(window.__pm)}else if(p){try{await cancelReminders(p)}catch(e){}}render()}},
+  {k:'kan',ico:'pen',label:'الكناشة',note:'الكناشة دفتر ملاحظات سريع: زر القلم في أعلى الصفحة يفتح لوحتها، تدوّنين فيها ما تريدين تذكّره من فائدة أو سؤال أثناء القراءة، وتجدين ما كتبتِه في تبويب «ملاحظاتي». تنويه: عند إيقافها يختفي زر القلم ولوحة الكناشة من الواجهة، ولا تُحذف ملاحظاتك، وتعود كما كانت عند تشغيلها.',toggle:()=>S.kan!==false,act:()=>{S.kan=S.kan===false;save();$('#pen').hidden=S.kan===false;const kn=$('#note');kn&&kn.remove();render()}},
+  {k:'sync',ico:'globe',label:'تسجيل الدخول بحساب جوجل',g:true,panel:p=>{p.appendChild(el(`<p class="muted">${window.__syncUser?'مسجّلة باسم: '+esc(window.__syncUser):'احفظي تقدمك وملاحظاتك في حسابك لتجديه على أي جهاز.'}</p>`));const b=el(`<button class="btn">${window.__syncUser?'تسجيل الخروج':'الدخول بحساب Google'}</button>`);b.onclick=()=>{window.__syncMsg='';window.__syncUser?window.__signOut():window.__signIn()};p.appendChild(b);p.appendChild(el(`<p class="muted">${window.__syncMsg||''}</p>`))}},
+  {k:'time',ico:'mosque',label:'ضبط التاريخ الهجري ومواقيت الصلاة',panel:p=>{const d=el(`<div><div class="row"><button class="chip" data-d="-1">−</button><b>${S.hijri}</b><button class="chip" data-d="1">+</button></div><p class="muted">${hijri()}</p><h4>ضبط المواقيت (دقائق) لتطابق مسجدك</h4><div class="adj">${NAMES.map((n,i)=>`<label>${n}<input type="number" aria-label="تعديل التاريخ الهجري" data-i="${i}" value="${S.adj[i]}"></label>`).join('')}</div></div>`);d.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{S.hijri=Math.max(-2,Math.min(2,S.hijri+ +b.dataset.d));save();render()});d.querySelectorAll('[data-i]').forEach(x=>x.onchange=()=>{S.adj[+x.dataset.i]=+x.value||0;save()});p.appendChild(d)}},
+  {k:'offline',ico:'globe',label:'التحميل دون إنترنت',panel:p=>offlinePanel(p)},
+  {k:'backup',ico:'copy',label:'نسخ احتياطي',panel:p=>{const e=el('<div><p class="muted">تقدمك محفوظ على هذا الجهاز فقط. انسخ النص واحفظه، ثم ألصقه هنا للاستعادة.</p><textarea rows="3" dir="ltr" aria-label="النسخة الاحتياطية"></textarea><div class="row"><button class="btn" id="bk">نسخ نسختي</button><button class="chip" id="rs">استعادة من النص</button></div><p class="muted" id="bkm"></p></div>');
+   const box=e.querySelector('textarea'),msg=e.querySelector('#bkm');
+   e.querySelector('#bk').onclick=()=>{box.value=JSON.stringify(S);const sel=()=>{box.select();msg.textContent='حدّد النص وانسخه يدويًا.'};navigator.clipboard?navigator.clipboard.writeText(box.value).then(()=>msg.textContent='تم النسخ، احفظ النص في مكان آمن.',sel):sel()};
+   e.querySelector('#rs').onclick=()=>{try{const o=JSON.parse(box.value);if(!o.user||!Array.isArray(o.saved))throw 0;S=Object.assign({},DEF,o);save();go('home')}catch(x){msg.textContent='النص غير صالح.'}};
+   p.appendChild(e)}}
+ ];
+  const av=[S.user&&S.user.name,(S.user&&S.user.kunya&&S.user.kunya!==(S.user&&S.user.name))?S.user.kunya:''].filter(Boolean).map(esc).join(' ');
+ const prof=el(`<section class="glass setprof"><div class="sp-av">${S.user&&S.user.photo?`<img src="${S.user.photo}" alt="">`:flower('sp-fl')}</div><div class="sp-tx"><b>${av||'حسابي'}</b><small>${esc((S.user&&S.user.city&&S.user.city.n)||'')}</small></div><button class="sp-edit" type="button" aria-label="تعديل المعلومات">${ic('pen',16)}</button></section>`);
+ prof.querySelector('.sp-edit').onclick=()=>{setOpen=setOpen==='profile'?null:'profile';render();$('#view').scrollTop=0};
+ v.appendChild(prof);
+ if(setOpen==='profile'){const pp=el('<div class="glass setcard setpanel pad"></div>');profilePanel(pp);v.appendChild(pp)}
+ v.appendChild(el('<h3 class="setgrp">الإعدادات</h3>'));
+ const wrap=el('<div class="setlist glass setcard"></div>');
+ items.forEach(it=>{
+   const row=el('<div class="setitem"></div>');
    if(it.toggle){
      const on=it.toggle();
      const b=el(`<button class="setrow ${on?'on':''}" role="switch" aria-checked="${on}" aria-label="${it.label}"><span class="sic">${ic(it.ico,20)}</span><span class="sname">${it.label}</span><span class="swt"><i></i></span></button>`);
-     b.onclick=()=>it.act();row.appendChild(b);if(it.note)row.appendChild(el('<p class="muted setnote">'+it.note+'</p>'));
+     b.onclick=()=>it.act();row.appendChild(b);if(it.note)row.appendChild(el('<details class="setnote"><summary>ما الكناشة؟</summary><p class="muted">'+it.note+'</p></details>'));
    }else{
      const isOpen=setOpen===it.k;
      const b=el(`<button class="setrow ${isOpen?'open':''}"><span class="sic">${ic(it.ico,20)}</span><span class="sname">${it.g?'<span class="gcol">G</span> ':''}${it.label}</span>${it.val?'<span class="sval">'+esc(it.val())+'</span>':''}<span class="chev">‹</span></button>`);
@@ -15249,7 +15571,8 @@ function settings(v){document.querySelectorAll('#gear .udot').forEach(d=>d.remov
    wrap.appendChild(row)});
  v.appendChild(wrap);
  v.appendChild(el('<h3 class="setgrp">الدعم والتواصل</h3>'));
- v.appendChild(el('<a class="glass setcard tgl" href="https://t.me/Talibat_al_ilm_dz" target="_blank" rel="noopener"><span class="sic">'+ic('share',20)+'</span><span class="sname">قناة طالبة العلم على تيليجرام</span><span class="chev">‹</span></a>'));
+ v.appendChild(el('<button class="setrow dshare" type="button"><span class="sic">'+ic('share',20)+'</span><span class="sname">مشاركة التطبيق</span><span class="chev">‹</span></button>')).onclick=async()=>{try{if(navigator.share)await navigator.share({title:'طالبة العلم',url:'https://omhudaifa.github.io/Talibat/'});else await navigator.clipboard.writeText('https://omhudaifa.github.io/Talibat/')}catch(e){}};
+ v.appendChild(el('<a class="tgl-ic" href="https://t.me/Talibat_al_ilm_dz" target="_blank" rel="noopener" aria-label="قناة طالبة العلم على تيليجرام" title="قناة طالبة العلم على تيليجرام"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.5L2.8 10.7c-.9.35-.9.85-.2 1.07l4.8 1.5 1.8 5.6c.2.6.5.7.9.4l2.6-2.1 5 3.7c.9.5 1.6.2 1.8-.9L23 4.9c.3-1.2-.4-1.7-1.5-1.4z"/></svg></a>'));
  v.appendChild(el('<p class="muted dev">الإصدار '+APP_VER+'</p><p class="muted dev">تطوير: Om Hudaifa</p>'));}
 
 /* ---------- الكناشة العائمة ---------- */
