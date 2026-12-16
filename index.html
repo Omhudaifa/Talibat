@@ -14862,25 +14862,75 @@ function hijriNear(){const today=hParts(new Date(Date.now()+S.hijri*864e5));cons
 const LNP=()=>{try{return window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.LocalNotifications||null}catch(e){return null}};
 const remAt=(base,min)=>{const d=new Date(base.getFullYear(),base.getMonth(),base.getDate(),0,0,0);d.setMinutes(min);return d};
 async function cancelReminders(p){const pend=await p.getPending();if(pend.notifications.length)await p.cancel({notifications:pend.notifications.map(n=>({id:n.id}))})}
-async function scheduleReminders(prayerMin){const p=LNP();if(!p||!prayerMin)return;
+const TILAWAT=[
+ {t:'تلاوة مختارة 1',r:'ستُضاف أسماء التلاوات والقراء',u:'https://youtu.be/STXWcU6eGCI'},
+ {t:'تلاوة مختارة 2',r:'ستُضاف أسماء التلاوات والقراء',u:'https://youtu.be/agayxv26R5o'},
+ {t:'تلاوة مختارة 3',r:'ستُضاف أسماء التلاوات والقراء',u:'https://youtu.be/qxQDJvNNBy0'}
+];
+const SHORT_DUAS=[
+ {t:'سُبْحَانَ اللهِ وَبِحَمْدِهِ، سُبْحَانَ اللهِ العَظِيمِ',s:'حديث أبي هريرة رضي الله عنه: «كلمتان خفيفتان على اللسان، ثقيلتان في الميزان، حبيبتان إلى الرحمن»، رواه البخاري ومسلم.'},
+ {t:'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ',s:'حديث أبي موسى الأشعري رضي الله عنه: «لا حول ولا قوة إلا بالله كنز من كنوز الجنة»، رواه البخاري (٤٢٠٥) ومسلم (٢٧٠٤).'},
+ {t:'اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ',s:'حديث أبي هريرة رضي الله عنه: «مَن صلّى عليَّ صلاةً صلّى الله عليه بها عشرًا»، رواه مسلم، وصححه الألباني في صحيح الترمذي (٤٨٥).'}
+];
+const NPP=()=>{try{return window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.PrayerNotif||null}catch(e){return null}};
+const NP_DEF={adhan:true,pre:0,duaPerHour:0,azkar:{s:{on:true,t:'05:30'},m:{on:true,t:'17:00'},n:{on:true,t:'21:30'}},dua:[{on:true,t:'08:00'},{on:true,t:'13:00'},{on:true,t:'20:00'}]};
+function npGet(){const d=JSON.parse(JSON.stringify(NP_DEF)),x=S.np||{};
+ if(x.adhan!==undefined)d.adhan=x.adhan;if(x.pre!==undefined)d.pre=x.pre;if(x.duaPerHour!==undefined)d.duaPerHour=x.duaPerHour;
+ ['s','m','n'].forEach(k=>{if(x.azkar&&x.azkar[k])Object.assign(d.azkar[k],x.azkar[k])});
+ if(Array.isArray(x.dua))d.dua=d.dua.map((v,j)=>Object.assign(v,x.dua[j]||{}));return d}
+function npSet(p){S.np=p;save()}
+// يرسل التذكيرات اليومية إلى الأندرويد، وهي تُجدول كمنبهات دقيقة داخل التطبيق
+async function scheduleReminders(prayerMin){const P=NPP();if(!P||!prayerMin||!NATIVE_APP())return;
  try{
-  await cancelReminders(p);if(S.notif===false)return;
-  const perm=await p.requestPermissions();if(!perm||perm.display!=='granted')return;
-  await p.createChannel({id:'talib',name:'تذكيرات طالب العلم',importance:4});
-  const now=new Date(),list=[];
-  for(let off=0;off<=1;off++){const base=new Date(now.getFullYear(),now.getMonth(),now.getDate()+off);
-   const items=[
-    [1000+off*10,'أذكار الصباح','ابدئي يومك بأذكار الصباح',remAt(base,prayerMin[0]+15)],
-    [1001+off*10,'أذكار المساء','حان وقت أذكار المساء',remAt(base,prayerMin[3]+15)],
-    [1002+off*10,'أذكار النوم','لا تنسي أذكار النوم',remAt(base,prayerMin[5]+30)],
-    [1003+off*10,'الحفظ والمراجعة','هل سجّلتِ حفظك ومراجعتك اليوم؟',remAt(base,S.remM!=null?S.remM:20*60)]];
-   [[0,'صلاة الفجر'],[2,'صلاة الظهر'],[3,'صلاة العصر'],[4,'صلاة المغرب'],[5,'صلاة العشاء']].forEach(([i,nm])=>{items.push([1100+off*10+i,'بقي عشر دقائق',nm+' بعد عشر دقائق',remAt(base,prayerMin[i]-10)])});
-   for(let h=9,k=0;h<=21;h+=2,k++){const d=DUAS[(off*7+k)%DUAS.length];items.push([3000+off*100+k,'تذكير',d.t,new Date(base.getFullYear(),base.getMonth(),base.getDate(),h,0,0)])}
-   items.forEach(([id,title,body,at])=>{if(at>now)list.push({id,title,body,channelId:'talib',schedule:{at}})});
-  }
-  if(list.length)await p.schedule({notifications:list});
+  const np=npGet(),d=new Date(),y=d.getFullYear(),mo=d.getMonth(),dd=d.getDate(),now=Date.now();
+  const at=m=>new Date(y,mo,dd,0,0,0).getTime()+m*6e4;
+  const hm=s=>{const m=/^(\d{1,2}):(\d{2})$/.exec(s||'');return m?+m[1]*60+ +m[2]:null};
+  const items=[],PR=[0,2,3,4,5];
+  if(np.adhan)PR.forEach(i=>items.push({id:'adhan-'+i,kind:'adhan',title:'حان وقت صلاة '+NAMES[i],body:'حيّ على الصلاة',at:at(prayerMin[i]),sound:true}));
+  if(np.pre)PR.forEach(i=>items.push({id:'pre-'+i,kind:'pre',title:'بعد '+np.pre+' دقائق: صلاة '+NAMES[i],body:'استعدّي للصلاة',at:at(prayerMin[i]-np.pre),sound:true}));
+  ['s','m','n'].forEach(k=>{const c=np.azkar[k],tm=hm(c.t),cat=AZCATS.find(a=>a[0]===k);
+   if(c.on&&tm!=null&&cat)items.push({id:'azkar-'+k,kind:'azkar',title:cat[1],body:'اضغطي لفتح الأذكار',at:at(tm),sound:k==='m'})});
+  const dayIdx=Math.floor(now/864e5);
+  const DUA_POOL=SHORT_DUAS.concat(DUAS);
+  if(np.duaPerHour){const per=np.duaPerHour,gap=60/per,from=7*60,to=22*60;let k=0;
+   for(let m=from;m<to;m+=gap,k++)items.push({id:'duah-'+k,kind:'dua',title:'ذكر ودعاء',body:DUA_POOL[(dayIdx+k)%DUA_POOL.length].t,at:at(Math.round(m)),sound:false});}
+  else np.dua.forEach((x,j)=>{const tm=hm(x.t);if(x.on&&tm!=null)items.push({id:'dua-'+j,kind:'dua',title:'دعاء اليوم',body:DUAS[(dayIdx+j)%DUAS.length].t,at:at(tm),sound:false})});
+  await P.setReminders({items:JSON.stringify(items)});
  }catch(e){}
 }
+function npSwitch(on){return on?'مفعّل':'موقوف'}
+function notifPanel(body){
+ const P=NPP(),np=npGet(),native=NATIVE_APP()&&P;
+ const refresh=()=>{npSet(np);scheduleReminders(window.__pm);body.innerHTML='';notifPanel(body)};
+ body.innerHTML=`<p class="muted">${native?'هذه التنبيهات تعمل داخل تطبيق الهاتف، وتظهر كبطاقة صغيرة فوق الشاشة.':'التنبيهات تعمل داخل تطبيق الهاتف فقط.'}</p>
+ <section class="glass pad"><h4>الأذان</h4><div class="row"><button class="chip ${np.adhan?'on':''}" data-adhan>${npSwitch(np.adhan)}</button></div><p class="muted">يُعزف عند دخول كل وقت صلاة.</p></section>
+ <section class="glass pad"><h4>تنبيه قبل الصلاة</h4><div class="row">${[0,5,10].map(m=>`<button class="chip ${np.pre===m?'on':''}" data-pre="${m}">${m?m+' دقائق':'إيقاف'}</button>`).join('')}</div></section>
+ <section class="glass pad"><h4>أذكار الصباح والمساء والنوم</h4>${['s','m','n'].map(k=>{const c=np.azkar[k],cat=AZCATS.find(a=>a[0]===k);return `<div class="row np-r"><span>${cat[1]}</span><input type="time" data-azt="${k}" value="${c.t}"><button class="chip ${c.on?'on':''}" data-azon="${k}">${npSwitch(c.on)}</button></div>`}).join('')}</section>
+ <section class="glass pad"><h4>عدد الأدعية في الساعة</h4><p class="muted">بين 7 صباحاً و10 مساءً. اختاري «بالأوقات» لاستعمال الأوقات الثلاثة أدناه.</p><div class="row">${[0,1,2,6,12].map(n=>`<button class="chip ${np.duaPerHour===n?'on':''}" data-dph="${n}">${n?n+' في الساعة':'بالأوقات'}</button>`).join('')}</div></section>
+ <section class="glass pad"><h4>الأدعية</h4>${np.dua.map((x,j)=>`<div class="row np-r"><span>دعاء ${j+1}</span><input type="time" data-dut="${j}" value="${x.t}"><button class="chip ${x.on?'on':''}" data-duon="${j}">${npSwitch(x.on)}</button></div>`).join('')}</section>
+ <section class="glass pad"><h4>الأذونات والتجربة</h4><div class="row"><button class="btn" data-perm="overlay">العرض فوق التطبيقات</button><button class="btn" data-perm="exact">المنبّه الدقيق</button><button class="btn" data-test>تجربة البطاقة</button></div><p class="muted" id="npm"></p></section>`;
+ const q=s=>body.querySelector(s);
+ if(!native){body.querySelectorAll('button,input').forEach(b=>b.disabled=true);return}
+ q('[data-adhan]').onclick=()=>{np.adhan=!np.adhan;refresh()};
+ body.querySelectorAll('[data-pre]').forEach(b=>b.onclick=()=>{np.pre=+b.dataset.pre;refresh()});
+ body.querySelectorAll('[data-azon]').forEach(b=>b.onclick=()=>{const k=b.dataset.azon;np.azkar[k].on=!np.azkar[k].on;refresh()});
+ body.querySelectorAll('[data-azt]').forEach(i=>i.onchange=()=>{np.azkar[i.dataset.azt].t=i.value;refresh()});
+ body.querySelectorAll('[data-duon]').forEach(b=>b.onclick=()=>{const x=np.dua[+b.dataset.duon];x.on=!x.on;refresh()});
+ body.querySelectorAll('[data-dph]').forEach(b=>b.onclick=()=>{np.duaPerHour=+b.dataset.dph;refresh()});
+ body.querySelectorAll('[data-dut]').forEach(i=>i.onchange=()=>{np.dua[+i.dataset.dut].t=i.value;refresh()});
+ const showStatus=async()=>{try{const s=await P.status();q('#npm').textContent='العرض فوق التطبيقات: '+(s.overlay?'مفعّل':'غير مفعّل')+' · المنبّه الدقيق: '+(s.exact?'مفعّل':'غير مفعّل')+' · الإشعارات: '+(s.notif?'مفعّلة':'غير مفعّلة')}catch(e){}};
+ body.querySelector('[data-perm=overlay]').onclick=async()=>{try{await P.requestOverlay()}catch(e){}};
+ body.querySelector('[data-perm=exact]').onclick=async()=>{try{await P.requestExact()}catch(e){}};
+ body.querySelector('[data-test]').onclick=async()=>{try{await P.test()}catch(e){}};
+ showStatus();
+}
+
+let __adhanKey='';
+function adhanWatch(t){if(!t||window.__adhanTimer||NATIVE_APP())return;
+ const tick=()=>{try{if(S.adhan===false)return;const d=new Date(),now=d.getHours()*60+d.getMinutes();
+  [0,2,3,4,5].forEach(i=>{if(t[i]===now){const k=dmy(d)+'-'+i;if(__adhanKey===k)return;__adhanKey=k;
+   const a=new Audio('audio/adhan-1.m4a');a.play().catch(()=>{})}})}catch(e){}};
+ window.__adhanTimer=setInterval(tick,20000);tick()}
 function pnSched(t){const P=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.PrayerNotif;
  if(!P||!t||!NATIVE_APP())return;
  if(!window.__pnPerm){window.__pnPerm=1;P.requestNotifications().catch(()=>{})}
@@ -14905,7 +14955,7 @@ function home(v){if(window.__upd&&!updDismissed())v.appendChild(updCard());const
  const row=el('<div class="hrow duo"></div>');const ev=el('<button class="envb" type="button" aria-label="رسالة اليوم"><img src="'+ENV_IMG+'" alt=""></button>');ev.onclick=openRisala;row.appendChild(pc);row.appendChild(ev);
  
  wrap.appendChild(row);
- times().then(r=>{if(!pc.isConnected)return;window.__pm=r.t||null;setAzT(r.t);
+ times().then(r=>{if(!pc.isConnected)return;window.__pm=r.t||null;setAzT(r.t);adhanWatch(r.t);
   if(!r.t){pc.querySelector('.pn').textContent='تعذّر الاتصال';pc.querySelector('.cd').textContent='--:--:--';tb.innerHTML='<p class="muted">تعذر الاتصال بالإنترنت</p>';t.querySelector('.src').textContent='';return}
   const pts=[0,2,3,4,5]; scheduleReminders(r.t);
   const next=now=>{for(let off=0;off<=1;off++)for(const i of pts){const at=new Date(now.getFullYear(),now.getMonth(),now.getDate()+off,0,0,0);at.setMinutes(r.t[i]);if(at>now)return{i,at}}return null};
@@ -15402,11 +15452,13 @@ function favs(v){title(v,'المفضلة');const keys=S.fav||[];if(!keys.length)
   if(t==='k'){name='كتاب';body=`<p>${key}</p>`}
   if(t==='m'){const m=MAQALAT.find(x=>x[0]===key);if(m){name=m[0];body=m[1].split('\n').map(x=>`<p>${x}</p>`).join('')}}
   const c=el(`<article class="card"><span class="nm">${name}</span>${body}<span class="star-slot" data-f="${k}"></span></article>`);fillStars(c);v.appendChild(c)})}
-function zadPage(v){title(v,zad());const tabs=el('<div class="tabs zgrid"></div>');[['العلماء','lamp'],['الكتب','book'],['المقالات','pen'],['أحكام التجويد','mic'],['الأدعية','hands'],['المتون','book'],['المواقع','globe'],['المفضلة','star']].forEach((n,i)=>{const b=el(`<button class="chip zbtn ${zt===i?'on':''}">${ic(n[1],24)}<span>${n[0]}</span></button>`);b.onclick=()=>{zt=i;render()};tabs.appendChild(b)});if(zt===-1){zadSearch(v);v.appendChild(tabs);v.appendChild(el('<figure class="zadfig"><img src="'+ZAD_FIG+'" alt=""></figure>'))}else back(v,'الأقسام',()=>{zt=-1;render()});
+function zadPage(v){title(v,zad());const tabs=el('<div class="tabs zgrid"></div>');[['العلماء','lamp'],['الكتب','book'],['المقالات','pen'],['أحكام التجويد','mic'],['الأدعية','hands'],['المتون','book'],['المواقع','globe'],['المفضلة','star'],['تلاوات مختارة','book']].forEach((n,i)=>{const b=el(`<button class="chip zbtn ${zt===i?'on':''}">${ic(n[1],24)}<span>${n[0]}</span></button>`);b.onclick=()=>{zt=i;render()};tabs.appendChild(b)});if(zt===-1){zadSearch(v);v.appendChild(tabs);v.appendChild(el('<figure class="zadfig"><img src="'+ZAD_FIG+'" alt=""></figure>'))}else back(v,'الأقسام',()=>{zt=-1;render()});
  if(zt===0)ULAMA.forEach((g,k)=>{const a=acc(g[0],g[1].map(u=>`<article class="card"><span class="nm">${u[0]}</span><small>${u[1]}</small><p>${u[2]}</p>${u[3]?`<p class="ltxt">${u[3]}</p>`:''}<span class="star-slot" data-f="u:${u[0]}"></span></article>`).join(''),k===0);fillStars(a);v.appendChild(a)});
  if(zt===1)KUTUB.forEach((g,k)=>{const a=acc(g[0],g[1].map(b=>`<article class="card">${b}<span class="star-slot" data-f="k:${b}"></span></article>`).join(''),k===0);fillStars(a);v.appendChild(a)});
  if(zt===2)MAQALAT.forEach((m,k)=>{const a=acc(m[0],m[1].split('\n').map(x=>`<p>${x}</p>`).join('')+`<span class="star-slot" data-f="m:${m[0]}"></span>`,k===0);fillStars(a);v.appendChild(a)});
  if(zt===3)taj(v);
+ if(zt===8)TILAWAT.forEach(t=>{const a=acc(t.t,`<article class="card"><span class="nm">${t.t}</span><small>${t.r}</small><p><a href="${t.u}" target="_blank" rel="noopener">فتح على يوتيوب</a></p></article>`,false);v.appendChild(a)});
+ if(zt===8&&!TILAWAT.length)v.appendChild(el('<p class="muted">ستُضاف التلاوات المختارة قريباً.</p>'));
  if(zt===4)duaList(v);
  if(zt===5)matnList(v);
  if(zt===6)MAWAQI.forEach(m=>v.appendChild(el(`<a class="glass big sub" href="${m[1]}" target="_blank" rel="noopener">${m[0]}<small dir="ltr">${m[1]}</small></a>`)));
@@ -15610,8 +15662,8 @@ function settingsOld(v){document.querySelectorAll('#gear .udot').forEach(d=>d.re
  const g=el('<button class="chip">استعمال موقعي الحالي للمواقيت</button>');g.onclick=()=>navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>{S.user.city={n:'موقعي',lat:+p.coords.latitude.toFixed(3),lng:+p.coords.longitude.toFixed(3)};save();go('home')},()=>{g.textContent='تعذر تحديد الموقع، اختر الولاية من القائمة'}):g.textContent='المتصفح لا يدعم تحديد الموقع';a.appendChild(g);
  const c=el('<section class="glass pad"><h4>اللون</h4><div class="wrap"></div></section>');Object.entries(THEMES).forEach(([k,t])=>{const b=el(`<button class="sw ${S.theme===k?'on':''}" style="background:${t[4]||t[0]}" aria-label="${t[3]}" title="${t[3]}"></button>`);b.onclick=()=>{S.theme=k;save();render()};c.querySelector('.wrap').appendChild(b)});v.appendChild(c);
  const dk=el(`<section class="glass pad"><h4>الوضع الليلي</h4><div class="row"><button class="chip ${S.dark?'on':''}" id="dkb">${S.dark?'مفعّل، اضغطي للإيقاف':'غير مفعّل، اضغطي للتفعيل'}</button></div></section>`);dk.querySelector('#dkb').onclick=()=>{S.dark=!S.dark;save();render()};v.appendChild(dk);
- const nt=el(`<section class="glass pad"><h4>التنبيهات</h4><p class="muted">تذكير الحفظ والمراجعة، وأذكار الصباح والمساء والنوم. تعمل داخل تطبيق الهاتف.</p><div class="row"><button class="chip ${S.notif!==false?'on':''}" id="ntb">${S.notif!==false?'مفعّلة، اضغطي للإيقاف':'موقوفة، اضغطي للتفعيل'}</button></div></section>`);
- nt.querySelector('#ntb').onclick=async()=>{const on=S.notif===false;S.notif=on;save();const p=LNP();if(on){if(window.__pm)await scheduleReminders(window.__pm)}else if(p){try{await cancelReminders(p)}catch(e){}}render()};v.appendChild(nt);
+ const nt=el(`<section class="glass pad"><h4>التنبيهات</h4><p class="muted">الأذان، وتنبيه قبل الصلاة، وأذكار الصباح والمساء والنوم، والأدعية. تعمل داخل تطبيق الهاتف.</p><div class="row"><button class="chip on" id="ntb">إعدادات التنبيهات</button></div></section>`);
+ nt.querySelector('#ntb').onclick=()=>modal('التنبيهات',b=>notifPanel(b));v.appendChild(nt);
  const sy=el(`<section class="glass pad"><h4>المزامنة</h4><p class="muted">${window.__syncUser?'مسجّلة باسم: '+esc(window.__syncUser):'احفظي تقدمك وملاحظاتك في حسابك لتجديه على أي جهاز.'}</p><div class="row"><button class="btn" id="syb">${window.__syncUser?'تسجيل الخروج':'الدخول بحساب Google'}</button></div><p class="muted" id="sym">${window.__syncMsg||''}</p></section>`);
  sy.querySelector('#syb').onclick=()=>{window.__syncMsg='';window.__syncUser?window.__signOut():window.__signIn()};v.appendChild(sy);
  const d=el(`<section class="glass pad"><h4>ضبط التاريخ الهجري (يوم)</h4><div class="row"><button class="chip" data-d="-1">−</button><b>${S.hijri}</b><button class="chip" data-d="1">+</button></div><p class="muted">${hijri()}</p><h4>ضبط المواقيت (دقائق) لتطابق مسجدك</h4><div class="adj">${NAMES.map((n,i)=>`<label>${n}<input type="number" aria-label="تعديل التاريخ الهجري" data-i="${i}" value="${S.adj[i]}"></label>`).join('')}</div></section>`);
@@ -15697,7 +15749,7 @@ function settings(v){document.querySelectorAll('#gear .udot').forEach(d=>d.remov
  const items=[
   {k:'look',ico:'sun',label:'المظهر',panel:p=>lookPanel(p)},
   {k:'font',ico:'pen',val:()=>({def:'الافتراضي',cairo:'Cairo',amiri:'Amiri'})[S.font]||'الافتراضي',label:'الخط',panel:p=>{const w=el('<div class="row fwrap"><button class="chip fopt" data-f="def" style="font-family:inherit">الافتراضي</button><button class="chip fopt" data-f="cairo" style="font-family:Cairo">Cairo — عصري</button><button class="chip fopt" data-f="amiri" style="font-family:Amiri">Amiri — كلاسيكي</button><button class="chip fopt" data-f="naskh" style="font-family:Noto Naskh Arabic">Noto Naskh — نسخ واضح</button></div>');w.querySelectorAll('.fopt').forEach(b=>{if((S.font||'def')===b.dataset.f)b.classList.add('on');b.onclick=()=>{S.font=b.dataset.f;save();render();w.querySelectorAll('.fopt').forEach(x=>x.classList.toggle('on',x===b))}});p.appendChild(w)}},
-  {k:'notif',ico:'wake',label:'التنبيهات',toggle:()=>S.notif!==false,act:async()=>{const on=S.notif===false;S.notif=on;save();const p=LNP();if(on){if(window.__pm)await scheduleReminders(window.__pm)}else if(p){try{await cancelReminders(p)}catch(e){}}render()}},
+  {k:'notif',ico:'wake',label:'التنبيهات',panel:p=>notifPanel(p)},
   {k:'kan',ico:'pen',label:'الكناشة',note:'الكناشة دفتر ملاحظات سريع: زر القلم في أعلى الصفحة يفتح لوحتها، تدوّنين فيها ما تريدين تذكّره من فائدة أو سؤال أثناء القراءة، وتجدين ما كتبتِه في تبويب «ملاحظاتي». تنويه: عند إيقافها يختفي زر القلم ولوحة الكناشة من الواجهة، ولا تُحذف ملاحظاتك، وتعود كما كانت عند تشغيلها.',toggle:()=>S.kan!==false,act:()=>{S.kan=S.kan===false;save();$('#pen').hidden=S.kan===false;const kn=$('#note');kn&&kn.remove();render()}},
   {k:'sync',ico:'globe',label:'تسجيل الدخول بحساب جوجل',g:true,panel:p=>{p.appendChild(el(`<p class="muted">${window.__syncUser?'مسجّلة باسم: '+esc(window.__syncUser):'احفظي تقدمك وملاحظاتك في حسابك لتجديه على أي جهاز.'}</p>`));const b=el(`<button class="btn">${window.__syncUser?'تسجيل الخروج':'الدخول بحساب Google'}</button>`);b.onclick=()=>{window.__syncMsg='';window.__syncUser?window.__signOut():window.__signIn()};p.appendChild(b);p.appendChild(el(`<p class="muted">${window.__syncMsg||''}</p>`))}},
   {k:'time',ico:'mosque',label:'ضبط التاريخ الهجري ومواقيت الصلاة',panel:p=>{const d=el(`<div><div class="row"><button class="chip" data-d="-1">−</button><b>${S.hijri}</b><button class="chip" data-d="1">+</button></div><p class="muted">${hijri()}</p><h4>ضبط المواقيت (دقائق) لتطابق مسجدك</h4><div class="adj">${NAMES.map((n,i)=>`<label>${n}<input type="number" aria-label="تعديل التاريخ الهجري" data-i="${i}" value="${S.adj[i]}"></label>`).join('')}</div></div>`);d.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{S.hijri=Math.max(-2,Math.min(2,S.hijri+ +b.dataset.d));save();render()});d.querySelectorAll('[data-i]').forEach(x=>x.onchange=()=>{S.adj[+x.dataset.i]=+x.value||0;save()});p.appendChild(d)}},
