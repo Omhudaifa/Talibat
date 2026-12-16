@@ -15666,6 +15666,32 @@ function openDrawer(){if(document.getElementById('drawer'))return;
 }
 function renderDrawer(){const b=document.getElementById('dbody');if(!b)return;b.innerHTML='';settings(b)}
 function closeDrawer(){const d=document.getElementById('drawer'),bd=document.getElementById('dbd');if(d)d.remove();if(bd)bd.remove();setOpen=null}
+const UPD_URL='https://omhudaifa.github.io/Talibat/app-version.json';
+function updatePanel(p){
+ const P=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.PrayerNotif;
+ if(!P||!NATIVE_APP()){p.appendChild(el('<p class="muted">التحديث داخل التطبيق متاح في نسخة الأندرويد فقط.</p>'));return}
+ const cur=el('<p class="muted">جارٍ قراءة رقم النسخة…</p>'),msg=el('<p class="muted"></p>'),btn=el('<button class="chip" type="button">التحقق من وجود تحديث</button>');
+ p.appendChild(cur);p.appendChild(btn);p.appendChild(msg);
+ let installed=null;
+ P.info().then(x=>{installed=Number(x.code);cur.textContent='النسخة الحالية: '+x.name+' ('+x.code+')'}).catch(()=>{cur.textContent='تعذر قراءة رقم النسخة'});
+ btn.onclick=async()=>{
+  msg.textContent='جارٍ التحقق…';btn.disabled=true;
+  try{
+   if(installed==null){installed=Number((await P.info()).code)}
+   const res=await fetch(UPD_URL+'?t='+Date.now(),{cache:'no-store'});const j=await res.json();
+   if(!(Number(j.code)>installed)){msg.textContent='أنت على أحدث نسخة.';btn.disabled=false;return}
+   msg.textContent='يوجد تحديث: '+(j.name||j.code)+'. اضغطي للتحديث.';
+   btn.textContent='تحديث الآن';btn.disabled=false;
+   btn.onclick=async()=>{
+    msg.textContent='جارٍ تحميل التحديث…';btn.disabled=true;
+    try{
+     const out=await P.installUpdate({url:j.url});
+     msg.textContent=out&&out.needsPermission?'اسمحي للتطبيق بتثبيت التحديثات، ثم اضغطي تحديث مرة أخرى.':'اتبعي شاشة التثبيت لإكمال التحديث.';
+    }catch(err){msg.textContent=(err&&err.message)||'تعذر التحديث';btn.disabled=false}
+   };
+  }catch(err){msg.textContent='تعذر التحقق، تحققي من الاتصال';btn.disabled=false}
+ };
+}
 function settings(v){document.querySelectorAll('#gear .udot').forEach(d=>d.remove());if(!v.closest('#drawer'))title(v,'الإعدادات');
  const items=[
   {k:'look',ico:'sun',label:'المظهر',panel:p=>lookPanel(p)},
@@ -15674,6 +15700,7 @@ function settings(v){document.querySelectorAll('#gear .udot').forEach(d=>d.remov
   {k:'kan',ico:'pen',label:'الكناشة',note:'الكناشة دفتر ملاحظات سريع: زر القلم في أعلى الصفحة يفتح لوحتها، تدوّنين فيها ما تريدين تذكّره من فائدة أو سؤال أثناء القراءة، وتجدين ما كتبتِه في تبويب «ملاحظاتي». تنويه: عند إيقافها يختفي زر القلم ولوحة الكناشة من الواجهة، ولا تُحذف ملاحظاتك، وتعود كما كانت عند تشغيلها.',toggle:()=>S.kan!==false,act:()=>{S.kan=S.kan===false;save();$('#pen').hidden=S.kan===false;const kn=$('#note');kn&&kn.remove();render()}},
   {k:'sync',ico:'globe',label:'تسجيل الدخول بحساب جوجل',g:true,panel:p=>{p.appendChild(el(`<p class="muted">${window.__syncUser?'مسجّلة باسم: '+esc(window.__syncUser):'احفظي تقدمك وملاحظاتك في حسابك لتجديه على أي جهاز.'}</p>`));const b=el(`<button class="btn">${window.__syncUser?'تسجيل الخروج':'الدخول بحساب Google'}</button>`);b.onclick=()=>{window.__syncMsg='';window.__syncUser?window.__signOut():window.__signIn()};p.appendChild(b);p.appendChild(el(`<p class="muted">${window.__syncMsg||''}</p>`))}},
   {k:'time',ico:'mosque',label:'ضبط التاريخ الهجري ومواقيت الصلاة',panel:p=>{const d=el(`<div><div class="row"><button class="chip" data-d="-1">−</button><b>${S.hijri}</b><button class="chip" data-d="1">+</button></div><p class="muted">${hijri()}</p><h4>ضبط المواقيت (دقائق) لتطابق مسجدك</h4><div class="adj">${NAMES.map((n,i)=>`<label>${n}<input type="number" aria-label="تعديل التاريخ الهجري" data-i="${i}" value="${S.adj[i]}"></label>`).join('')}</div></div>`);d.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{S.hijri=Math.max(-2,Math.min(2,S.hijri+ +b.dataset.d));save();render()});d.querySelectorAll('[data-i]').forEach(x=>x.onchange=()=>{S.adj[+x.dataset.i]=+x.value||0;save()});p.appendChild(d)}},
+  {k:'upd',ico:'globe',label:'التحقق من وجود تحديث',panel:p=>updatePanel(p)},
   {k:'offline',ico:'globe',label:'التحميل دون إنترنت',panel:p=>offlinePanel(p)},
   {k:'backup',ico:'copy',label:'نسخ احتياطي',panel:p=>{const e=el('<div><p class="muted">تقدمك محفوظ على هذا الجهاز فقط. انسخ النص واحفظه، ثم ألصقه هنا للاستعادة.</p><textarea rows="3" dir="ltr" aria-label="النسخة الاحتياطية"></textarea><div class="row"><button class="btn" id="bk">نسخ نسختي</button><button class="chip" id="rs">استعادة من النص</button></div><p class="muted" id="bkm"></p></div>');
    const box=e.querySelector('textarea'),msg=e.querySelector('#bkm');
