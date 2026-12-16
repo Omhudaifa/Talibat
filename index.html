@@ -15670,6 +15670,7 @@ const UPD_URL='https://omhudaifa.github.io/Talibat/app-version.json';
 function updatePanel(p){
  const P=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.PrayerNotif;
  if(!P||!NATIVE_APP()){p.appendChild(el('<p class="muted">التحديث داخل التطبيق متاح في نسخة الأندرويد فقط.</p>'));return}
+ if(typeof P.info!=='function'||typeof P.installUpdate!=='function'){p.appendChild(el('<p class="muted">ثبّتي أحدث نسخة من التطبيق أولاً، ثم أعيدي المحاولة.</p>'));return}
  const cur=el('<p class="muted">جارٍ قراءة رقم النسخة…</p>'),msg=el('<p class="muted"></p>'),btn=el('<button class="chip" type="button">التحقق من وجود تحديث</button>');
  p.appendChild(cur);p.appendChild(btn);p.appendChild(msg);
  let installed=null;
