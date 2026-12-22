@@ -14552,6 +14552,7 @@ async function hafsRender(pg,host){
 /* شريط الرواية أعلى صفحة المصحف: تبديل ورش/حفص، وتنزيل حفص للقراءة دون نت */
 function hafsBar(){const h=S.riw==='hafs';let b=`<button class="chip" id="mRiw" type="button">الرواية: ${h?'حفص':'ورش'}</button>`;
  if(h)b+=`<button class="chip${S.hafsDl?' on':''}" id="mHDl" type="button">${S.hafsDl?'محمّل دون نت ✓':'تنزيل للقراءة دون نت'}</button>`;
+ if(MU.listen)b+=`<button class="chip" id="mRecP" type="button">القارئ: ${RECS[mRecKey()].name.split(' · ')[0]} ⇄</button>`;
  return `<div class="mriw">${b}</div>`}
 /* ---------- مصحف ورش مع التلاوة (تجريبي) ----------
    النص: مجمع الملك فهد لورش. الصوت: تلاوة الحصري برواية ورش من مستودع QuranHolder (ملف لكل آية، ترقيم حفص).
@@ -14865,6 +14866,7 @@ function mushafFixed(v,mode){
  }
  mShowBar();mHL();mUpdPlay();
  document.getElementById('mBTaf').onclick=()=>mTafChoose(isM?'mth':'page');
+ if(!isM){const rp=document.getElementById('mRecP');if(rp)rp.onclick=()=>{const A2=mAudio();const was=!A2.paused&&!A2.ended;S.rec=RKEYS[(RKEYS.indexOf(mRecKey())+1)%RKEYS.length];save();A2.pause();MQ=null;MQi=0;if(was)mPlayAyah(MU.i<0?0:MU.i);render()}}
  if(!isM){const rw=document.getElementById('mRiw');if(rw)rw.onclick=()=>{S.riw=S.riw==='hafs'?'warsh':'hafs';save();render()};
   const hd=document.getElementById('mHDl');if(hd)hd.onclick=()=>{if(hd.dataset.busy)return;hd.dataset.busy='1';hafsDownloadAll((n,t)=>{hd.textContent='جارٍ التنزيل '+arNum(n)+' / '+arNum(t)}).then(()=>render()).catch(err=>{hd.textContent='تعذّر التنزيل، تحققي من الإنترنت ('+(err&&err.message||'')+')';delete hd.dataset.busy})}}
  document.getElementById('mBRep').onclick=()=>{if(REP)repStop();else mRepOpen()};
