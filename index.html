@@ -2030,6 +2030,43 @@ html.dark #view.home .hfix .fxa{background:linear-gradient(145deg,rgba(255,255,2
 .hfl{flex:1 1 0;display:flex;direction:rtl;justify-content:space-between;align-items:center;white-space:nowrap;min-height:0}
 .hfw{display:inline-block}
 .hfmsg{padding:24px 12px;text-align:center;direction:rtl}
+
+/* ===== واجهة زجاجية وخطوط وأيقونات أصغر (الثيم يحدد الألوان) ===== */
+.qlist .qrow{padding:9px 12px;border-radius:16px}
+.qlist .qc-t{font-size:13.5px;font-weight:700;letter-spacing:.1px}
+.qlist .qc-s{font-size:10.5px;opacity:.75}
+.qlist .qc-l{font-size:13px}
+.qcard.glass{background:linear-gradient(135deg,color-mix(in srgb,var(--c) 16%,rgba(255,255,255,.85)),rgba(255,255,255,.55));backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border:1px solid rgba(255,255,255,.6);box-shadow:0 8px 24px color-mix(in srgb,var(--c) 18%,transparent),inset 0 1px 0 rgba(255,255,255,.7)}
+.qhp{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.9),color-mix(in srgb,var(--c) 35%,#fff) 70%);color:var(--c);box-shadow:0 4px 14px color-mix(in srgb,var(--c) 35%,transparent),inset 0 1px 0 #fff}
+.qhp svg{width:15px;height:15px}
+.qseg{background:rgba(255,255,255,.5);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.6);border-radius:999px;padding:3px}
+.qseg .on{background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 70%,#fff));color:#fff;border-radius:999px;box-shadow:0 4px 14px color-mix(in srgb,var(--c) 40%,transparent)}
+.qsearch{background:rgba(255,255,255,.55);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.6);border-radius:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+html.dark .qcard.glass{background:linear-gradient(135deg,color-mix(in srgb,var(--c) 22%,rgba(20,20,28,.85)),rgba(20,20,28,.6));border-color:rgba(255,255,255,.1);box-shadow:0 8px 24px color-mix(in srgb,var(--c) 22%,transparent),inset 0 1px 0 rgba(255,255,255,.08)}
+html.dark .qseg,html.dark .qsearch{background:rgba(30,30,40,.55);border-color:rgba(255,255,255,.1)}
+
+/* شاشات الإعداد الأولي */
+.onb{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-left,0px)) 16px;box-sizing:border-box;font-size:14px}
+.onb-skin{position:absolute;inset:0;background:radial-gradient(120% 80% at 80% 0%,color-mix(in srgb,var(--c) 55%,#fff) 0%,transparent 55%),radial-gradient(90% 70% at 0% 100%,color-mix(in srgb,var(--g1,var(--c)) 60%,#fff) 0%,transparent 60%),linear-gradient(160deg,#fbf8ff,#f4efe6)}
+html.dark .onb-skin{background:radial-gradient(120% 80% at 80% 0%,color-mix(in srgb,var(--c) 45%,#000) 0%,transparent 55%),linear-gradient(160deg,#15141c,#0e0d13)}
+.onb-skip{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));inset-inline-start:16px;background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.7);border-radius:999px;padding:6px 14px;font:inherit;font-size:12.5px;color:var(--c);backdrop-filter:blur(10px)}
+.onb-card{position:relative;width:100%;max-width:360px;border-radius:28px;padding:28px 22px 22px;text-align:center;box-sizing:border-box;background:linear-gradient(150deg,rgba(255,255,255,.78),rgba(255,255,255,.45));backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);border:1px solid rgba(255,255,255,.75);box-shadow:0 24px 60px color-mix(in srgb,var(--c) 22%,transparent),inset 0 1px 0 rgba(255,255,255,.9)}
+html.dark .onb-card{background:linear-gradient(150deg,rgba(40,38,52,.8),rgba(24,23,32,.6));border-color:rgba(255,255,255,.12);box-shadow:0 24px 60px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.08)}
+.onb-ico{width:76px;height:76px;margin:0 auto 14px;border-radius:24px;display:grid;place-items:center;color:var(--c);background:radial-gradient(circle at 30% 25%,#fff,color-mix(in srgb,var(--c) 22%,#fff) 75%);box-shadow:0 10px 28px color-mix(in srgb,var(--c) 35%,transparent),inset 0 1px 0 #fff}
+.onb-ico svg{width:36px;height:36px}
+.onb-t{margin:0 0 8px;font-size:19px;font-weight:800;color:var(--fg,#222)}
+.onb-d{margin:0 0 18px;font-size:13px;line-height:1.8;color:var(--muted,#666);opacity:.9}
+.onb-acts{display:flex;flex-direction:column;gap:8px;align-items:stretch;min-height:44px}
+.onb-two{display:flex;gap:8px}
+.onb-two .onb-chip{flex:1}
+.onb-chip{border:1px solid color-mix(in srgb,var(--c) 30%,transparent);background:rgba(255,255,255,.6);color:var(--c);border-radius:999px;padding:9px 10px;font:inherit;font-size:12.5px;font-weight:600}
+.onb-chip.on{background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 70%,#fff));color:#fff;box-shadow:0 6px 16px color-mix(in srgb,var(--c) 35%,transparent);border-color:transparent}
+.onb-btn{border:0;border-radius:999px;padding:11px 14px;font:inherit;font-size:13px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 65%,#fff));box-shadow:0 8px 20px color-mix(in srgb,var(--c) 35%,transparent),inset 0 1px 0 rgba(255,255,255,.35)}
+.onb-link{border:0;background:none;color:var(--c);font:inherit;font-size:12.5px;padding:4px}
+.onb-dots{display:flex;gap:6px;justify-content:center;margin:18px 0 12px}
+.onb-dots span{width:7px;height:7px;border-radius:999px;background:color-mix(in srgb,var(--c) 22%,transparent)}
+.onb-dots span.on{width:22px;background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 60%,#fff))}
+.onb-next{width:100%;border:0;border-radius:18px;padding:13px;font:inherit;font-size:14px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 65%,#fff));box-shadow:0 12px 28px color-mix(in srgb,var(--c) 40%,transparent),inset 0 1px 0 rgba(255,255,255,.35)}
 </style></head><body>
 <div id="app"><div class="top"><button id="pen" class="glass" aria-label="الكناشة"></button></div><main id="view"></main><nav id="nav" class="glass"></nav></div>
 <script>const WF=[
@@ -21116,6 +21153,58 @@ function openRisala(){
  document.body.appendChild(ov); requestAnimationFrame(fit);
 }
 
+/* ---------- شاشات الإعداد الأولي ----------
+   تظهر مرة واحدة بعد إنشاء الملف الشخصي. الألوان من ثيم التطبيق (var(--c)). */
+const ONB_KEY='talib-onb-v1';
+const ONB_ICO={
+ book:'<path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13.5"/>',
+ pin:'<path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
+ bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
+ spark:'<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/>'
+};
+const ONB_SLIDES=[
+ {ico:'book',t:'رفيقك في كل وقت',d:'القرآن والأذكار ومواقيت الصلاة في مكان واحد، وتعمل بدون إنترنت.'},
+ {ico:'pin',t:'موقعك لمواقيت دقيقة',d:'نستخدم موقعك لحساب مواقيت الصلاة واتجاه القبلة فقط، ولا نشاركه مع أحد.',loc:true},
+ {ico:'bell',t:'الأذان في وقته',d:'نُسمعك الأذان عند دخول الوقت، ويمكنك إيقافه متى شئت.',adhan:true},
+ {ico:'spark',t:'تذكيرات يومية',d:'نذكّرك بالأذكار وآية اليوم في الأوقات التي تختارينها.',notif:true}
+];
+function onbHas(){try{return !!localStorage.getItem(ONB_KEY)}catch(e){return false}}
+function onbDone(){try{localStorage.setItem(ONB_KEY,'1')}catch(e){} const o=document.getElementById('onb');if(o)o.remove();render()}
+function onbShow(){
+ if(document.getElementById('onb'))return;
+ let i=0;
+ const o=document.createElement('div');o.id='onb';o.className='onb';
+ o.innerHTML='<div class="onb-skin"></div><button class="onb-skip" type="button">تخطي</button><div class="onb-card glass"></div>';
+ document.body.appendChild(o);
+ const card=o.querySelector('.onb-card');
+ const draw=()=>{
+  const s=ONB_SLIDES[i],last=i===ONB_SLIDES.length-1;
+  let act='';
+  if(s.loc)act='<button class="onb-btn" type="button" data-a="loc">حدّد موقعي</button>';
+  if(s.adhan)act='<div class="onb-two"><button class="onb-chip on" type="button" data-a="adhanOn">تفعيل الأذان</button><button class="onb-chip" type="button" data-a="adhanOff">إيقاف</button></div>';
+  if(s.notif)act='<button class="onb-btn" type="button" data-a="notif">السماح بالإشعارات</button><button class="onb-link" type="button" data-a="later">ليس الآن</button>';
+  card.innerHTML=
+   '<div class="onb-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+ONB_ICO[s.ico]+'</svg></div>'+
+   '<h2 class="onb-t">'+s.t+'</h2><p class="onb-d">'+s.d+'</p>'+
+   '<div class="onb-acts">'+act+'</div>'+
+   '<div class="onb-dots">'+ONB_SLIDES.map((_,k)=>'<span class="'+(k===i?'on':'')+'"></span>').join('')+'</div>'+
+   '<button class="onb-next" type="button">'+(last?'ابدأ':'التالي')+'</button>';
+  card.querySelector('.onb-next').onclick=()=>{if(last)return onbDone();i++;draw()};
+  card.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>act_(b.dataset.a,b));
+ };
+ const act_=(a,b)=>{
+  if(a==='loc'){if(!navigator.geolocation){b.textContent='المتصفح لا يدعم تحديد الموقع';return}
+   b.textContent='جارٍ تحديد الموقع…';
+   navigator.geolocation.getCurrentPosition(p=>{try{S.user.city={n:'موقعي',lat:+p.coords.latitude.toFixed(3),lng:+p.coords.longitude.toFixed(3)};save()}catch(e){}b.textContent='تم تحديد الموقع ✓'},()=>{b.textContent='لم يُسمح بتحديد الموقع، يمكنك تحديده لاحقاً'},{timeout:12000})}
+  if(a==='adhanOn'||a==='adhanOff'){S.adhan=a==='adhanOn';save();card.querySelectorAll('.onb-chip').forEach(c=>c.classList.toggle('on',(c.dataset.a==='adhanOn')===S.adhan))}
+  if(a==='notif'){try{if('Notification' in window){Notification.requestPermission().then(()=>draw()).catch(()=>draw())}}catch(e){}}
+  if(a==='later'){card.querySelector('.onb-next').click()}
+ };
+ o.querySelector('.onb-skip').onclick=onbDone;
+ draw();
+}
+/* تظهر بعد إنشاء الملف الشخصي فقط، ومرة واحدة */
+setTimeout(()=>{try{if(S.user&&!onbHas()&&!document.getElementById('onb'))onbShow()}catch(e){}},900);
 </script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
