@@ -1,5 +1,5 @@
 // يحفظ الصفحة والمكتبات عند أول فتح، ليعمل التطبيق دون إنترنت
-const C='talib-cache-v2';
+const C='talib-cache-v3';
 // تثبيت الخطوط الزخرفية مع التطبيق (يحتاج اتصالًا مرة واحدة)، لتبقى ظاهرة دون نت
 const FONT_CSS='https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;500;600;700&family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700&family=Fustat:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;700&display=swap';
 self.addEventListener('install',e=>e.waitUntil((async()=>{
@@ -38,7 +38,7 @@ self.addEventListener('fetch',e=>{
     const c=await caches.open(C);
     const home=self.registration.scope+'index.html';
     try{
-      const r=await fetch(req);
+      const r=await fetch(req,req.mode==='navigate'?{cache:'no-cache'}:undefined);
       if(r&&(r.ok||r.type==='opaque')){
         c.put(req,r.clone());
         if(req.mode==='navigate')c.put(home,r.clone());
