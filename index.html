@@ -15814,7 +15814,7 @@ const sp=document.getElementById('mSpd');if(sp)sp.onclick=()=>{const L=[1,1.25,1
  document.getElementById('mAyPrev').onclick=()=>mAyStep(-1);
  document.getElementById('mAyNext').onclick=()=>mAyStep(1);
 }
-function mushafPage(v){mushafFixed(v,'page')}
+function mushafPage(v){warshView(v)}
 /* اختيار التفسير ثم الانتقال مباشرة لصفحته */
 function mTafChoose(from){modal('التفسير',(b,close)=>{[['muyassar','تفسير الميسر'],['saadi','تفسير السعدي']].forEach(([k,lab])=>{const t=el(`<button class="mmtaf" type="button"><span>${lab}</span></button>`);t.onclick=()=>{MU.tf=k;MU.tafFrom=from;MU.mode=from;MU.view='tafsir';MU.bar=false;mStop();close();render();$('#view').scrollTop=0};b.appendChild(t)})})}
 /* صفحة التفسير: آيات الصفحة أو الثمن بخط القرآن وتحت كل آية تفسيرها */
@@ -15886,13 +15886,22 @@ document.addEventListener('click',e=>{const f=e.target.closest&&e.target.closest
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#mTafTop'))mTafChoose('page')});
 function wmodeFor(pg){return pg<=2?'color':'plain'}
 function mFrameSrc(pg){return pg===1?MUSH_FRAME_F1:pg===2?MUSH_FRAME_F2:MUSH_FRAME}
-function mushafView(v){
- const view=MU.view||'list';
- if(view==='tafsir'){tafsirView(v);return}
- if(view==='mth'){mushafFixed(v,'mth');return}
- if(view==='page'){mushafFixed(v,'page');return}
- if(view==='listen'){listenView(v);return}
- mSurahList(v);
+function mushafView(v){warshView(v)}
+/* المصحف المجود (mushaf.html): يحل محل المصاحف السابقة */
+let WV=0;/* 0 = فهرس السور، وإلا رقم الصفحة المفتوحة */
+function warshView(v){
+ if(typeof mStop==='function')mStop();
+ if(!WV){
+  const list=el('<div class="slist qlist"></div>');
+  [['الفاتحة',1,7],['البقرة',2,285]].forEach(([name,pg,count],i)=>{
+   const c=el(`<button type="button" class="card wsur" style="display:flex;justify-content:space-between;align-items:center;width:100%;min-height:60px;margin:8px 0;font:inherit;color:inherit;cursor:pointer"><b>${i+1}. سورة ${name}</b><span class="muted">${count} آية</span></button>`);
+   c.onclick=()=>{WV=pg;render();$('#view').scrollTop=0};list.appendChild(c)});
+  v.appendChild(list);return}
+ const bk=el('<button class="chip backx" type="button" aria-label="رجوع"><span class="bk-o">×</span></button>');
+ bk.onclick=()=>{WV=0;render()};v.appendChild(bk);
+ const f=document.createElement('iframe');f.src='mushaf.html#'+WV;f.title='مصحف ورش المجود';f.allow='autoplay';
+ f.style.cssText='display:block;width:100%;height:calc(100vh - 180px);height:calc(100dvh - 180px);border:0;border-radius:14px';
+ v.appendChild(f);
 }
 /* مصحف اليوم: يعرض من المصحف الحفصي الآيات المطلوبة اليوم فقط */
 function todayMushBtn(units){const only=units.map(u=>[TH[u][0],TH[u][1],TH[u][3]]);const b=el(`<button class="chip mbtn" type="button">${ic('mushaf',16)} <span>المصحف المثمن</span></button>`);
@@ -20913,7 +20922,7 @@ function render(){applyLang();document.body.classList.remove('no-nav');if(typeof
  {const nv=$('#nav');let pill=nv.querySelector('.navpill');if(!pill){pill=document.createElement('i');pill.className='navpill';pill.setAttribute('aria-hidden','true');nv.prepend(pill)}
   nv.querySelectorAll('button').forEach(b=>b.remove());
   NAV().forEach(n=>{const b=document.createElement('button');b.className=(n[0]===page||(page==='mushaf'&&n[0]==='hifz')?'on':'')+(n[0]==='home'?' hz':'');b.dataset.p=n[0];b.setAttribute('aria-label',n[1]);b.innerHTML=(n[0]==='profile'?profNavIcon():ic(n[2],n[0]==='home'?26:22))+'<span>'+n[1]+'</span>';
-    b.onclick=()=>{const p=b.dataset.p;if(p==='hifz'&&page!=='hifz'){hLand=false;hv='mush';MU.view='list';hp=0;ms2=0;hPS=false}if(p==='settings'){openDrawer();return}if(p==='profile'){openDrawer();stGo('profile');return}if(p===page)resetTab(p);else if(p==='mushaf')resetTab(p);go(p)};nv.appendChild(b)});
+    b.onclick=()=>{const p=b.dataset.p;if(p==='hifz'){hLand=false;hv='mush';WV=0;MU.view='list';hp=0;ms2=0;rvOpen=false;pick=false;hPS=false}if(p==='settings'){openDrawer();return}if(p==='profile'){openDrawer();stGo('profile');return}if(p===page&&p!=='hifz')resetTab(p);else if(p==='mushaf')resetTab(p);go(p)};nv.appendChild(b)});
   requestAnimationFrame(navPill)}
  const v=$('#view');v.innerHTML='';v.className=page==='home'?'home':'';
  ({home,zad:zadPage,mushaf:mushafView,hifz,quiz,settings:()=>{},azkar,harvest,art:artPage,videos:videosPage,tawasul:tawasulPage}[page])(v);}
@@ -21188,7 +21197,7 @@ function hifzLanding(v){
 /* الأيقونات الأربع المصممة، بالترتيب: المصحف ثم الحفظ ثم المراجعة ثم المتون */
 const HIFZ_ICONS=[['mush','المصحف','mushaf'],['memo','الحفظ','hifz'],['review','المراجعة','muraja'],['mutun','المتون','mutun']];
 function hifz(v){const inPlan=!!hp||(hv==='memo'&&!!ms2&&!!S.cur&&S.cur.s===ms2)||(hv==='review'&&rvOpen&&!!S.rv);
- const tabs=el('<div class="tabsic"></div>');HIFZ_ICONS.forEach(([k,lab,img])=>{const b=ibtn(img,lab,'ibtn hli'+(hv===k?' on':''));b.onclick=()=>{hv=k;hLand=false;rs=0;ms2=0;pick=false;if(k==='mush')mRestoreSaved();render()};tabs.appendChild(b)});if(!inPlan&&!hLand&&hv!=='mush')v.appendChild(tabs);
+ const tabs=el('<div class="tabsic"></div>');HIFZ_ICONS.forEach(([k,lab,img])=>{const b=ibtn(img,lab,'ibtn hli'+(hv===k?' on':''));b.onclick=()=>{hv=k;WV=0;hLand=false;rs=0;ms2=0;pick=false;if(k==='mush')mRestoreSaved();render()};tabs.appendChild(b)});if(!inPlan&&!hLand&&(hv!=='mush'||!WV))v.appendChild(tabs);
  if(!inPlan&&hLand){hifzLanding(v);return}
  if(!inPlan&&hv!=='mush'){const bk=el('<button class="chip backx" aria-label="رجوع"><span class="bk-o">×</span></button>');bk.onclick=()=>{hLand=true;render();$('#view').scrollTop=0};v.insertBefore(bk,v.firstChild)}
  (({memo,review,mutun,tree,mush:mushafPage})[hv]||memo)(v)}

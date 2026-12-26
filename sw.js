@@ -10,7 +10,7 @@ self.addEventListener('install',e=>e.waitUntil((async()=>{
     if(pr.ok){const pc=await caches.open(C);await pc.put(sc,pr.clone());await pc.put(sc+'index.html',pr.clone())}
   }catch(err){}
   // ملفات التطبيق المحلية: التفسير والصور والصوت، لتعمل كلها دون إنترنت
-  const LOCAL=['tafsir/muyassar.js','tafsir/saadi.js','audio/adhan-1.m4a','img/home-figure.png','img/home-figure2.png','img/home-placard-dark-preview.png','img/preview-dark.jpg','img/preview.jpg','img/preview2.jpg'];
+  const LOCAL=['mushaf.html','tafsir/muyassar.js','tafsir/saadi.js','audio/adhan-1.m4a','img/home-figure.png','img/home-figure2.png','img/home-placard-dark-preview.png','img/preview-dark.jpg','img/preview.jpg','img/preview2.jpg'];
   try{
     const sc=self.registration.scope,lc=await caches.open(C);
     await Promise.all(LOCAL.map(async f=>{try{const r=await fetch(sc+f,{cache:'no-store'});if(r.ok)await lc.put(sc+f,r.clone())}catch(e){}}));
