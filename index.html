@@ -2893,6 +2893,14 @@ body.no-nav #view .mpv{margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0
 .twform{display:flex;gap:6px;align-items:center}
 .twform input{flex:1;background:var(--bg,#fdf6f8);color:inherit;border:1px solid var(--line,#f0dbe3);border-radius:10px;padding:8px 10px;font:inherit}
 .twempty{text-align:center;padding:30px 0}
+
+/* تواصل: الخيار المختار بلون الثيم وتوهّج خفيف، والخط ينزلق إليه */
+.twtabs{position:relative;direction:rtl}
+.twt{transition:color .3s,filter .3s}
+.twt svg{transition:transform .3s}
+.twt.on{color:var(--c,#c2185b);border-bottom-color:transparent;font-weight:700;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--c,#c2185b) 55%,transparent))}
+.twt.on svg{transform:scale(1.08)}
+.twind{position:absolute;bottom:0;height:3px;width:calc(33.333% - 28px);border-radius:3px 3px 0 0;background:var(--c,#c2185b);transition:right .32s cubic-bezier(.2,.8,.2,1);pointer-events:none}
 </style></head><body>
 <div id="app"><div class="top"><button id="pen" class="glass" aria-label="الكناشة"></button></div><main id="view"></main><nav id="nav" class="glass"></nav></div>
 <script>const WF=[
@@ -23659,14 +23667,23 @@ function twTime(t){if(!t)return '';const m=Math.round((Date.now()-t)/60000);if(m
 function tawasulPage(v){
  v.classList.add('twpage');
  if(TW.unsub){try{TW.unsub()}catch(e){}TW.unsub=null}
- const nav=el(`<nav class="twtabs" role="tablist">
-  <button class="twt" data-t="prof" type="button">${ic('user',20)}<span>الملف الشخصي</span></button>
-  <button class="twt" data-t="chat" type="button">${ic('twmsg',20)}<span>الدردشة</span></button>
-  <button class="twt${TW.tab==='feed'?' on':''}" data-t="feed" type="button">${ic('tawasul',20)}<span>المنشورات</span></button>
+ const ORDER=['feed','chat','prof'];
+ const nav=el(`<nav class="twtabs" role="tablist"><span class="twind"></span>
+  <button class="twt${TW.tab==='feed'?' on':''}" data-t="feed" type="button">${ic('tawasul',22)}<span>المنشورات</span></button>
+  <button class="twt" data-t="chat" type="button">${ic('twmsg',22)}<span>الدردشة</span></button>
+  <button class="twt${TW.tab==='prof'?' on':''}" data-t="prof" type="button">${ic('user',22)}<span>الملف الشخصي</span></button>
  </nav>`);
+ const ind=nav.querySelector('.twind');
+ const slide=t=>{const k=ORDER.indexOf(t);if(ind)ind.style.right='calc('+(k*100/3)+'% + 14px)'};
+ slide(TW.tab);
  nav.querySelectorAll('.twt').forEach(b=>{b.onclick=()=>{
-  if(b.dataset.t==='chat'){frOpenInbox();return}
-  TW.tab=b.dataset.t;render();$('#view').scrollTop=0}});
+  const t=b.dataset.t;
+  if(t==='chat'){frOpenInbox();return}
+  if(t===TW.tab)return;
+  TW.tab=t;
+  nav.querySelectorAll('.twt').forEach(x=>x.classList.toggle('on',x===b));
+  slide(t);
+  setTimeout(()=>{render();$('#view').scrollTop=0},320)}});
  v.appendChild(nav);
  const body=el('<div class="twbody"></div>');v.appendChild(body);
  if(TW.tab==='prof'){profilePanel(body);return}
