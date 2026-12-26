@@ -2978,6 +2978,22 @@ body.no-nav #view .mpv{margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0
 .hub-chatwrap .hub-form textarea{border:0;border-radius:18px;background:rgba(255,255,255,.1);color:#fff;padding:9px 12px;font:inherit;font-size:12px;max-height:110px}
 .hub-chatwrap .hub-form textarea::placeholder{color:rgba(255,255,255,.5)}
 .hub-chatwrap .hub-form .btn{background:linear-gradient(120deg,#248A52,#257287);color:#fff;border:0;border-radius:18px;padding:9px 16px;font-size:12px;box-shadow:none}
+
+/* الدردشة العامة: الألوان والخلفية حسب ثيم التطبيق */
+.hub-chatwrap{background:color-mix(in srgb,var(--c) 10%,var(--card,#fff));box-shadow:0 5px 30px color-mix(in srgb,var(--c) 18%,transparent);color:inherit}
+.hub-chatwrap .hub-msgs{color:inherit}
+.hub-chatwrap .hub-av{border-color:color-mix(in srgb,var(--c) 35%,transparent)}
+.hub-chatwrap .hub-bub{background:var(--card,#fff);color:inherit;text-shadow:none;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.hub-chatwrap .hub-mh{color:color-mix(in srgb,currentColor 55%,transparent)}
+.hub-chatwrap .hub-mh b{color:inherit}
+.hub-chatwrap .hub-q{background:color-mix(in srgb,var(--c) 12%,transparent)}
+.hub-chatwrap .hub-m.mine .hub-bub{background:linear-gradient(120deg,var(--c),color-mix(in srgb,var(--c) 70%,#000));color:#fff}
+.hub-chatwrap .hub-m.mine .hub-mh,.hub-chatwrap .hub-m.mine .hub-mh b{color:rgba(255,255,255,.85)}
+.hub-chatwrap .hub-rbar{background:color-mix(in srgb,var(--c) 10%,var(--card,#fff));color:inherit}
+.hub-chatwrap .hub-form{background:color-mix(in srgb,var(--c) 8%,var(--card,#fff))}
+.hub-chatwrap .hub-form textarea{background:var(--card,#fff);color:inherit;border:1px solid color-mix(in srgb,var(--c) 22%,transparent)}
+.hub-chatwrap .hub-form textarea::placeholder{color:color-mix(in srgb,currentColor 50%,transparent)}
+.hub-chatwrap .hub-form .btn{background:var(--c);color:#fff}
 </style></head><body>
 <div id="app"><div class="top"><button id="pen" class="glass" aria-label="الكناشة"></button></div><main id="view"></main><nav id="nav" class="glass"></nav></div>
 <script>const WF=[
