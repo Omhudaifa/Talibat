@@ -2868,97 +2868,6 @@ body.no-nav #view .mpv{margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0
 /* شريط العلامة: خارج الكتابة إلى أقصى اليسار */
 .mstage .mribbon-img{inset-inline-end:0!important;top:0!important;z-index:9}
 
-/* ===== تواصل ===== */
-.twtabs{display:flex;background:linear-gradient(135deg,#fff8fb,#f7e4ed);border-radius:0 0 20px 20px;box-shadow:0 5px 18px #c7799e20;padding:8px 6px;margin-bottom:12px;direction:rtl}
-.twt{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;font-size:12px;color:#a58a9b;background:transparent;border-bottom:2px solid transparent}
-.twt.on{color:#b45f8b;border-bottom-color:#b45f8b;font-weight:700}
-.twpage .twbody{padding-bottom:90px}
-.twcard{background:var(--card,#fff);border:1px solid var(--line,#f0dbe3);border-radius:14px;padding:14px;margin-bottom:12px}
-.twh{display:flex;align-items:center;gap:10px;margin-bottom:8px}
-.twh small{display:block;font-size:12px;color:var(--muted,#8a6a78)}
-.twav{width:40px;height:40px;border-radius:50%;background:#fbe4ec;color:#b45f8b;display:grid;place-items:center;font-weight:700;flex:0 0 auto}
-.twbadge{font-size:11px;background:#fbe4ec;color:#b45f8b;border-radius:999px;padding:0 8px;margin-inline-start:6px}
-.twtxt{white-space:pre-wrap;margin:6px 0 10px}
-.twstat{font-size:12px;color:var(--muted,#8a6a78)}
-.twacts{display:flex;gap:6px;border-top:1px solid var(--line,#f0dbe3);margin-top:8px;padding-top:8px}
-.twact{flex:1;padding:8px;border-radius:10px;color:var(--muted,#8a6a78);font-weight:600}
-.twact.on{color:#c2185b}
-.twact:hover{background:#fbe4ec}
-.twadd{position:fixed;bottom:calc(var(--navh,84px) + 14px);left:16px;width:58px;height:58px;border-radius:20px;background:linear-gradient(135deg,#d78caf,#a95e87);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px #b56a944d;border:1px solid #ffffff60;z-index:50}
-.twadd:active{transform:scale(.92)}
-.twta{width:100%;min-height:120px;background:var(--bg,#fdf6f8);color:inherit;border:1px solid var(--line,#f0dbe3);border-radius:10px;padding:8px 10px;font:inherit}
-.twsend{background:#c2185b;color:#fff;border-radius:10px;padding:8px 14px;font-weight:600;margin-top:8px}
-.twcms{display:grid;gap:8px;margin-bottom:10px}
-.twcm{background:var(--bg,#fdf6f8);border-radius:10px;padding:8px 10px;font-size:14px}
-.twform{display:flex;gap:6px;align-items:center}
-.twform input{flex:1;background:var(--bg,#fdf6f8);color:inherit;border:1px solid var(--line,#f0dbe3);border-radius:10px;padding:8px 10px;font:inherit}
-.twempty{text-align:center;padding:30px 0}
-
-/* تواصل: الخيار المختار بلون الثيم وتوهّج خفيف، والخط ينزلق إليه */
-.twtabs{position:relative;direction:rtl}
-.twt{transition:color .3s,filter .3s}
-.twt svg{transition:transform .3s}
-.twt.on{color:var(--c,#c2185b);border-bottom-color:transparent;font-weight:700;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--c,#c2185b) 55%,transparent))}
-.twt.on svg{transform:scale(1.08)}
-.twind{position:absolute;bottom:0;height:3px;width:calc(33.333% - 28px);border-radius:3px 3px 0 0;background:var(--c,#c2185b);transition:right .32s cubic-bezier(.2,.8,.2,1);pointer-events:none}
-
-/* تواصل: صورة الناشرة، وأيقونات الإجراءات فقط */
-.twav img{width:100%;height:100%;object-fit:cover;border-radius:50%}
-.twacts{justify-content:space-around;align-items:center}
-.twact{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;color:var(--muted,#8a6a78)}
-.twact svg{width:22px;height:22px}
-.twact.on{color:#c2185b}
-.twn{font-size:13px;font-weight:600}
-/* تواصل: بلا أطر حول الأزرار، والخيار المختار بلا صندوق */
-.twpage .twt,.twpage .twact{border:0!important;box-shadow:none!important;background:transparent!important;border-radius:0!important;min-height:0}
-.twpage .twact{border-radius:10px!important}
-.twpage .twact:hover{background:#fbe4ec!important}
-.twpage .twt.on{border:0!important}
-.twpage .twt{border-bottom:2px solid transparent!important}
-.twpage .twt.on{border-bottom-color:transparent!important}
-
-/* From Uiverse.io by vinodjangid07 - https://uiverse.io/vinodjangid07/rude-pig-44
-   MIT License, Copyright (c) vinodjangid07 (Vinod Jangid) */
-.twnav{position:relative;width:fit-content;margin:12px auto 16px;display:flex;align-items:center;justify-content:center;gap:30px;background:#fff;padding:15px 20px;border-radius:50px;direction:rtl;box-shadow:0 6px 18px #c7799e20}
-.twnav .twt{position:relative;z-index:1;flex:none;display:flex;align-items:center;justify-content:center;width:50px;height:50px;padding:13px;margin:0;border:0!important;border-radius:50%!important;background:#fcfcfc!important;color:#3a2430;cursor:pointer;transition:background-color .3s,color .3s;font-size:0;box-shadow:none!important;filter:none!important}
-.twnav .twt:hover{background:#dfdfdf!important}
-.twnav .twt svg{width:100%;height:100%;display:block}
-.twnav .twt.on{color:var(--c,#c2185b);background:transparent!important}
-.twnav .twt.on svg{filter:drop-shadow(0 0 5px color-mix(in srgb,var(--c,#c2185b) 60%,transparent))}
-.twnav .twind{position:absolute;top:15px;width:50px;height:50px;border-radius:50%;background:color-mix(in srgb,var(--c,#c2185b) 14%,#fff);transition:right .32s cubic-bezier(.2,.8,.2,1);pointer-events:none;z-index:0}
-
-/* From Uiverse.io by aadium - https://uiverse.io/aadium/black-eel-56
-   MIT License, Copyright (c) aadium (Aadi Umrani) */
-.twcard-pf{width:min(100%,260px);min-height:200px;margin:12px auto 16px;border-radius:2em;padding:10px;text-align:center;background-color:#191919;box-shadow:5px 5px 30px rgb(4,4,4),-5px -5px 30px rgb(57,57,57);box-sizing:border-box}
-.twcard-pf .pf-av{width:100px;height:100px;margin:20px auto 0;border-radius:5em;overflow:hidden;background:transparent}
-.twcard-pf .pf-av img{width:100%;height:100%;object-fit:cover;border-radius:50%}
-.twcard-pf .pfp{width:100%;height:100%;border-radius:35em;color:#fff}
-.twcard-pf .pf-name{color:#fff;font-family:'Lucida Sans','Lucida Sans Regular','Lucida Grande','Lucida Sans Unicode',Geneva,Verdana,sans-serif;padding:15px;font-size:20px;margin-top:10px}
-.twcard-pf .pf-name p{margin:0}
-
-/* From Uiverse.io by Manish-Tamang - https://uiverse.io/Manish-Tamang/cold-tiger-81
-   MIT License, Copyright (c) Manish-Tamang (Manish Tamang) — بطاقة فاتحة للمنشورات */
-.twpage .twcard{width:100%;max-width:520px;margin:0 auto 16px;background:#fff;border-radius:12px;box-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);overflow:hidden;color:#1f2937;box-sizing:border-box;border:0}
-.twpage .twhead{display:flex;justify-content:space-between;align-items:center;padding:16px 24px}
-.twpage .twh{display:flex;gap:16px;align-items:center}
-.twpage .twav{width:48px;height:48px;border-radius:50%;background:#fbe4ec;color:#c2185b;display:grid;place-items:center;font-weight:700;overflow:hidden;flex:0 0 auto}
-.twpage .twav img{width:100%;height:100%;object-fit:cover}
-.twpage .twname{font-size:18px;font-weight:700;color:#111827}
-.twpage .twtime{font-size:14px;color:#6b7280}
-.twpage .twbadge{font-size:11px;background:#fbe4ec;color:#c2185b;border-radius:999px;padding:0 8px;margin-inline-start:6px;font-weight:600}
-.twpage .twdots{width:40px;height:40px;border-radius:6px;display:grid;place-items:center;color:#6b7280;background:transparent}
-.twpage .twdots:hover{background:#f3f4f6}
-.twpage .twbodytxt{padding:0 24px 16px}
-.twpage .twtxt{margin:0;font-size:14px;line-height:1.7;color:#374151;white-space:pre-wrap}
-.twpage .twfoot{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px;border-top:1px solid #e5e7eb}
-.twpage .twgrp{display:flex;align-items:center;gap:16px}
-.twpage .twact{display:inline-flex;align-items:center;gap:6px;padding:4px;color:#6b7280;background:transparent;border:0;border-radius:6px}
-.twpage .twact:hover{background:#f3f4f6;color:#374151}
-.twpage .twact.on{color:#c2185b}
-.twpage .twact svg{width:18px;height:18px}
-.twpage .twn{font-size:13px;font-weight:600}
-.twpage .twdots,.twpage .twfoot .twact{border:0!important;box-shadow:none!important;outline:none}
-
 /* From Daily UI #013: Direct Messaging — Fabio Ottaviani (supah), https://codepen.io/supah/pen/jqOBqp
    MIT License, Copyright (c) 2026 Fabio Ottaviani — تنسيق فقاعات الدردشة العامة وحقل الإرسال، مع إبقاء منطق الدردشة الحقيقي */
 .hub-chatwrap{background:rgba(0,0,0,.5);border-radius:20px;box-shadow:0 5px 30px rgba(0,0,0,.2);overflow:hidden;padding:0;gap:0;color:#fff}
@@ -2994,6 +2903,109 @@ body.no-nav #view .mpv{margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0
 .hub-chatwrap .hub-form textarea{background:var(--card,#fff);color:inherit;border:1px solid color-mix(in srgb,var(--c) 22%,transparent)}
 .hub-chatwrap .hub-form textarea::placeholder{color:color-mix(in srgb,currentColor 50%,transparent)}
 .hub-chatwrap .hub-form .btn{background:var(--c);color:#fff}
+/* ===== تواصل: القالب الرئيسي (من ملف tawasul_ui_prototype_1) ===== */
+/* ===== تواصل: القالب الرئيسي (من ملف tawasul_ui_prototype_1) ===== */
+.tw-app{
+  --wine:#542d39;--wine2:#713e50;--rose:#c98791;--rose2:#e5b7b8;
+  --cream:#fff6f0;--ink:#452b32;--muted:#96747a;--line:rgba(255,255,255,.62);
+  --glass:rgba(255,246,242,.58);--shadow:0 12px 30px rgba(80,39,52,.12);
+}
+.tw-app *{box-sizing:border-box}
+.tw-app{margin:0;min-height:100vh;font-family:'Tajawal',sans-serif;color:var(--ink);
+ background:radial-gradient(ellipse at 15% 8%,#f8dadd 0,transparent 36%),
+ radial-gradient(ellipse at 90% 40%,#e9c1c2 0,transparent 38%),
+ linear-gradient(145deg,#f9e9e4,#e8c6c6 55%,#f6e6df);padding:22px 12px 110px}
+.tw-app button{font:inherit;cursor:pointer;border:0;color:inherit}
+.tw-app .app{max-width:480px;margin:auto;min-height:850px;position:relative;padding:15px 15px 24px;
+ border:1px solid rgba(255,255,255,.7);border-radius:34px;background:rgba(255,245,240,.23);
+ box-shadow:0 22px 65px rgba(80,39,52,.15);backdrop-filter:blur(15px);overflow:hidden}
+.tw-app .top-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;padding:2px 0 19px}
+.tw-app .top-tab{height:58px;border-radius:19px;background:rgba(255,248,245,.43);border:1px solid rgba(255,255,255,.66);
+ display:flex;align-items:center;justify-content:center;gap:8px;color:#704b55;font-weight:700;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.7);transition:.2s}
+.tw-app .top-tab svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8}
+.tw-app .top-tab.active{background:linear-gradient(135deg,#713d50,#542d39);color:#fff1e9;box-shadow:0 7px 18px #79485845,inset 0 1px 0 #ffffff40}
+.tw-app .view{display:none;animation:appear .28s ease}
+.tw-app .view.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.tw-app .composer{display:flex;align-items:center;gap:12px;padding:13px 15px;border-radius:22px;
+ background:var(--glass);border:1px solid var(--line);box-shadow:var(--shadow);margin-bottom:17px}
+.tw-app .avatar{width:43px;height:43px;flex:none;border-radius:50%;display:grid;place-items:center;
+ background:linear-gradient(145deg,#f1d2d0,#a96c7c);color:white;font-size:20px;border:2px solid #fff9}
+.tw-app .composer-text{color:#9a777d;font-size:14px;flex:1}
+.tw-app .mini-action{background:#f4d9d8;color:#794956;border-radius:14px;padding:9px 13px;font-weight:700}
+.tw-app .post, .tw-app .message, .tw-app .profile-card, .tw-app .friends-card{background:var(--glass);border:1px solid var(--line);border-radius:23px;
+ box-shadow:var(--shadow);backdrop-filter:blur(13px)}
+.tw-app .post{overflow:hidden;margin-bottom:16px}
+.tw-app .post-head{display:flex;align-items:center;gap:10px;padding:14px 15px}
+.tw-app .post-head .who{flex:1}
+.tw-app .name{font-weight:800;font-size:15px}
+.tw-app .time{font-size:11px;color:var(--muted);margin-top:3px}
+.tw-app .more{background:transparent;color:#926d76;font-size:23px;padding:0 4px}
+.tw-app .post-body{padding:0 16px 14px;line-height:1.9;font-size:14px}
+.tw-app .quote-art{margin:0 13px 13px;border-radius:17px;min-height:180px;padding:25px 20px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+ background:radial-gradient(circle at 80% 15%,#fff8edaa,transparent 38%),linear-gradient(135deg,#704252,#a96d79 60%,#d7a6a4);color:#fff5eb}
+.tw-app .quote-art .quran{font-family:'Amiri',serif;font-size:27px;line-height:1.8}
+.tw-app .quote-art small{margin-top:8px;color:#f8ded4}
+.tw-app .post-actions{display:flex;justify-content:space-around;padding:11px 8px;border-top:1px solid #ffffff9c;color:#815b65;font-size:13px}
+.tw-app .post-actions button{background:none;display:flex;align-items:center;gap:6px}
+.tw-app .post-actions svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8}
+.tw-app .messages-switch{display:flex;gap:8px;margin:2px 0 15px;padding:5px;background:#ffffff55;border:1px solid #ffffff9c;border-radius:18px}
+.tw-app .pill{flex:1;padding:11px;border-radius:14px;background:transparent;color:#805b64;font-weight:700}
+.tw-app .pill.active{background:linear-gradient(135deg,#713d50,#542d39);color:#fff4ed;box-shadow:0 5px 13px #713d5030}
+.tw-app .message{display:flex;align-items:center;gap:12px;padding:13px;margin-bottom:11px}
+.tw-app .message .details{flex:1;min-width:0}
+.tw-app .preview{font-size:13px;color:#94747b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:5px}
+.tw-app .msg-meta{display:flex;flex-direction:column;align-items:center;gap:7px;color:#9c7b82;font-size:11px}
+.tw-app .unread{width:21px;height:21px;border-radius:50%;display:grid;place-items:center;background:#a94863;color:white;font-weight:700}
+.tw-app .group-avatar{background:linear-gradient(135deg,#6d4351,#bd8790)}
+.tw-app .new-chat{width:100%;margin-top:7px;padding:15px;border-radius:19px;color:#fff4ed;font-weight:800;
+ background:linear-gradient(110deg,#713d50,#542d39);box-shadow:0 9px 22px #60354640}
+.tw-app .profile-hero{text-align:center;padding:12px 12px 20px}
+.tw-app .profile-photo{width:128px;height:128px;margin:0 auto 15px;border-radius:50%;padding:5px;position:relative;
+ background:linear-gradient(145deg,#fff4e9,#d58d9b,#fff0e6);box-shadow:0 0 0 5px #ffffff5c,0 0 25px 9px #e7aab2a6,0 0 55px #fff1df8c}
+.tw-app .profile-photo-inner{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;
+ background:linear-gradient(145deg,#321d27,#714354);color:#f9e4d7;font-size:54px;border:2px solid #fff8}
+.tw-app .profile-name{font-family:'Amiri',serif;font-size:28px;font-weight:700;margin:0 0 5px}
+.tw-app .bio{color:#80616a;font-size:14px;line-height:1.8;max-width:290px;margin:0 auto 16px}
+.tw-app .edit-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:16px;
+ color:#fff3eb;background:linear-gradient(110deg,#744252,#542d39);box-shadow:0 7px 18px #66374735;font-weight:700}
+.tw-app .edit-btn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8}
+.tw-app .friends-card{padding:16px;margin-top:4px}
+.tw-app .section-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}
+.tw-app .section-title h3{margin:0;font-size:17px}
+.tw-app .text-link{background:none;color:#985e70;font-size:13px;font-weight:700}
+.tw-app .friend-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #ffffff9c}
+.tw-app .friend-row:first-of-type{border-top:0}
+.tw-app .friend-row .friend-info{flex:1}
+.tw-app .friend-row small{display:block;color:#98777d;margin-top:3px}
+.tw-app .add-friend{background:#f2d7d8;color:#774554;padding:8px 12px;border-radius:12px;font-weight:700;font-size:12px}
+.tw-app .bottom-nav{position:sticky;bottom:0;margin:22px -1px 0;padding:10px 7px;border-radius:23px;
+ display:grid;grid-template-columns:repeat(3,1fr);gap:7px;background:linear-gradient(110deg,#653849ed,#482632f2);
+ border:1px solid #ffffff50;box-shadow:0 12px 28px #4b28384d;backdrop-filter:blur(18px)}
+.tw-app .nav-item{background:transparent;color:#f4dfe0;display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px;font-size:11px}
+.tw-app .nav-item svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8}
+.tw-app .nav-item.active{color:#fff;background:#ffffff24;border-radius:15px}
+.tw-app .modal{display:none;position:fixed;inset:0;background:#2b1720a8;z-index:5;align-items:center;justify-content:center;padding:20px}
+.tw-app .modal.show{display:flex}
+.tw-app .modal-box{width:min(420px,100%);background:#fff2ed;border-radius:25px;padding:22px;box-shadow:0 20px 60px #1d0e15aa}
+.tw-app .modal-box h3{margin:0 0 15px}
+.tw-app .field{width:100%;padding:13px;border:1px solid #e5c5c5;border-radius:13px;background:#fffaf7;margin:7px 0 12px;font:inherit;color:var(--ink)}
+.tw-app .modal-actions{display:flex;gap:9px}
+.tw-app .modal-actions button{flex:1;padding:12px;border-radius:13px;background:#6b3b4c;color:white;font-weight:700}
+.tw-app .modal-actions .cancel{background:#ead5d3;color:#704753}
+@media(max-width:380px){.tw-app .top-tab{gap:5px;font-size:12px}
+.tw-app .top-tab svg{width:18px}
+.tw-app .app{padding:12px}
+.tw-app .quote-art .quran{font-size:23px}}
+
+
+/* تعليقات تواصل (الشيت السفلي) */
+.twcms{display:grid;gap:8px;margin-bottom:10px}
+.twcm{background:rgba(127,127,127,.1);border-radius:12px;padding:8px 10px;font-size:14px}
+.twform{display:flex;gap:6px;align-items:center}
+.twform input{flex:1;background:rgba(127,127,127,.1);color:inherit;border:1px solid rgba(127,127,127,.25);border-radius:12px;padding:9px 12px;font:inherit}
+.twsend{background:var(--c,#c2185b);color:#fff;border-radius:12px;padding:9px 14px;font-weight:600}
 </style></head><body>
 <div id="app"><div class="top"><button id="pen" class="glass" aria-label="الكناشة"></button></div><main id="view"></main><nav id="nav" class="glass"></nav></div>
 <script>const WF=[
@@ -23760,82 +23772,100 @@ function vidUploadModal(){
    };
  });
 }
-/* ===== تواصل: صفحة المنشورات مع الملف الشخصي والدردشة في قائمة علوية.
-   المشرفة تنشر من زر + أسفل اليسار، والطالبات يعجبن ويعلقن، والتعليقات تُفتح من زر التعليقات ===== */
+/* ===== تواصل: القالب الرئيسي من ملف tawasul_ui_prototype_1 =====
+   المنشورات والتعليقات والإعجاب من Firebase، والدردشة تفتح الدردشة الحقيقية، والأصدقاء تفتح صفحة الأصدقاء الموجودة */
 const TW={unsub:null,cmUnsub:null,tab:'feed'};
 const TW_SHARE='ادخلي «طالبة العلم»، فهو رفيقك في طريق الحفظ، يجمع لكِ المراجعة والتلاوة والمتابعة في مكان واحد، فالطريق يسهل حين نسير فيه معًا.';
-const TW_PLUS='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
+const TW_I={heart:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20.5 8.8c0 5-8.5 10-8.5 10s-8.5-5-8.5-10a4.5 4.5 0 0 1 8.5-1.6 4.5 4.5 0 0 1 8.5 1.6z"/></svg>',
+ heartOn:'<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20.5 8.8c0 5-8.5 10-8.5 10s-8.5-5-8.5-10a4.5 4.5 0 0 1 8.5-1.6 4.5 4.5 0 0 1 8.5 1.6z"/></svg>',
+ cm:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5h16v12H9l-5 3z"/></svg>',
+ share:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m-5 5 5-5 5 5M5 14v5h14v-5"/></svg>',
+ trash:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>',
+ more:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>'};
 function twEsc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function twName(){const u=S.user||{};return stIsAdmin()?'أم حذيفة':(u.name||'طالبة')}
 function twPhoto(){const u=S.user||{};return u.photo||''}
-const TW_I={heart:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.6a4.2 4.2 0 0 1 7.5 2.9c0 5.4-7.5 10-7.5 10z"/></svg>',heartOn:'<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.6a4.2 4.2 0 0 1 7.5 2.9c0 5.4-7.5 10-7.5 10z"/></svg>',cm:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>',share:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M14 5l6 6-6 6M20 11H9a5 5 0 0 0-5 5v3"/></svg>',trash:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>'};
+function twAvatar(photo,name){return photo?`<img src="${twEsc(photo)}" alt="">`:twEsc((name||'ط').trim().charAt(0))}
 function twTime(t){if(!t)return '';const m=Math.round((Date.now()-t)/60000);if(m<1)return 'الآن';if(m<60)return 'منذ '+m+' د';const h=Math.round(m/60);if(h<24)return 'منذ '+h+' س';return new Date(t).toLocaleDateString('ar')}
 
 function tawasulPage(v){
  v.classList.add('twpage');
  if(TW.unsub){try{TW.unsub()}catch(e){}TW.unsub=null}
- const ORDER=['feed','chat','prof'];
- /* From Uiverse.io by vinodjangid07 - https://uiverse.io/vinodjangid07/rude-pig-44
-    MIT License, Copyright (c) vinodjangid07 (Vinod Jangid) — الشكل العام مأخوذ من هذا التصميم، والأيقونات معدّلة للتبويبات */
- const TW_HOUSE='<svg viewBox="0 0 104 100" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M100.5 40.75V96.5H66V68.5V65H62.5H43H39.5V68.5V96.5H3.5V40.75L52 4.375L100.5 40.75Z" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/></svg>';
- const TW_USER='<svg viewBox="0 0 104 100" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="21.5" y="3.5" width="60" height="60" rx="30" stroke="currentColor" stroke-width="7"/><path d="M0 113C0 84.28 23.4 61 52.1 61C80.7 61 104 84.42 104 113H0Z" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/></svg>';
- const TW_CHAT='<svg viewBox="0 0 104 100" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M14 12H90C94 12 97 15 97 19V64C97 68 94 71 90 71H50L26 90V71H14C10 71 7 68 7 64V19C7 15 10 12 14 12Z" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/></svg>';
- const nav=el(`<nav class="twnav" role="tablist"><span class="twind"></span>
-  <button class="twt${TW.tab==='feed'?' on':''}" data-t="feed" type="button" aria-label="المنشورات">${TW_HOUSE}</button>
-  <button class="twt" data-t="chat" type="button" aria-label="الدردشة">${TW_CHAT}</button>
-  <button class="twt${TW.tab==='prof'?' on':''}" data-t="prof" type="button" aria-label="الملف الشخصي">${TW_USER}</button>
- </nav>`);
- const ind=nav.querySelector('.twind');
- const slide=t=>{const k=ORDER.indexOf(t);if(ind)ind.style.right=(20+k*80)+'px'};
- slide(TW.tab);
- nav.querySelectorAll('.twt').forEach(b=>{b.onclick=()=>{
-  const t=b.dataset.t;
-  if(t===TW.tab)return;
-  TW.tab=t;
-  nav.querySelectorAll('.twt').forEach(x=>x.classList.toggle('on',x===b));
-  slide(t);
-  setTimeout(()=>{render();$('#view').scrollTop=0},320)}});
- v.appendChild(nav);
- const body=el('<div class="twbody"></div>');v.appendChild(body);
- if(TW.tab==='chat'){
-  const items=[
-   {t:'إدارة تطبيق طالبة العلم',sub:'التواصل مع الإدارة',go:'admin'},
-   {t:'الدردشة العامة',sub:'حوار بين الطالبات',go:'chat'}
-  ];
-  items.forEach(it=>{
-   const row=el(`<article class="twcard twchatrow"><div class="twhead"><div class="twh"><div class="twav">${TW_CHAT.replace('<svg ','<svg width="22" height="22" ')}</div><div><div class="twname">${twEsc(it.t)}</div><div class="twtime">${twEsc(it.sub)}</div></div></div></div></article>`);
-   row.addEventListener('click',()=>{openHub();hubGo(it.go)});
-   body.appendChild(row);
-  });
-  return
- }
- if(TW.tab==='prof'){
-  profilePanel(body);return
- }
- const list=el('<div class="twlist"></div>');body.appendChild(list);
- if(stIsAdmin()){const add=el(`<button class="twadd" type="button" aria-label="منشور جديد">${TW_PLUS}</button>`);add.onclick=twNewPost;v.appendChild(add)}
- if(!window.__postWatch){list.innerHTML='<p class="muted">المنشورات تحتاج اتصالًا بالإنترنت.</p>';return}
- TW.unsub=window.__postWatch(items=>{if(items===null){list.innerHTML='<p class="muted">تعذّر تحميل المنشورات، تحققي من الاتصال.</p>';return}twDraw(list,items)});
+ const admin=stIsAdmin();
+ const u=S.user||{};
+ const hasFeed=!!window.__postWatch;
+ v.innerHTML=`<div class="tw-app"><main class="app">
+  <header class="top-tabs" aria-label="أقسام تواصل">
+    <button class="top-tab${TW.tab==='feed'?' active':''}" data-view="feed" type="button"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8M8 13h6"/></svg><span>المنشورات</span></button>
+    <button class="top-tab${TW.tab==='chat'?' active':''}" data-view="chat" type="button"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H9l-5 3zM8 9h8M8 13h5"/></svg><span>الرسائل</span></button>
+    <button class="top-tab${TW.tab==='prof'?' active':''}" data-view="prof" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.7-3.5 3-5.2 7-5.2s6.3 1.7 7 5.2"/></svg><span>ملفي</span></button>
+  </header>
+
+  <section id="tw-feed" class="view${TW.tab==='feed'?' active':''}">
+    ${admin?`<div class="composer"><div class="avatar">${twAvatar(twPhoto(),twName())}</div><div class="composer-text">شاركي فائدة أو سؤالًا نافعًا...</div><button class="mini-action" type="button" data-a="newpost">＋</button></div>`:''}
+    <div id="tw-posts"></div>
+  </section>
+
+  <section id="tw-chat" class="view${TW.tab==='chat'?' active':''}">
+    <div class="message" data-go="admin" role="button"><div class="avatar">🌸</div><div class="details"><div class="name">إدارة تطبيق طالبة العلم</div><div class="preview">التواصل مع الإدارة</div></div></div>
+    <div class="message" data-go="chat" role="button"><div class="avatar group-avatar">📖</div><div class="details"><div class="name">الدردشة العامة</div><div class="preview">حوار بين الطالبات</div></div></div>
+  </section>
+
+  <section id="tw-prof" class="view${TW.tab==='prof'?' active':''}">
+    <div class="profile-hero">
+      <div class="profile-photo"><div class="profile-photo-inner">${u.photo?`<img src="${twEsc(u.photo)}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`:'🌙'}</div></div>
+      <h1 class="profile-name">${twEsc(twName())}</h1>
+      <p class="bio">${twEsc(u.bio||'')}</p>
+      <button class="edit-btn" type="button" data-a="editprof"><svg viewBox="0 0 24 24"><path d="m14 5 5 5M4 20l4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10z"/></svg>تعديل الملف الشخصي</button>
+    </div>
+    <div class="friends-card">
+      <div class="section-title"><h3>الأصدقاء</h3><button class="text-link" type="button" data-a="friends">عرض الكل</button></div>
+      <button class="new-chat" type="button" data-a="friends" style="margin-top:0">＋　إضافة أصدقاء</button>
+    </div>
+  </section>
+
+  <div class="modal" id="tw-postModal"><div class="modal-box"><h3>منشور جديد</h3><textarea class="field" id="tw-newText" rows="5" placeholder="اكتبي ما تحبين مشاركته..."></textarea><div class="modal-actions"><button type="button" data-a="publish">نشر</button><button class="cancel" type="button" data-a="closepost">إلغاء</button></div></div></div>
+  <div class="modal" id="tw-editModal"><div class="modal-box"><h3>تعديل الملف الشخصي</h3><label>الاسم</label><input id="tw-editName" class="field" value="${twEsc(twName())}"><label>النبذة الشخصية</label><textarea id="tw-editBio" class="field" rows="3">${twEsc(u.bio||'')}</textarea><div class="modal-actions"><button type="button" data-a="saveprof">حفظ التعديلات</button><button class="cancel" type="button" data-a="closeedit">إلغاء</button></div></div></div>
+ </main></div>`;
+
+ const q=s=>v.querySelector(s);
+ v.querySelectorAll('.top-tab').forEach(b=>b.onclick=()=>{
+  const t=b.dataset.view;
+  if(t==='chat'){TW.tab='chat';render();return}
+  TW.tab=t;render();
+ });
+ v.querySelectorAll('.message[data-go]').forEach(r=>r.onclick=()=>{openHub();hubGo(r.dataset.go)});
+ v.querySelectorAll('[data-a]').forEach(b=>{
+  const a=b.dataset.a;
+  if(a==='newpost')b.onclick=()=>q('#tw-postModal').classList.add('show');
+  if(a==='closepost')b.onclick=()=>q('#tw-postModal').classList.remove('show');
+  if(a==='publish')b.onclick=()=>{const t=q('#tw-newText').value.trim();if(!t)return;window.__postAdd&&window.__postAdd({uid:vidUid(),name:twName(),photo:twPhoto(),admin:true,text:t,likes:[]}).then(()=>{q('#tw-newText').value='';q('#tw-postModal').classList.remove('show')}).catch(()=>{})};
+  if(a==='editprof')b.onclick=()=>q('#tw-editModal').classList.add('show');
+  if(a==='closeedit')b.onclick=()=>q('#tw-editModal').classList.remove('show');
+  if(a==='saveprof')b.onclick=()=>{const n=q('#tw-editName').value.trim();const bio=q('#tw-editBio').value.trim();
+    if(n){S.user=S.user||{};S.user.name=n}
+    if(S.user)S.user.bio=bio;save();q('#tw-editModal').classList.remove('show');render()};
+  if(a==='friends')b.onclick=()=>frOpen();
+ });
+ const posts=q('#tw-posts');
+ if(!hasFeed){posts.innerHTML='<p class="meta" style="text-align:center">المنشورات تحتاج اتصالًا بالإنترنت.</p>';return}
+ TW.unsub=window.__postWatch(items=>{if(items===null){posts.innerHTML='<p class="meta" style="text-align:center">تعذّر تحميل المنشورات، تحققي من الاتصال.</p>';return}twDraw(posts,items)});
 }
 
 function twDraw(list,items){
  list.innerHTML='';
- if(!items.length){list.appendChild(el('<p class="muted twempty">لا منشورات بعد.</p>'));return}
+ if(!items.length){list.appendChild(el('<p class="meta" style="text-align:center">لا منشورات بعد.</p>'));return}
  const uid=vidUid();const admin=stIsAdmin();
  items.forEach(p=>{
   const likes=p.likes||[];const liked=!!uid&&likes.indexOf(uid)>=0;
-  /* From Uiverse.io by Manish-Tamang - https://uiverse.io/Manish-Tamang/cold-tiger-81
-     MIT License, Copyright (c) Manish-Tamang (Manish Tamang) — بطاقة المنشور معدّلة لتطبيق تواصل */
-  const av=p.photo?`<img src="${twEsc(p.photo)}" alt="">`:twEsc((p.name||'ط').trim().charAt(0));
-  const dots='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>';
-  const c=el(`<article class="twcard"><div class="twhead"><div class="twh"><div class="twav">${av}</div><div><div class="twname">${twEsc(p.name||'طالبة')}${p.admin?'<span class="twbadge">المشرفة</span>':''}</div><div class="twtime">${twEsc(twTime(p.created))}</div></div></div><button class="twdots" type="button" data-a="share" aria-label="مشاركة">${dots}</button></div><div class="twbodytxt"><p class="twtxt"></p></div><div class="twfoot"><div class="twgrp"><button class="twact${liked?' on':''}" data-a="like" type="button" aria-label="إعجاب">${liked?TW_I.heartOn:TW_I.heart}<span class="twn">${likes.length||''}</span></button><button class="twact" data-a="cm" type="button" aria-label="التعليقات">${TW_I.cm}</button></div><div class="twgrp">${admin?`<button class="twact" data-a="del" type="button" aria-label="حذف">${TW_I.trash}</button>`:''}</div></div></article>`);
-  c.querySelector('.twtxt').textContent=p.text||'';
+  const c=el(`<article class="post"><div class="post-head"><div class="avatar">${twAvatar(p.photo,p.name)}</div><div class="who"><div class="name">${twEsc(p.name||'طالبة')}${p.admin?'<span class="twbadge">المشرفة</span>':''}</div><div class="time">${twEsc(twTime(p.created))}</div></div><button class="more" type="button" data-a="share" aria-label="مشاركة">${TW_I.more}</button></div><div class="post-body"></div><div class="post-actions"><button type="button" class="${liked?'on':''}" data-a="like" aria-label="إعجاب">${liked?TW_I.heartOn:TW_I.heart}<span>${likes.length||''}</span></button><button type="button" data-a="cm" aria-label="التعليقات">${TW_I.cm}</button>${admin?`<button type="button" data-a="del" aria-label="حذف">${TW_I.trash}</button>`:''}</div></article>`);
+  c.querySelector('.post-body').textContent=p.text||'';
   c.addEventListener('click',e=>{
    const b=e.target.closest('[data-a]');if(!b)return;
    if(b.dataset.a==='like'){if(!uid){vidNeedSignin();return}window.__postLike&&window.__postLike(p.id,uid,!liked).catch(()=>{})}
-   if(b.dataset.a==='cm'){twComments(p)}
-   if(b.dataset.a==='share'){twCopy(p,b)}
-   if(b.dataset.a==='del'&&admin){window.__postDel&&window.__postDel(p.id).catch(()=>{})}
+   if(b.dataset.a==='cm')twComments(p);
+   if(b.dataset.a==='share')twCopy(p,b);
+   if(b.dataset.a==='del'&&admin)window.__postDel&&window.__postDel(p.id).catch(()=>{});
   });
   list.appendChild(c);
  });
@@ -23843,7 +23873,7 @@ function twDraw(list,items){
 
 function twCopy(p,btn){
  const txt=(p.text||'')+'\n\n'+TW_SHARE+'\n'+VID_APP_URL;
- const done=()=>{btn.textContent='تم النسخ ✓';setTimeout(()=>{btn.textContent='مشاركة'},1600)};
+ const done=()=>{const old=btn.innerHTML;btn.textContent='✓';setTimeout(()=>{btn.innerHTML=old},1400)};
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(()=>{twCopyFallback(txt);done()});return}
  twCopyFallback(txt);done();
 }
@@ -23866,18 +23896,6 @@ function twComments(p){
   box.innerHTML='';
   if(!items||!items.length){box.appendChild(el('<p class="muted">لا تعليقات بعد.</p>'));return}
   items.forEach(c=>{const r=el('<div class="twcm"><b></b> <span></span></div>');r.querySelector('b').textContent=c.name||'طالبة';r.querySelector('span').textContent=c.text||'';box.appendChild(r)});
- });
-}
-
-function twNewPost(){
- modal('منشور جديد',(b,close)=>{
-  const ta=el('<textarea class="twta" placeholder="اكتبي منشورك..."></textarea>');
-  const go=el('<button class="twsend" type="button">نشر</button>');
-  b.appendChild(ta);b.appendChild(go);
-  go.onclick=()=>{
-   const t=ta.value.trim();if(!t)return;
-   window.__postAdd&&window.__postAdd({uid:vidUid(),name:twName(),photo:twPhoto(),admin:true,text:t,likes:[]}).then(()=>close()).catch(()=>{});
-  };
  });
 }
 /* ===== مصحف حفص الملوّن (مجمع الملك فهد + أحكام التجويد) =====
