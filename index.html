@@ -22441,7 +22441,7 @@ function stMain(b){
  const sub=[u.city&&u.city.n,u.age?'العمر '+u.age:''].filter(Boolean).join(' · ');
  const prof=el(`<div class="st-list"><button class="st-row st-rowp" type="button"><span class="st-av">${u.photo?`<img src="${u.photo}" alt="">`:flower('sp-fl')}</span><span class="st-pt"><b>${esc(nm)}</b><small>${esc(sub)}</small></span><span class="st-chev">‹</span></button></div>`);
  prof.querySelector('button').onclick=()=>stGo('profile');
- b.appendChild(prof);
+ /* الملف الشخصي صار داخل تواصل */
  stCardRow(b,'sun','المظهر',()=>custOpen());
  stCardRow(b,'wake','الأذان والتنبيه',()=>stGo('notif'));
  stCardRow(b,'book','الرواية',()=>stGo('riw'));
@@ -22696,6 +22696,8 @@ function chatSetReply(m){hvReply=m;if(!hvRbar)return;if(!m){hvRbar.hidden=true;h
 /* رابط التحميل الذي يُنسخ مع الفائدة */
 const APP_DL='https://github.com/Omhudaifa/talib-android/releases/download/apk-latest/talib-debug.apk';
 function hubBtn(){
+ /* الدردشة صارت داخل تواصل، فلا يظهر الزر العائم */
+ const old=document.getElementById('hubBtn');if(old)old.remove();return;
  const app=document.getElementById('app');
  if(!app)return;
  let b=document.getElementById('hubBtn');
@@ -23659,6 +23661,7 @@ function vidUploadModal(){
 /* ===== تواصل: صفحة المنشورات مع الملف الشخصي والدردشة في قائمة علوية.
    المشرفة تنشر من زر + أسفل اليسار، والطالبات يعجبن ويعلقن، والتعليقات تُفتح من زر التعليقات ===== */
 const TW={unsub:null,cmUnsub:null,tab:'feed'};
+const TW_SHARE='ادخلي «طالبة العلم»، فهو رفيقك في طريق الحفظ، يجمع لكِ المراجعة والتلاوة والمتابعة في مكان واحد، فالطريق يسهل حين نسير فيه معًا.';
 const TW_PLUS='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
 function twEsc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function twName(){const u=S.user||{};return u.name||'طالبة'}
@@ -23699,36 +23702,44 @@ function twDraw(list,items){
  const uid=vidUid();const admin=stIsAdmin();
  items.forEach(p=>{
   const likes=p.likes||[];const liked=!!uid&&likes.indexOf(uid)>=0;
-  const c=el(`<article class="twcard"><div class="twh"><div class="twav">${twEsc((p.name||'ط').trim().charAt(0))}</div><div><b>${twEsc(p.name||'طالبة')}</b>${p.admin?'<span class="twbadge">المشرفة</span>':''}<small>${twEsc(twTime(p.created))}</small></div></div><p class="twtxt"></p><div class="twstat">${likes.length} إعجاب</div><div class="twacts"><button class="twact${liked?' on':''}" data-a="like" type="button">${liked?'♥':'♡'} إعجاب</button><button class="twact" data-a="cm" type="button">التعليقات</button>${admin?'<button class="twact" data-a="del" type="button">حذف</button>':''}</div></article>`);
+  const c=el(`<article class="twcard"><div class="twh"><div class="twav">${twEsc((p.name||'ط').trim().charAt(0))}</div><div><b>${twEsc(p.name||'طالبة')}</b>${p.admin?'<span class="twbadge">المشرفة</span>':''}<small>${twEsc(twTime(p.created))}</small></div></div><p class="twtxt"></p><div class="twstat">${likes.length} إعجاب</div><div class="twacts"><button class="twact${liked?' on':''}" data-a="like" type="button">${liked?'♥':'♡'} إعجاب</button><button class="twact" data-a="cm" type="button">التعليقات</button><button class="twact" data-a="share" type="button">مشاركة</button>${admin?'<button class="twact" data-a="del" type="button">حذف</button>':''}</div></article>`);
   c.querySelector('.twtxt').textContent=p.text||'';
   c.addEventListener('click',e=>{
    const b=e.target.closest('[data-a]');if(!b)return;
    if(b.dataset.a==='like'){if(!uid){vidNeedSignin();return}window.__postLike&&window.__postLike(p.id,uid,!liked).catch(()=>{})}
    if(b.dataset.a==='cm'){twComments(p)}
+   if(b.dataset.a==='share'){twCopy(p,b)}
    if(b.dataset.a==='del'&&admin){window.__postDel&&window.__postDel(p.id).catch(()=>{})}
   });
   list.appendChild(c);
  });
 }
 
+function twCopy(p,btn){
+ const txt=(p.text||'')+'\n\n'+TW_SHARE+'\n'+VID_APP_URL;
+ const done=()=>{btn.textContent='تم النسخ ✓';setTimeout(()=>{btn.textContent='مشاركة'},1600)};
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(()=>{twCopyFallback(txt);done()});return}
+ twCopyFallback(txt);done();
+}
+function twCopyFallback(txt){const t=document.createElement('textarea');t.value=txt;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}t.remove()}
+
 function twComments(p){
  if(TW.cmUnsub){try{TW.cmUnsub()}catch(e){}TW.cmUnsub=null}
  const uid=vidUid();
- modal('التعليقات',(b)=>{
-  const box=el('<div class="twcms"></div>');b.appendChild(box);
-  const f=el('<div class="twform"><input type="text" maxlength="300" placeholder="اكتبي تعليقًا..."><button class="twsend" type="button">إرسال</button></div>');
-  b.appendChild(f);
-  const inp=f.querySelector('input');
-  f.querySelector('.twsend').onclick=()=>{
-   if(!uid){vidNeedSignin();return}
-   const t=inp.value.trim();if(!t)return;
-   window.__postComAdd&&window.__postComAdd(p.id,{uid,name:twName(),text:t}).then(()=>{inp.value=''}).catch(()=>{});
-  };
-  if(window.__postComWatch)TW.cmUnsub=window.__postComWatch(p.id,items=>{
-   box.innerHTML='';
-   if(!items||!items.length){box.appendChild(el('<p class="muted">لا تعليقات بعد.</p>'));return}
-   items.forEach(c=>{const r=el('<div class="twcm"><b></b> <span></span></div>');r.querySelector('b').textContent=c.name||'طالبة';r.querySelector('span').textContent=c.text||'';box.appendChild(r)});
-  });
+ const ov=el('<div class="vsheetov"><section class="vsheet" style="height:55vh"><div class="vgrip"><i></i></div><h4 class="vsh">التعليقات</h4><div class="vsbody"><div class="vsbodyin"><div class="twcms"></div></div></div><div class="twform" style="padding:10px 14px"><input type="text" maxlength="300" placeholder="اكتبي تعليقًا..."><button class="twsend" type="button">إرسال</button></div></section></div>');
+ document.body.appendChild(ov);
+ const close=()=>{if(TW.cmUnsub){try{TW.cmUnsub()}catch(e){}TW.cmUnsub=null}ov.remove()};
+ ov.addEventListener('click',e=>{if(e.target===ov)close()});
+ const box=ov.querySelector('.twcms'),inp=ov.querySelector('input');
+ ov.querySelector('.twsend').onclick=()=>{
+  if(!uid){vidNeedSignin();return}
+  const t=inp.value.trim();if(!t)return;
+  window.__postComAdd&&window.__postComAdd(p.id,{uid,name:twName(),text:t}).then(()=>{inp.value=''}).catch(()=>{});
+ };
+ if(window.__postComWatch)TW.cmUnsub=window.__postComWatch(p.id,items=>{
+  box.innerHTML='';
+  if(!items||!items.length){box.appendChild(el('<p class="muted">لا تعليقات بعد.</p>'));return}
+  items.forEach(c=>{const r=el('<div class="twcm"><b></b> <span></span></div>');r.querySelector('b').textContent=c.name||'طالبة';r.querySelector('span').textContent=c.text||'';box.appendChild(r)});
  });
 }
 
