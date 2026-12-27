@@ -5,22 +5,35 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>طالبة العلم</title>
 <style>
-:root{color-scheme:light;--bg:#fbf1f5;--fg:#4a1c33;--accent:#b8386a;--card:#ffffff}
+:root{color-scheme:light;--bg:#fbf1f5;--fg:#4a1c33;--accent:#b8386a;--card:#ffffff;--soft:#f6e3ec}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
-.box{background:var(--card);border-radius:20px;padding:28px 22px;max-width:420px;width:100%;text-align:center;box-shadow:0 8px 30px rgba(74,28,51,.12)}
+.box{background:var(--card);border-radius:20px;padding:26px 20px;max-width:420px;width:100%;text-align:center;box-shadow:0 8px 30px rgba(74,28,51,.12)}
 h1{font-size:22px;margin:0 0 12px}
-p{line-height:1.8;margin:0 0 16px;font-size:16px}
-a.btn{display:block;background:var(--accent);color:#fff;text-decoration:none;border-radius:14px;padding:14px;font-weight:700;margin:10px 0}
-a.alt{color:var(--accent);font-size:14px}
+p{line-height:1.8;margin:0 0 14px;font-size:16px}
+.link{direction:ltr;word-break:break-all;background:var(--soft);border-radius:12px;padding:12px;font-size:14px;margin:10px 0}
+button{background:var(--accent);color:#fff;border:0;border-radius:14px;padding:13px 18px;font-size:16px;font-weight:700;width:100%;margin:6px 0}
+a{color:var(--accent)}
+.note{font-size:14px;opacity:.85}
 </style>
 </head>
 <body>
 <main class="box">
 <h1>طالبة العلم</h1>
-<p>هذه النسخة قديمة ولم تعد تعمل. يرجى حذف التطبيق القديم وتثبيت النسخة الجديدة.</p>
-<a class="btn" href="https://omhudaifa.github.io/Talibat/talibat.apk">تحميل النسخة الجديدة (APK)</a>
-<p>بعد التثبيت، افتحي التطبيق الجديد. ويمكنك أيضًا فتح الموقع مباشرة:</p>
-<a class="alt" href="https://talibat-al-ilm-8a2cb.web.app/">https://talibat-al-ilm-8a2cb.web.app/</a>
+<p>هذه النسخة قديمة ولم تعد تعمل. لتحميل النسخة الجديدة:</p>
+<p>١. انسخي الرابط التالي:</p>
+<div class="link" id="apk">https://omhudaifa.github.io/Talibat/talibat.apk</div>
+<button type="button" id="cp">نسخ الرابط</button>
+<p class="note" id="msg"></p>
+<p>٢. افتحي متصفح Chrome والصقي الرابط فيه، ثم حمّلي الملف وثبّتيه.</p>
+<p>٣. احذفي التطبيق القديم قبل تثبيت الجديد.</p>
+<p class="note">أو افتحي الموقع الجديد مباشرة: <a href="https://talibat-al-ilm-8a2cb.web.app/">talibat-al-ilm-8a2cb.web.app</a></p>
 </main>
+<script>
+document.getElementById('cp').onclick=function(){
+  var t=document.getElementById('apk').textContent.trim();
+  var m=document.getElementById('msg');
+  try{navigator.clipboard.writeText(t).then(function(){m.textContent='تم النسخ'},function(){m.textContent='انسخي الرابط يدويًا'})}catch(e){m.textContent='انسخي الرابط يدويًا'}
+};
+</script>
 </body>
 </html>
